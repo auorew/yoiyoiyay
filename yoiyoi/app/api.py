@@ -1,6 +1,7 @@
 """Web Application"""
 
 import re
+import shutil
 
 from contextlib import asynccontextmanager
 from datetime import datetime
@@ -13,7 +14,7 @@ import magic
 import structlog
 
 # web application
-from fastapi import FastAPI, Request, Response, UploadFile
+from fastapi import FastAPI, Query, Request, Response, UploadFile
 
 # web responses
 from fastapi.responses import JSONResponse
@@ -108,28 +109,74 @@ async def telegram(request: Request):
     return JSONResponse(telegram_response)
 
 
+def _normalize_ext(ext: str) -> str:
+    cleaned = ext.strip().lstrip(".").lower()
+    return "jpeg" if cleaned == "jpg" else cleaned
+
+
 @api_application.post("/resize_for_telegram")
-async def resize_for_telegram(upload_file: UploadFile | None = None):
+async def resize_for_telegram(
+    upload_file: UploadFile | None = None,
+    to_ext: str = Query(default="webp", min_length=3, max_length=6),
+):
     async with request_space() as (folder, unique_id):
         payload = {"id": unique_id}
-        if not upload_file:
-            return {**payload, "message": "No upload file sent!"}
+
+        if not upload_file or not upload_file.filename:
+            return JSONResponse(
+                status_code=400,
+                content={**payload, "message": "No upload file sent!"},
+            )
+
         file = upload_file.file
-        ext = magic.from_buffer(file.read(1024), mime=True)
-        if ext.split("/")[1] not in IM_FMT:
-            return {**payload, "message": f"Wrong content type: {ext}."}
-
         file.seek(0)
-        image_file = folder / f'image.{ext.split("/")[1]}'
-        image_file.write_bytes(file.read())
+        header = file.read(1024)
+        mime_type = magic.from_buffer(header, mime=True)
 
-        file_out, send_type, error_text = await resize_image_file(image_file, ext)
+        if "/" not in mime_type:
+            return JSONResponse(
+                status_code=415,
+                content={**payload, "message": f"Invalid content type: {mime_type}."},
+            )
 
-        if error_text:
-            return {**payload, "message": f"Error: {error_text}"}
+        src_fmt = _normalize_ext(mime_type.split("/", 1)[1])
+        target_fmt = _normalize_ext(to_ext)
+
+        if src_fmt not in IM_FMT:
+            return JSONResponse(
+                status_code=415,
+                content={**payload, "message": f"Wrong content type: {mime_type}."},
+            )
+
+        if target_fmt not in IM_FMT:
+            return JSONResponse(
+                status_code=400,
+                content={**payload, "message": f"Unsupported target format: {to_ext}."},
+            )
+
+        image_file = folder / f"image.{src_fmt}"
+        file.seek(0)
+        with image_file.open("wb") as out_f:
+            shutil.copyfileobj(file, out_f)
+
+        file_out, send_type, error_text = await resize_image_file(
+            image_file,
+            mime_type,
+            target_fmt,
+        )
+
+        if error_text or not file_out:
+            return JSONResponse(
+                status_code=422,
+                content={
+                    **payload,
+                    "message": f"Error: {error_text or 'Failed to process image.'}",
+                },
+            )
+
         return Response(
             content=file_out.read_bytes(),
-            media_type=send_type,
+            media_type=send_type or f"image/{target_fmt}",
         )
 
 
