@@ -76,12 +76,12 @@ def _sync_resize_image_file(
         out_file = file.with_suffix(f".{to_ext}")
         if to_ext == "jxl":
             image.write_to_file(str(out_file), distance=1.0, effort=8)
-        elif to_ext == "webp":
+        elif to_ext in {"webp", "jpeg"}:
             image.write_to_file(str(out_file), Q=95)
         else:
             image.write_to_file(str(out_file), Q=95)
 
-        send_type = f"image/{TO_FMT}"
+        send_type = f"image/{to_ext}"
         return out_file, send_type, None
 
     finally:
