@@ -47,58 +47,72 @@ class YouTubeShortSender(BaseSender):
 
         info = await get_info(self.link, YouTubeShortStyle, self.chat, media)
         videos = [x for x in media.content if isinstance(x, YouTubeShortContent)]
-        target_video: YouTubeShortContent = next(
-            (v for v in videos if 0 < v.size < MAX_VIDEO_SIZE), None
-        )
-        if target_video:
+        # best quality first (see get_ytdlp_links); try a few that fit the limit
+        candidates = [v for v in videos if 0 < v.size < MAX_VIDEO_SIZE][:3]
+        if not candidates:
+            raise SenderError(
+                message="is too large to be uploaded or has no suitable format.",
+                telegram_message=(
+                    "is too large to be uploaded or has no suitable format\\."
+                ),
+            )
+
+        videopath = None
+        for target_video in candidates:
+            self.log.info(
+                "Downloading YouTube Short.",
+                ytdlp_format=target_video.kwargs.get("ytdlp_format"),
+                size=target_video.size,
+            )
             videopath, filepath = await self.download_helper(
                 target_video.link,
                 headers=target_video.headers,
                 **target_video.kwargs,
             )
-            if not (videopath and videopath.exists()):
-                raise SenderError(
-                    message=(
-                        "can't be downloaded! "
-                        "If this seems to be wrong, try again later."
-                    ),
-                    telegram_message=(
-                        "can't be downloaded\\! "
-                        "If this seems to be wrong, try again later\\."
-                    ),
-                )
-
-            video_info = await get_video_info(videopath)
-            if not all(video_info[:3]):
-                raise SenderError(
-                    message=(
-                        "can't be uploaded! "
-                        "Corrupted video stream. "
-                        "If this seems to be wrong, try again later."
-                    ),
-                    telegram_message=(
-                        "can't be uploaded\\! "
-                        "Corrupted video stream\\. "
-                        "If this seems to be wrong, try again later\\."
-                    ),
-                )
-
-            # get YouTubeShortMedia.thumb
-            video_w, video_h, *_ = video_info
-            thumbpath = await self.prepare_thumbnail(
-                thumb=media.thumb,
-                videopath=videopath,
-                video_width=video_w,
-                video_height=video_h,
-                crop=True,
+            if videopath and videopath.exists():
+                break
+        if not (videopath and videopath.exists()):
+            raise SenderError(
+                message=(
+                    "can't be downloaded! If this seems to be wrong, try again later."
+                ),
+                telegram_message=(
+                    "can't be downloaded\\! "
+                    "If this seems to be wrong, try again later\\."
+                ),
             )
 
-            yield MediaItem(
-                path=videopath,
-                type="video",
-                caption=info,
-                thumb_path=thumbpath,
-                width=video_w,
-                height=video_h,
-                duration=video_info[2],
+        video_info = await get_video_info(videopath)
+        if not all(video_info[:3]):
+            raise SenderError(
+                message=(
+                    "can't be uploaded! "
+                    "Corrupted video stream. "
+                    "If this seems to be wrong, try again later."
+                ),
+                telegram_message=(
+                    "can't be uploaded\\! "
+                    "Corrupted video stream\\. "
+                    "If this seems to be wrong, try again later\\."
+                ),
             )
+
+        # get YouTubeShortMedia.thumb
+        video_w, video_h, *_ = video_info
+        thumbpath = await self.prepare_thumbnail(
+            thumb=media.thumb,
+            videopath=videopath,
+            video_width=video_w,
+            video_height=video_h,
+            crop=True,
+        )
+
+        yield MediaItem(
+            path=videopath,
+            type="video",
+            caption=info,
+            thumb_path=thumbpath,
+            width=video_w,
+            height=video_h,
+            duration=video_info[2],
+        )

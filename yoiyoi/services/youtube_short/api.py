@@ -60,6 +60,9 @@ duration_regex = re.compile(r"PT(?:(?P<H>\d+)H)?(?:(?P<M>\d+)M)?(?:(?P<S>\d+)S)?
 # yt-dlp options
 ytdlp_ops = {
     **ytdlp_opts_base,
+    # we only want the full format list here, selection happens in
+    # get_ytdlp_links(), so don't let the download selector filter anything
+    "format": "bv*+ba/b",
     "verbose": True,
     "simulate": True,
     "forcejson": True,
@@ -178,14 +181,35 @@ async def get_ytdlp_with_proxy(link: str):
         raise
 
 
+def _has_codec(value: Optional[str]) -> bool:
+    return value not in (None, "", "none")
+
+
+def _is_h264(fmt: dict) -> bool:
+    return (fmt.get("vcodec") or "").startswith("avc1")
+
+
+def _format_size(fmt: dict, duration: Optional[float]) -> int:
+    """Best-effort size of a single format in bytes (0 if unknown)."""
+    if size := fmt.get("filesize") or fmt.get("filesize_approx"):
+        return int(size)
+    if (tbr := fmt.get("tbr")) and duration:
+        return int(tbr * 1000 / 8 * duration)
+    return 0
+
+
 async def get_ytdlp_links(link: Link) -> list[Optional[YouTubeShortContent]]:
-    """Gets links from YT-DLP.
+    """Builds download candidates (best quality first) from yt-dlp info.
+
+    Each candidate points at the *watch URL* and carries a yt-dlp format
+    selector in ``kwargs["ytdlp_format"]``. The actual download + merge of
+    video-only and audio-only DASH streams is done by yt-dlp itself.
 
     Args:
         link (Link): youtube short link.
 
     Returns:
-        list[Optional[YouTubeShortContent]]: youtube short content namedtuple.
+        list[Optional[YouTubeShortContent]]: youtube short content namedtuples.
     """
     api_log = log.bind(api="yt-dlp")
     content = []
@@ -193,29 +217,81 @@ async def get_ytdlp_links(link: Link) -> list[Optional[YouTubeShortContent]]:
         if not (info := await get_ytdlp_with_proxy(link.link)):
             api_log.warning("Got no data from yt-dlp!")
             return content
-        videos = []
-        for video_format in info["formats"]:
-            if video_format["vcodec"] != "none" and video_format["acodec"] != "none":
-                videos.append(video_format)
-        for video in sorted(videos, key=lambda x: x["height"], reverse=True):
-            if not (url := video.get("url")):
+
+        duration = info.get("duration")
+        formats = [
+            f
+            for f in info.get("formats") or []
+            if f.get("url")
+            and not f.get("has_drm")
+            and not str(f.get("protocol", "")).startswith(("m3u8", "mhtml"))
+        ]
+
+        video_only = [
+            f
+            for f in formats
+            if _has_codec(f.get("vcodec"))
+            and not _has_codec(f.get("acodec"))
+            and f.get("height")
+        ]
+        audio_only = [
+            f
+            for f in formats
+            if _has_codec(f.get("acodec")) and not _has_codec(f.get("vcodec"))
+        ]
+        progressive = [
+            f
+            for f in formats
+            if _has_codec(f.get("vcodec"))
+            and _has_codec(f.get("acodec"))
+            and f.get("height")
+        ]
+
+        # conservative audio size estimate (largest m4a, else largest any)
+        m4a = [a for a in audio_only if (a.get("acodec") or "").startswith("mp4a")]
+        audio_size = max(
+            (_format_size(a, duration) for a in (m4a or audio_only)), default=0
+        )
+
+        # H.264 first (plays everywhere in Telegram), then by height/fps/bitrate.
+        def rank(f: dict):
+            return (
+                _is_h264(f),
+                f["height"],
+                f.get("fps") or 0,
+                f.get("tbr") or 0,
+            )
+
+        for video in sorted(video_only, key=rank, reverse=True)[:8]:
+            video_size = _format_size(video, duration) or await get_content_size(
+                video["url"], headers=video.get("http_headers")
+            )
+            if not video_size:
                 continue
+            fid = video["format_id"]
             content.append(
                 YouTubeShortContent(
-                    url,
-                    (
-                        video.get("filesize", 0)
-                        or video.get("filesize_approx", 0)
-                        or await get_content_size(
-                            video["url"],
-                            headers=video["http_headers"],
-                        )
-                        or 0
-                    ),
-                    video["http_headers"],
+                    link.link,
+                    video_size + audio_size,
                     {},
+                    # prefer m4a so mp4 muxing is a plain copy
+                    {"ytdlp_format": f"{fid}+ba[ext=m4a]/{fid}+ba"},
                 )
             )
+
+        # last resort: muxed (usually 360p) formats
+        for fmt in sorted(progressive, key=rank, reverse=True):
+            if size := _format_size(fmt, duration):
+                content.append(
+                    YouTubeShortContent(
+                        link.link, size, {}, {"ytdlp_format": fmt["format_id"]}
+                    )
+                )
+
+        api_log.debug(
+            "Candidates: %s.",
+            [(c.kwargs["ytdlp_format"], c.size) for c in content],
+        )
     except Exception as exception:
         api_log.warning(
             "yt-dlp: Failed because of %s: %r.",

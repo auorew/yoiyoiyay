@@ -28,6 +28,9 @@ from telegram import (
 from telegram.constants import MediaGroupLimit as MGL
 from telegram.constants import ParseMode as PM
 
+# proxy
+from yoiyoi.app.proxy import proxy_manager
+
 # bot constants and cache dir
 from yoiyoi.bot import CACHE_DIR, MAX_REQUEST_SIZE, MAX_VIDEO_SIZE
 
@@ -47,6 +50,9 @@ from yoiyoi.bot.senders import reply_media_group, send_error
 
 # database table
 from yoiyoi.db.models import Chat
+
+# retry proxy max tries
+from yoiyoi.extra import RETRY_PROXY_MAX_TRIES
 
 # get fake headers
 from yoiyoi.extra.request_helpers import get_fake_headers
@@ -89,10 +95,13 @@ ytdlp_opts_base = {
             "base_url": [bot_settings.pot_provider],
         },
     },
+    # `<?` = "keep formats whose size is unknown" (YouTube DASH usually has only
+    # filesize_approx, so a plain `[filesize<N]` rejected every format)
     "format": (
-        f"(bestvideo+bestaudio/best)"
-        f"[filesize<{MAX_VIDEO_SIZE}]"
-        f"[filesize_approx<{MAX_VIDEO_SIZE}]"
+        f"bv*[vcodec^=avc1][filesize<?{MAX_VIDEO_SIZE}][filesize_approx<?{MAX_VIDEO_SIZE}]"
+        f"+ba[ext=m4a]"
+        f"/b[filesize<?{MAX_VIDEO_SIZE}][filesize_approx<?{MAX_VIDEO_SIZE}]"
+        f"/bv*+ba/b"
     ),
     "max_filesize": MAX_VIDEO_SIZE,
     # memory unlimited
@@ -119,6 +128,13 @@ ytdlp_opts_base = {
     "js_runtimes": {"deno": {}},
     "remote_components": ["ejs:github"],
 }
+
+
+def get_ytdlp_proxy() -> Optional[str]:
+    """Same proxy rule as the extraction step, so IP-bound URLs/PO tokens match."""
+    if proxy_manager.active and proxy_manager.request_attempts <= RETRY_PROXY_MAX_TRIES:
+        return proxy_manager.active
+    return None
 
 
 @dataclass
@@ -219,12 +235,13 @@ class BaseSender(ABC):
         headers: Optional[dict] = None,
         filename="",
         to_ext="",
+        ytdlp_format: Optional[str] = None,
         **kwargs,
     ):
         """Orchestrates the download and processing flow."""
         # downloading
         if self._is_youtube_or_hls(url):
-            filepath = await self._download_youtube(url, headers)
+            filepath = await self._download_youtube(url, headers, ytdlp_format)
         else:
             filepath = await self._download_direct(url, headers, **kwargs)
 
@@ -472,61 +489,54 @@ class BaseSender(ABC):
         self,
         url: str,
         headers: Optional[dict],
+        ytdlp_format: Optional[str] = None,
     ) -> Optional[Path]:
-        """Handles the two-attempt logic for YouTube/HLS."""
-        self.log.debug("Entered yt-dlp download", url=url)
-        loop = asyncio.get_event_loop()
+        """Downloads (and merges DASH video+audio) with yt-dlp.
 
-        # Attempt 1: Direct
-        try:
-            dest_tmpl = str(self.storage_dir / f"{self.update_id}_yt_direct.%(ext)s")
-            self.log.debug("Attempt 1: Direct download", url=url, template=dest_tmpl)
-            with yt_dlp.YoutubeDL(
-                {
+        With `ytdlp_format` the URL is a watch URL and yt-dlp does the whole job,
+        including chunked googlevideo requests that avoid throttling.
+        """
+        self.log.debug("Entered yt-dlp download", url=url, format=ytdlp_format)
+        loop = asyncio.get_running_loop()
+
+        # Attempt 1: given URL; Attempt 2: source link (only if it differs)
+        targets = [("direct", url)]
+        source = url if "googlevideo.com" not in url else self.link.link
+        if source != url:
+            targets.append(("fallback", source))
+
+        for number, (name, target_url) in enumerate(targets, start=1):
+            try:
+                dest_tmpl = str(self.storage_dir / f"{self.update_id}_yt_{name}.%(ext)s")
+                self.log.debug("Attempt %s: %s download", number, name, url=target_url)
+                opts = {
                     **ytdlp_opts_base,
                     "outtmpl": dest_tmpl,
-                    "http_headers": headers or get_fake_headers(),
                     "cookiefile": get_yt_cookies_stream(bot_settings),
+                    "proxy": get_ytdlp_proxy(),
                 }
-            ) as ydl:
-                info = await loop.run_in_executor(
-                    None,
-                    lambda: ydl.extract_info(url, download=True),
-                )
-                dest = Path(ydl.prepare_filename(info))
-                self.log.debug("Attempt 1 returned path: %s", dest, path=dest)
-                if dest.exists() and dest.stat().st_size > 0:
-                    self.log.info("Attempt 1 successful", path=dest.name)
-                    return dest
-        except Exception as exception:
-            self.log.warning(f"Attempt 1 failed: {exception}")
+                if ytdlp_format:
+                    # let yt-dlp use its own per-client headers
+                    opts["format"] = ytdlp_format
+                else:
+                    opts["http_headers"] = headers or get_fake_headers()
 
-        # Attempt 2: Fallback
-        try:
-            target_url = url if "googlevideo.com" not in url else self.link.link
-            dest_tmpl = self.storage_dir / f"{self.update_id}_{self.link.id}.%(ext)s"
-            self.log.debug(
-                "Attempt 2: Fallback to source", target=target_url, template=dest_tmpl
-            )
-            with yt_dlp.YoutubeDL(
-                {
-                    **ytdlp_opts_base,
-                    "outtmpl": str(dest_tmpl),
-                    "http_headers": headers or get_fake_headers(),
-                    "cookiefile": get_yt_cookies_stream(bot_settings),
-                }
-            ) as ydl:
-                info = await loop.run_in_executor(
-                    None,
-                    lambda: ydl.extract_info(target_url, download=True),
-                )
-                dest = Path(ydl.prepare_filename(info))
-                self.log.debug("Attempt 2 returned path: %s", dest, path=dest)
+                with yt_dlp.YoutubeDL(opts) as ydl:
+                    info = await loop.run_in_executor(
+                        None,
+                        lambda: ydl.extract_info(target_url, download=True),
+                    )
+                    # final path after merge/postprocessing
+                    if downloads := info.get("requested_downloads"):
+                        dest = Path(downloads[0]["filepath"])
+                    else:
+                        dest = Path(ydl.prepare_filename(info))
+                self.log.debug("Attempt %s returned path: %s", number, dest)
                 if dest.exists() and dest.stat().st_size > 0:
-                    self.log.info("Attempt 2 successful", path=dest.name)
+                    self.log.info("Attempt %s successful", number, path=dest.name)
                     return dest
-        except Exception as exception:
-            self.log.error(f"Attempt 2 failed: {exception}")
+            except Exception as exception:
+                self.log.warning(f"Attempt {number} failed: {exception}")
         return None
 
     async def _download_direct(self, url, headers, **kwargs) -> Optional[Path]:

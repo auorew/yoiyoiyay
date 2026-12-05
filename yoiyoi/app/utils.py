@@ -13,7 +13,7 @@ from typing import AsyncGenerator, Optional
 import structlog
 
 # app strings
-from yoiyoi.app import IM_MAX, SUCCESS, TO_FMT, VI_FMT
+from yoiyoi.app import IM_MAX, SUCCESS, VI_FMT
 
 # cache dir
 from yoiyoi.bot import CACHE_DIR
