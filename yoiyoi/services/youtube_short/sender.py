@@ -48,7 +48,11 @@ class YouTubeShortSender(BaseSender):
         info = await get_info(self.link, YouTubeShortStyle, self.chat, media)
         videos = [x for x in media.content if isinstance(x, YouTubeShortContent)]
         # best quality first (see get_ytdlp_links); try a few that fit the limit
-        candidates = [v for v in videos if 0 < v.size < MAX_VIDEO_SIZE][:3]
+        fitting = [v for v in videos if 0 < v.size < MAX_VIDEO_SIZE]
+        # entries without a format are the cookie last resort: always try them last
+        specific = [v for v in fitting if v.kwargs.get("ytdlp_format")]
+        last_resort = [v for v in fitting if not v.kwargs.get("ytdlp_format")]
+        candidates = specific[:3] + last_resort
         if not candidates:
             raise SenderError(
                 message="is too large to be uploaded or has no suitable format.",
@@ -62,6 +66,7 @@ class YouTubeShortSender(BaseSender):
             self.log.info(
                 "Downloading YouTube Short.",
                 ytdlp_format=target_video.kwargs.get("ytdlp_format"),
+                ytdlp_profile=target_video.kwargs.get("ytdlp_profile"),
                 size=target_video.size,
             )
             videopath, filepath = await self.download_helper(

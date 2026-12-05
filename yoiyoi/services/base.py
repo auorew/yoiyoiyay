@@ -130,6 +130,29 @@ ytdlp_opts_base = {
 }
 
 
+# yt-dlp "profiles": the same video can expose different formats depending on
+# which clients / cookies are used, so extraction and download must agree.
+YTDLP_PROFILES = ("nocookies", "cookies")
+YTDLP_DEFAULT_PROFILE = "cookies"
+
+
+def ytdlp_profile_opts(profile: str) -> dict:
+    """yt-dlp overrides for a profile ("cookies" == previous behaviour)."""
+    if profile == "nocookies":
+        # Signed-out + yt-dlp's default clients (tv/visionos) return full https
+        # DASH up to 1440p, while the cookie-compatible clients get SABR-only.
+        # Keep the PO token provider settings, drop the player_client override.
+        return {
+            "cookiefile": None,
+            "extractor_args": {
+                k: v
+                for k, v in ytdlp_opts_base["extractor_args"].items()
+                if k != "youtube"
+            },
+        }
+    return {"cookiefile": get_yt_cookies_stream(bot_settings)}
+
+
 def get_ytdlp_proxy() -> Optional[str]:
     """Same proxy rule as the extraction step, so IP-bound URLs/PO tokens match."""
     if proxy_manager.active and proxy_manager.request_attempts <= RETRY_PROXY_MAX_TRIES:
@@ -236,12 +259,15 @@ class BaseSender(ABC):
         filename="",
         to_ext="",
         ytdlp_format: Optional[str] = None,
+        ytdlp_profile: str = YTDLP_DEFAULT_PROFILE,
         **kwargs,
     ):
         """Orchestrates the download and processing flow."""
         # downloading
         if self._is_youtube_or_hls(url):
-            filepath = await self._download_youtube(url, headers, ytdlp_format)
+            filepath = await self._download_youtube(
+                url, headers, ytdlp_format, ytdlp_profile
+            )
         else:
             filepath = await self._download_direct(url, headers, **kwargs)
 
@@ -490,13 +516,19 @@ class BaseSender(ABC):
         url: str,
         headers: Optional[dict],
         ytdlp_format: Optional[str] = None,
+        ytdlp_profile: str = YTDLP_DEFAULT_PROFILE,
     ) -> Optional[Path]:
         """Downloads (and merges DASH video+audio) with yt-dlp.
 
         With `ytdlp_format` the URL is a watch URL and yt-dlp does the whole job,
         including chunked googlevideo requests that avoid throttling.
         """
-        self.log.debug("Entered yt-dlp download", url=url, format=ytdlp_format)
+        self.log.debug(
+            "Entered yt-dlp download",
+            url=url,
+            format=ytdlp_format,
+            profile=ytdlp_profile,
+        )
         loop = asyncio.get_running_loop()
 
         # Attempt 1: given URL; Attempt 2: source link (only if it differs)
@@ -512,7 +544,7 @@ class BaseSender(ABC):
                 opts = {
                     **ytdlp_opts_base,
                     "outtmpl": dest_tmpl,
-                    "cookiefile": get_yt_cookies_stream(bot_settings),
+                    **ytdlp_profile_opts(ytdlp_profile),
                     "proxy": get_ytdlp_proxy(),
                 }
                 if ytdlp_format:
