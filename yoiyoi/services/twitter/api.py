@@ -16,7 +16,6 @@ import re
 import time
 
 from typing import Any, Optional
-from urllib.parse import parse_qs, urlsplit
 
 # download from any network now
 import gallery_dl
@@ -71,11 +70,14 @@ TWITTER_LINK = "https://twitter.com"
 # tweet URL
 TWEET_URL = f"{TWITTER_LINK}/i/status"
 
-# twitter image host
-PHOTO_URL = "https://pbs.twimg.com/media"
-
 # shortened twitter link
 TCO_RE = re.compile(r"https?://t\.co/\w+")
+
+# x.com link (also www. and mobile.), but not x.company.com or x.com.evil.com
+XCOM_RE = re.compile(
+    r"(?P<scheme>https?://)(?:(?:www|mobile)\.)?x\.com(?!\.?[\w-])",
+    re.IGNORECASE,
+)
 
 # fixtweet facets that never carry a link
 FIXTWEET_SKIPPED_FACETS = frozenset({"mention", "hashtag", "inline_media", "italic"})
@@ -262,52 +264,30 @@ def _to_datetime(value: str | datetime.datetime) -> datetime.datetime:
     return value
 
 
-@dataclasses.dataclass(frozen=True)
-class PhotoFile:
-    """Identity of a twitter photo, independent of the size it is served in."""
+def photo_links(url: str) -> Optional[tuple[str, ...]]:
+    """Builds download links of a photo for every size, the best quality first.
 
-    name: str
-    # as twitter writes it in `?format=`: "jpg", "png" or "webp"
-    format: str
-
-
-def parse_photo_url(url: str) -> Optional[PhotoFile]:
-    """Extracts photo name and format from any form twitter/backends use:
-
-    * https://pbs.twimg.com/media/NAME.jpg
-    * https://pbs.twimg.com/media/NAME.jpg?name=orig
-    * https://pbs.twimg.com/media/NAME.jpg:orig
-    * https://pbs.twimg.com/media/NAME?format=jpg&name=orig
-    * https://pbs.twimg.com/media/NAME?format=png&name=4096x4096
-
-    The size in the URL is ignored on purpose, see photo_links().
-    """
-    parts = urlsplit(url)
-    if not parts.path.startswith("/media/"):
-        return None
-    # "NAME.jpg:orig" is the legacy way of asking for a size
-    stem = parts.path.removeprefix("/media/").partition(":")[0]
-    name, _, extension = stem.partition(".")
-    query_format = (parse_qs(parts.query).get("format") or [""])[0]
-    photo_format = (query_format or extension).lower()
-    # twitter calls it "jpg" in urls, though "jpeg" is the same thing
-    if photo_format == "jpeg":
-        photo_format = "jpg"
-    if not name or not photo_format:
-        return None
-    return PhotoFile(name=name, format=photo_format)
-
-
-def photo_links(photo: PhotoFile) -> tuple[str, ...]:
-    """Builds download links for every size, the best quality first.
-
-    Links are always built from the photo identity, never taken from the
+    Links are built from the photo id and format only, never taken from the
     backend as is: backends hand out different sizes (".jpg" is a medium one,
     "name=small" is a thumbnail), and the best one is what must be downloaded.
+    Understands every url form (see TWI["file"]): "NAME.jpg", "NAME.jpg?name=orig",
+    "NAME?format=jpg&name=orig", "NAME?format=png&name=4096x4096".
+
+    Args:
+        url (str): photo url given by a backend
+
+    Returns:
+        Optional[tuple[str, ...]]: links, None if url is not a twitter photo
     """
-    return tuple(
-        f"{PHOTO_URL}/{photo.name}?format={photo.format}&name={size}" for size in QUALITY
-    )
+    if not (matched := TWI["file"].search(url)):
+        return None
+    args = matched.groupdict()
+    return tuple(TWI["image"].format(**args, size=size) for size in QUALITY)
+
+
+def normalize_twitter_links(text: str) -> str:
+    """Replaces x.com links with twitter.com ones."""
+    return XCOM_RE.sub(r"\g<scheme>twitter.com", text)
 
 
 def expand_text_links(tweet: Tweet) -> str:
@@ -315,6 +295,7 @@ def expand_text_links(tweet: Tweet) -> str:
 
     * regular links are replaced with their expanded version,
     * links to the tweet's own media are removed,
+    * x.com links are replaced with twitter.com ones,
     * the quoted tweet link is appended unless the text already has it.
 
     Args:
@@ -330,6 +311,8 @@ def expand_text_links(tweet: Tweet) -> str:
         text = text.replace(link.tcourl, "" if link.media else link.url)
     # remove media links that backend didn't report as links
     text = re.sub(TWI["media"], "", text).strip()
+    # some backends (e.g. gallery-dl) give the text with x.com links already
+    text = normalize_twitter_links(text)
     # place quoted tweet link after 2 new lines, but don't duplicate it
     quote = tweet.quotedTweet
     if quote and getattr(quote, "url", None) and str(quote.id) not in text:
@@ -661,47 +644,81 @@ async def get_from_twimg_api(tweet_id: int) -> Optional[Tweet]:
 # ---------------------------------------------------------------------------
 
 
+def _configure_gallery_dl_twitter() -> None:
+    gallery_dl.config.set(("extractor", "twitter"), "browser", "firefox:linux")
+    gallery_dl.config.set(("extractor", "twitter"), "csrf", "cookies")
+    if getattr(bot_settings, "tw_user", None):
+        gallery_dl.config.set(("extractor", "twitter"), "username", bot_settings.tw_user)
+    if getattr(bot_settings, "tw_pass", None):
+        gallery_dl.config.set(("extractor", "twitter"), "password", bot_settings.tw_pass)
+
+    cookies: dict[str, str] = {}
+    if getattr(bot_settings, "tw_token", None):
+        cookies["auth_token"] = bot_settings.tw_token
+    if getattr(bot_settings, "tw_cookie", None):
+        cookies["ct0"] = bot_settings.tw_cookie
+    if cookies:
+        gallery_dl.config.set(("extractor", "twitter"), "cookies", cookies)
+
+
+_configure_gallery_dl_twitter()
+
+
+def _apply_extractor_cookies(extractor: Any) -> None:
+    """Ensures auth_token and ct0 are set on the initialized extractor cookie jar."""
+    jar = getattr(extractor, "cookies", None)
+    if jar is None:
+        return
+    domain = getattr(extractor, "cookies_domain", ".x.com") or ".x.com"
+    for name, value in (
+        ("auth_token", getattr(bot_settings, "tw_token", None)),
+        ("ct0", getattr(bot_settings, "tw_cookie", None)),
+    ):
+        if value:
+            jar.set(name, value, domain=domain, path="/")
+
+
+def _run_gallery_dl_job(url: str) -> tuple[int, Any, list]:
+    """Initializes extractor and runs DataJob in a worker thread."""
+    data_job = gallery_dl.job.DataJob(url, file=None)
+    extractor = data_job.extractor
+    if extractor is not None:
+        extractor.initialize()
+        _apply_extractor_cookies(extractor)
+    status = data_job.run()
+    return status, data_job.exception, list(data_job.data)
+
+
+# ---------------------------------------------------------------------------
+# graphql (gallery-dl)
+# ---------------------------------------------------------------------------
+
+
 async def get_info_from_twitter_graphql(tweet_id: int) -> Optional[list]:
-    url = f"https://x.com/i/status/{tweet_id}"
+    url = f"{TWEET_URL}/{tweet_id}"
     log.info("Starting Twitter GraphQL extraction...", url=url)
 
     try:
-        # Initialize DataJob without file output
-        data_job = gallery_dl.job.DataJob(url, file=None)
-        log.debug("DataJob initialized.", extractor=type(data_job.extractor).__name__)
+        status, job_exc, messages = await asyncio.to_thread(_run_gallery_dl_job, url)
 
-        # Execute extraction in a separate thread to prevent blocking asyncio
-        # (to_thread copies the context, so logs from there keep it as well)
-        status = await asyncio.to_thread(data_job.run)
-
-        # 1. Log internal exception caught inside DataJob.run()
-        if data_job.exception:
+        if job_exc:
             log.error(
                 "DataJob caught an internal exception during run.",
-                exc_type=type(data_job.exception).__name__,
-                exc=str(data_job.exception),
+                exc_type=type(job_exc).__name__,
+                exc=str(job_exc),
             )
 
-        # 2. Log summary of collected message counts
         log.debug(
             "Extraction finished.",
             status=status,
-            posts=len(data_job.data_post),
-            meta=len(data_job.data_meta),
-            messages=len(data_job.data),
+            messages=len(messages),
         )
 
-        # 3. Check for successful extractions
-        if data_job.data:
-            log.info("Successfully extracted metadata.", messages=len(data_job.data))
-            return data_job.data
+        if messages:
+            log.info("Successfully extracted metadata.", messages=len(messages))
+            return messages
 
-        log.warning(
-            "No data extracted.",
-            status=status,
-            posts=data_job.data_post,
-            meta=data_job.data_meta,
-        )
+        log.warning("No data extracted.", status=status)
 
     except gallery_dl.exception.StopExtraction as ex:
         log.error("Twitter extraction stopped prematurely.", reason=str(ex))
@@ -711,54 +728,130 @@ async def get_info_from_twitter_graphql(tweet_id: int) -> Optional[list]:
     return None
 
 
+def _parse_graphql_user(
+    user_result: Optional[dict], fallback_id: Any = 0
+) -> Optional[User]:
+    if not isinstance(user_result, dict):
+        return None
+    core = user_result.get("core") or {}
+    legacy = user_result.get("legacy") or {}
+    username = core.get("screen_name") or legacy.get("screen_name")
+    if not username:
+        return None
+    return User(
+        username=username,
+        id=_int(user_result.get("rest_id"), _int(fallback_id)),
+        displayname=core.get("name") or legacy.get("name") or username,
+    )
+
+
+def _tweet_from_graphql_obj(item: dict, fallback_id: int) -> Optional[Tweet]:
+    """Builds a Tweet from a raw GraphQL Tweet object (with legacy/core/media)."""
+    legacy = item.get("legacy")
+    if not isinstance(legacy, dict):
+        return None
+
+    media_info = (
+        (legacy.get("extended_entities") or {}).get("media")
+        or (legacy.get("entities") or {}).get("media")
+        or []
+    )
+    if not media_info:
+        return None
+
+    user_result = ((item.get("core") or {}).get("user_results") or {}).get("result")
+    user = _parse_graphql_user(user_result, fallback_id=legacy.get("user_id_str"))
+    if not user:
+        return None
+
+    tweet_id = _int(legacy.get("id_str") or item.get("rest_id"), fallback_id)
+    tweet_date = _to_datetime(legacy["created_at"])
+
+    quote_info: Optional[Tweet] = None
+    quote_result = (item.get("quoted_status_result") or {}).get("result")
+    if isinstance(quote_result, dict) and "tombstone" not in quote_result:
+        qlegacy = quote_result.get("legacy") or {}
+        if qlegacy:
+            q_user_result = (
+                (quote_result.get("core") or {}).get("user_results") or {}
+            ).get("result")
+            q_user = _parse_graphql_user(
+                q_user_result, fallback_id=qlegacy.get("user_id_str")
+            )
+            quote_id = _int(qlegacy.get("id_str") or quote_result.get("rest_id"))
+            quote_url = (legacy.get("quoted_status_permalink") or {}).get("expanded") or (
+                TWI["link"].format(id=quote_id, author=q_user.username)
+                if q_user and quote_id
+                else ""
+            )
+            quote_info = Tweet(
+                url=quote_url,
+                date=_to_datetime(qlegacy["created_at"]),
+                rawContent=qlegacy.get("full_text", ""),
+                renderedContent=qlegacy.get("full_text", ""),
+                id=quote_id,
+                user=q_user,
+                replyCount=_int(qlegacy.get("reply_count")),
+                retweetCount=_int(qlegacy.get("retweet_count")),
+                likeCount=_int(qlegacy.get("favorite_count")),
+                quoteCount=_int(qlegacy.get("quote_count")),
+                conversationId=_int(qlegacy.get("conversation_id_str"), quote_id),
+                lang=qlegacy.get("lang", "en"),
+            )
+
+    links = _twimg_links(legacy.get("entities") or {}) or None
+    media = [_twimg_medium(m) for m in media_info]
+
+    return Tweet(
+        url=TWI["link"].format(id=tweet_id, author=user.username),
+        date=tweet_date,
+        rawContent=legacy.get("full_text", ""),
+        renderedContent=legacy.get("full_text", ""),
+        id=tweet_id,
+        user=user,
+        replyCount=_int(legacy.get("reply_count")),
+        retweetCount=_int(legacy.get("retweet_count")),
+        likeCount=_int(legacy.get("favorite_count")),
+        quoteCount=_int(legacy.get("quote_count")),
+        conversationId=_int(legacy.get("conversation_id_str"), tweet_id),
+        lang=legacy.get("lang", "en"),
+        links=links,
+        quotedTweet=quote_info,
+        media=media,
+    )
+
+
 @backend("graphql")
 async def get_from_twitter_api(tweet_id: int) -> Optional[Tweet]:
-    """Gets tweet info from official twitter api by tweet id
-
-    Note: gallery-dl returns an already prepared text: t.co links are expanded
-    and the trailing media link is removed, so `links` stays empty.
-
-    Args:
-        tweet_id (int): tweet id
-
-    Returns:
-        Optional[Tweet]: tweet dictionary
-    """
+    """Gets tweet info via gallery_dl in the same Tweet format as other backends."""
     api_data = await get_info_from_twitter_graphql(tweet_id)
-
     if not api_data:
         log.error("No data received from gallery-dl extraction.")
         return None
 
+    # 1. Raw GraphQL Tweet dict format
+    for item in api_data:
+        if isinstance(item, dict) and item.get("legacy"):
+            tweet = _tweet_from_graphql_obj(item, fallback_id=tweet_id)
+            if tweet:
+                _log_parsed(tweet)
+                return tweet
+
+    # 2. gallery_dl message tuple format: [2, post_dict] and [3, url, media_dict]
     post_data = None
     media_items = []
-
-    # Unpack gallery-dl message tuples:
-    # [2, post_dict] -> Message.Directory (Tweet metadata)
-    # [3, url, media_dict] -> Message.Url (Media metadata)
-    if isinstance(api_data, list):
-        for item in api_data:
-            if isinstance(item, (list, tuple)):
-                msg_type = item[0]
-                if msg_type == 2 and len(item) >= 2 and isinstance(item[1], dict):
-                    post_data = item[1]
-                elif msg_type == 3 and len(item) >= 3 and isinstance(item[2], dict):
-                    media_items.append((item[1], item[2]))
-            elif isinstance(item, dict):
-                if not post_data:
-                    post_data = item
-                if "type" in item or "filename" in item:
-                    media_items.append((item.get("url"), item))
-    elif isinstance(api_data, dict):
-        post_data = api_data
+    for item in api_data:
+        if isinstance(item, (list, tuple)):
+            msg_type = item[0]
+            if msg_type == 2 and len(item) >= 2 and isinstance(item[1], dict):
+                post_data = item[1]
+            elif msg_type == 3 and len(item) >= 3 and isinstance(item[2], dict):
+                media_items.append((item[1], item[2]))
 
     if not post_data:
         log.error("Failed to extract tweet metadata.")
         return None
 
-    log.debug("Loaded gallery-dl tweet metadata.", json=post_data)
-
-    # 1. Parse User
     user_info = post_data.get("user") or post_data.get("author") or {}
     username = user_info.get("name")
     if not username:
@@ -770,22 +863,17 @@ async def get_from_twitter_api(tweet_id: int) -> Optional[Tweet]:
         id=_int(user_info.get("id")),
         displayname=user_info.get("nick") or username,
     )
-
-    # 2. Parse Text Content
     tweet_text = post_data.get("content", "")
+    tweet_date = _to_datetime(post_data["date"])
 
-    # 3. Parse Media Items
     tweet_media = []
     for media_url, media_meta in media_items:
         media_type = media_meta.get("type", "photo")
-
         if media_type == "photo":
-            # url is like ".../NAME?format=jpg&name=orig", kept as is
             tweet_media.append(Photo(previewUrl=media_url, fullUrl=media_url))
         else:
-            # Video or GIF
-            if "variants" in media_meta:
-                variants = [
+            variants = (
+                [
                     VideoVariant(
                         url=v.get("url"),
                         contentType=v.get("content_type", "video/mp4"),
@@ -793,15 +881,15 @@ async def get_from_twitter_api(tweet_id: int) -> Optional[Tweet]:
                     )
                     for v in media_meta["variants"]
                 ]
-            else:
-                variants = [
+                if "variants" in media_meta
+                else [
                     VideoVariant(
                         url=media_url,
                         contentType="video/mp4",
                         bitrate=_int(media_meta.get("bitrate")),
                     )
                 ]
-
+            )
             tweet_media.append(
                 Video(
                     thumbnailUrl=media_meta.get("thumbnail"),
@@ -810,12 +898,6 @@ async def get_from_twitter_api(tweet_id: int) -> Optional[Tweet]:
                 )
             )
 
-    # gallery-dl always sends dates as datetime (or "YYYY-MM-DD HH:MM:SS" string)
-    tweet_date = _to_datetime(post_data["date"])
-
-    # 4. Quoted tweet: gallery-dl gives only its id, not the body.
-    # Its link is already in the text if the author pasted it, which
-    # expand_text_links() knows how to handle.
     quote_info = None
     if quoted_id := _int(post_data.get("quoted_id")):
         quote_info = Tweet(
@@ -834,10 +916,7 @@ async def get_from_twitter_api(tweet_id: int) -> Optional[Tweet]:
         )
 
     tweet = Tweet(
-        url=TWI["link"].format(
-            id=tweet_id,
-            author=tweet_user.username,
-        ),
+        url=TWI["link"].format(id=tweet_id, author=tweet_user.username),
         date=tweet_date,
         rawContent=tweet_text,
         renderedContent=tweet_text,
@@ -872,18 +951,11 @@ async def process_twitter_medium(medium: Medium) -> Optional[TweetContent]:
         Optional[TweetContent]: processed content
     """
     if isinstance(medium, Photo):
-        if not (photo := parse_photo_url(medium.fullUrl)):
+        if not (links := photo_links(medium.fullUrl)):
             log.critical("Couldn't parse file.", url=medium.fullUrl)
             return
         # best quality first, the sender downloads the first link
-        links = photo_links(photo)
-        log.debug(
-            "Photo links built.",
-            source=medium.fullUrl,
-            name=photo.name,
-            format=photo.format,
-            best=links[0],
-        )
+        log.debug("Photo links built.", source=medium.fullUrl, best=links[0])
         return TweetContent(
             "photo",
             links,
@@ -987,8 +1059,8 @@ async def get_twitter_links(
     with bound_contextvars(tweet_id=tweet_id):
         for get_tweet in (
             get_from_twimg_api,  # from twitter
-            # get_from_twitter_api,  # great
             get_from_fixtweet_api,  # great
+            get_from_twitter_api,  # great
         ):
             try:
                 tweet = await get_tweet(tweet_id)

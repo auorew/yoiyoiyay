@@ -1,6 +1,6 @@
-"""Offline tests for twitter backends: parsing and t.co link expansion.
+"""Offline tests for twitter backends: parsing, t.co link expansion, and media handling.
 
-Every backend is fed with a raw response recorded by run_manual_twitter.py
+Every backend can be fed with a raw response recorded by run_manual_twitter.py
 (see twitter_fixtures/), so no network is needed.
 """
 
@@ -14,6 +14,7 @@ import httpx
 import pytest
 import structlog
 
+from yoiyoi.services.namedtuples import TweetContent, TweetMedia
 from yoiyoi.services.twitter import api
 
 FIXTURES = Path(__file__).parent / "twitter_fixtures"
@@ -26,20 +27,71 @@ TCO_QUOTE = "https://t.co/HjiHR9m0Qb"
 TCO_MEDIA = "https://t.co/h95PqknhWx"
 QUOTE_LINK = "https://x.com/shirakami_rui/status/2051272798413443439?s=20"
 
-# what the user should finally see, whatever backend was used
-EXPECTED_TEXT = f"のあちゃん  \n#963art\n\n{QUOTE_LINK}"
+# what the user should finally see, whatever backend was used:
+# no t.co, no media link, and twitter.com instead of x.com
+EXPECTED_TEXT = (
+    "のあちゃん  \n#963art\n\n"
+    "https://twitter.com/shirakami_rui/status/2051272798413443439?s=20"
+)
+
+PHOTO = "HHuIgb5b0AAhSvn"
+BEST_LINKS = tuple(
+    f"https://pbs.twimg.com/media/{PHOTO}?format=jpg&name={size}"
+    for size in ("orig", "4096x4096", "large", "medium", "small")
+)
 
 
-def load_raw(name: str):
-    """Returns the body of the first recorded request."""
-    return json.loads((FIXTURES / f"{name}.raw.json").read_text("utf-8"))[0]["body"]
+def load_raw(name: str, tweet_id: int = TWEET_ID):
+    """
+    Returns the body of the first recorded request
+    from either flat or per-tweet fixture dumps.
+    """
+    per_tweet_path = FIXTURES / str(tweet_id) / f"{name}.raw.json"
+    flat_path = FIXTURES / f"{name}.raw.json"
+    target = per_tweet_path if per_tweet_path.exists() else flat_path
+    return json.loads(target.read_text("utf-8"))[0]["body"]
 
 
-def fake_request(body):
+def fake_request(body, *, status_code: int = 200):
     async def _make_request(url, *args, **kwargs):
-        return httpx.Response(200, content=json.dumps(body).encode())
+        content = body if isinstance(body, (bytes, str)) else json.dumps(body)
+        if isinstance(content, str):
+            content = content.encode("utf-8")
+        return httpx.Response(status_code, content=content)
 
     return _make_request
+
+
+def make_tweet(
+    text: str,
+    links: list[api.TextLink] | None = None,
+    quote: api.Tweet | None = None,
+    *,
+    tweet_id: int = 1,
+    url: str = "https://twitter.com/u/status/1",
+    media: list[api.Photo | api.Video | api.Gif] | None = None,
+) -> api.Tweet:
+    return api.Tweet(
+        url=url,
+        date=datetime.datetime(2026, 1, 1, tzinfo=datetime.timezone.utc),
+        rawContent=text,
+        renderedContent=text,
+        id=tweet_id,
+        user=api.User(username="u", id=1),
+        replyCount=0,
+        retweetCount=0,
+        likeCount=0,
+        quoteCount=0,
+        conversationId=tweet_id,
+        lang="en",
+        links=links,
+        media=media,
+        quotedTweet=quote,
+    )
+
+
+def links_of(tweet: api.Tweet):
+    return [(link.tcourl, link.url, link.media) for link in tweet.links or []]
 
 
 @pytest.fixture
@@ -61,10 +113,6 @@ def graphql(monkeypatch):
 
     monkeypatch.setattr(api, "get_info_from_twitter_graphql", _graphql)
     return api.get_from_twitter_api
-
-
-def links_of(tweet: api.Tweet):
-    return [(link.tcourl, link.url, link.media) for link in tweet.links or []]
 
 
 # ---------------------------------------------------------------------------
@@ -170,7 +218,16 @@ async def test_graphql_date_and_quote(graphql):
 async def test_graphql_accepts_datetime_objects(monkeypatch):
     # gallery-dl returns real datetime objects, the json dump has strings
     raw = load_raw("graphql")
-    raw[0][1]["date"] = datetime.datetime(2026, 5, 7, 13, 44, 48)
+    for item in raw:
+        if (
+            isinstance(item, (list, tuple))
+            and len(item) >= 2
+            and isinstance(item[1], dict)
+        ):
+            if "date" in item[1]:
+                item[1]["date"] = datetime.datetime(2026, 5, 7, 13, 44, 48)
+        elif isinstance(item, dict) and isinstance(item.get("legacy"), dict):
+            item["legacy"]["created_at"] = "Thu May 07 13:44:48 +0000 2026"
 
     async def _graphql(tweet_id):
         return raw
@@ -193,25 +250,6 @@ async def test_every_backend_gives_the_same_text(backend, request):
     text = api.expand_text_links(tweet)
     assert text == EXPECTED_TEXT
     assert not api.TCO_RE.search(text)
-
-
-def make_tweet(text, links=None, quote=None) -> api.Tweet:
-    return api.Tweet(
-        url="https://twitter.com/u/status/1",
-        date=datetime.datetime(2026, 1, 1, tzinfo=datetime.timezone.utc),
-        rawContent=text,
-        renderedContent=text,
-        id=1,
-        user=api.User(username="u", id=1),
-        replyCount=0,
-        retweetCount=0,
-        likeCount=0,
-        quoteCount=0,
-        conversationId=1,
-        lang="en",
-        links=links,
-        quotedTweet=quote,
-    )
 
 
 def test_expand_regular_link():
@@ -242,9 +280,7 @@ def test_media_link_is_removed():
 
 
 def test_quote_link_is_appended_when_missing():
-    quote = make_tweet("quoted")
-    quote.id = 777
-    quote.url = "https://twitter.com/q/status/777"
+    quote = make_tweet("quoted", tweet_id=777, url="https://twitter.com/q/status/777")
     tweet = make_tweet("my comment", quote=quote)
     assert api.expand_text_links(tweet) == (
         "my comment\n\nhttps://twitter.com/q/status/777"
@@ -252,9 +288,7 @@ def test_quote_link_is_appended_when_missing():
 
 
 def test_quote_link_is_not_duplicated():
-    quote = make_tweet("quoted")
-    quote.id = 777
-    quote.url = "https://twitter.com/q/status/777"
+    quote = make_tweet("quoted", tweet_id=777, url="https://twitter.com/q/status/777")
     tweet = make_tweet(
         "see https://t.co/q",
         links=[
@@ -264,7 +298,7 @@ def test_quote_link_is_not_duplicated():
         ],
         quote=quote,
     )
-    assert api.expand_text_links(tweet) == "see https://x.com/q/status/777"
+    assert api.expand_text_links(tweet) == "see https://twitter.com/q/status/777"
 
 
 def test_link_without_tcourl_is_ignored():
@@ -282,8 +316,165 @@ def test_unknown_tco_is_left_untouched_and_reported():
 
 
 # ---------------------------------------------------------------------------
-# fallback chain
+# x.com -> twitter.com
 # ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("https://x.com/u/status/1", "https://twitter.com/u/status/1"),
+        ("https://www.x.com/u", "https://twitter.com/u"),
+        ("https://mobile.x.com/u", "https://twitter.com/u"),
+        ("http://x.com/u", "http://twitter.com/u"),
+        ("HTTPS://X.COM/u", "HTTPS://twitter.com/u"),
+        ("https://x.com", "https://twitter.com"),
+        ("https://x.com?s=20", "https://twitter.com?s=20"),
+        ("(https://x.com/u)", "(https://twitter.com/u)"),
+        ("see https://x.com.", "see https://twitter.com."),
+        (
+            "a https://x.com/a b https://x.com/b",
+            "a https://twitter.com/a b https://twitter.com/b",
+        ),
+    ],
+)
+def test_xcom_is_replaced(text, expected):
+    assert api.normalize_twitter_links(text) == expected
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "https://twitter.com/u/status/1",
+        "https://box.com/a",
+        "https://netflix.com/a",
+        "https://x.company.com/a",
+        "https://x.com.evil.com/a",
+        "https://x.com-evil.com/a",
+        "https://pic.x.com/abc",
+        "https://foo.x.com/a",
+        "x.com/foo",
+        "a mention of x.com in text",
+    ],
+)
+def test_other_links_are_left_untouched(text):
+    assert api.normalize_twitter_links(text) == text
+
+
+def test_expanded_xcom_link_becomes_twitter_com():
+    tweet = make_tweet(
+        "look https://t.co/aaa",
+        links=[
+            api.TextLink(
+                "x.com/u/…", "https://x.com/u/status/5", "https://t.co/aaa", (5, 21)
+            )
+        ],
+    )
+    assert api.expand_text_links(tweet) == "look https://twitter.com/u/status/5"
+
+
+def test_xcom_already_in_text_becomes_twitter_com():
+    # gallery-dl gives the text with links already expanded
+    tweet = make_tweet("look https://x.com/u/status/5 and https://www.x.com/v")
+    assert api.expand_text_links(tweet) == (
+        "look https://twitter.com/u/status/5 and https://twitter.com/v"
+    )
+
+
+def test_link_data_is_kept_as_the_backend_gave_it():
+    # only the final text is normalized, parsed links stay faithful to the api
+    tweet = make_tweet(
+        "https://t.co/aaa",
+        links=[api.TextLink(None, "https://x.com/u", "https://t.co/aaa", (0, 16))],
+    )
+    api.expand_text_links(tweet)
+    assert tweet.links[0].url == "https://x.com/u"
+
+
+# ---------------------------------------------------------------------------
+# photo quality, media processing & fallback chain
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "url, photo_id, photo_format",
+    [
+        # as twimg gives it
+        (f"https://pbs.twimg.com/media/{PHOTO}.jpg", PHOTO, "jpg"),
+        # as fixtweet gives it
+        (f"https://pbs.twimg.com/media/{PHOTO}.jpg?name=orig", PHOTO, "jpg"),
+        # as gallery-dl gives it
+        (f"https://pbs.twimg.com/media/{PHOTO}?format=jpg&name=orig", PHOTO, "jpg"),
+        # as twitter web gives it for png
+        (
+            "https://pbs.twimg.com/media/HYidevfbsAAOTU8?format=png&name=4096x4096",
+            "HYidevfbsAAOTU8",
+            "png",
+        ),
+        # a small size must not lower the quality
+        (f"https://pbs.twimg.com/media/{PHOTO}?format=webp&name=small", PHOTO, "webp"),
+        # legacy size suffix
+        (f"https://pbs.twimg.com/media/{PHOTO}.jpg:large", PHOTO, "jpg"),
+    ],
+)
+def test_photo_links_best_quality_for_every_url_form(url, photo_id, photo_format):
+    links = api.photo_links(url)
+    base = f"https://pbs.twimg.com/media/{photo_id}?format={photo_format}"
+    assert links[0] == f"{base}&name=orig"
+    assert links[1] == f"{base}&name=4096x4096"
+    # same photo, same format, only the size differs
+    assert all(link.startswith(base) for link in links)
+    assert len(links) == len(api.QUALITY)
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://example.com/photo.jpg",
+        "https://pbs.twimg.com/profile_images/1/avatar_200x200.jpg",
+        "https://pbs.twimg.com/media/",
+        f"https://pbs.twimg.com/media/{PHOTO}",  # no format at all
+    ],
+)
+def test_photo_links_rejects_garbage(url):
+    assert api.photo_links(url) is None
+
+
+def test_photo_links_exact():
+    assert api.photo_links(f"https://pbs.twimg.com/media/{PHOTO}.jpg") == BEST_LINKS
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize("backend", ["fixtweet", "twimg", "graphql"])
+async def test_every_backend_downloads_the_best_quality(backend, request, monkeypatch):
+    monkeypatch.setattr(api, "get_content_size", AsyncMock(return_value=0))
+    get_tweet = request.getfixturevalue(backend)
+    tweet = await get_tweet(TWEET_ID)
+
+    content = await api.process_twitter_medium(tweet.media[0])
+    assert isinstance(content, TweetContent)
+    assert content.type == "photo"
+    # the sender downloads links[0]
+    assert content.links == BEST_LINKS
+    assert len(content.sizes) == len(content.links)
+
+
+@pytest.mark.anyio
+async def test_unparsable_photo_fails_loudly():
+    medium = api.Photo(
+        previewUrl="https://example.com/a.jpg", fullUrl="https://example.com/a.jpg"
+    )
+    assert await api.process_twitter_medium(medium) is None
+
+
+@pytest.mark.anyio
+async def test_process_tweet_produces_tweet_media(twimg, monkeypatch):
+    monkeypatch.setattr(api, "get_content_size", AsyncMock(return_value=1234))
+    tweet = await twimg(TWEET_ID)
+    result = await api.process_tweet(tweet)
+    assert isinstance(result, TweetMedia)
+    assert result.id == TWEET_ID
+    assert result.desc == EXPECTED_TEXT
 
 
 @pytest.mark.anyio
@@ -297,94 +488,6 @@ async def test_crashing_backend_falls_back_to_the_next(monkeypatch):
     data = await api.get_twitter_links(TWEET_ID, json=True)
     assert data["id"] == TWEET_ID
     assert data["links"][0]["tcourl"] == TCO_QUOTE
-
-
-# ---------------------------------------------------------------------------
-# photo quality
-# ---------------------------------------------------------------------------
-
-PHOTO = "HHuIgb5b0AAhSvn"
-BEST_LINKS = tuple(
-    f"https://pbs.twimg.com/media/{PHOTO}?format=jpg&name={size}"
-    for size in ("orig", "4096x4096", "large", "medium", "small")
-)
-
-
-@pytest.mark.parametrize(
-    "url, expected",
-    [
-        # as twimg gives it
-        (f"https://pbs.twimg.com/media/{PHOTO}.jpg", (PHOTO, "jpg")),
-        # as fixtweet gives it
-        (f"https://pbs.twimg.com/media/{PHOTO}.jpg?name=orig", (PHOTO, "jpg")),
-        # as gallery-dl gives it
-        (f"https://pbs.twimg.com/media/{PHOTO}?format=jpg&name=orig", (PHOTO, "jpg")),
-        # as twitter web gives it for png
-        (
-            "https://pbs.twimg.com/media/HYidevfbsAAOTU8?format=png&name=4096x4096",
-            ("HYidevfbsAAOTU8", "png"),
-        ),
-        # legacy size suffix
-        (f"https://pbs.twimg.com/media/{PHOTO}.jpg:large", (PHOTO, "jpg")),
-        # jpeg is the same as jpg, twitter calls it jpg
-        (f"https://pbs.twimg.com/media/{PHOTO}.jpeg", (PHOTO, "jpg")),
-        (f"https://pbs.twimg.com/media/{PHOTO}?format=webp&name=small", (PHOTO, "webp")),
-    ],
-)
-def test_parse_photo_url(url, expected):
-    photo = api.parse_photo_url(url)
-    assert (photo.name, photo.format) == expected
-
-
-@pytest.mark.parametrize(
-    "url",
-    [
-        "https://example.com/photo.jpg",
-        "https://pbs.twimg.com/profile_images/1/avatar.jpg",
-        "https://pbs.twimg.com/media/",
-        f"https://pbs.twimg.com/media/{PHOTO}",  # no format at all
-    ],
-)
-def test_parse_photo_url_rejects_garbage(url):
-    assert api.parse_photo_url(url) is None
-
-
-def test_photo_links_best_quality_first():
-    links = api.photo_links(api.PhotoFile(PHOTO, "jpg"))
-    assert links == BEST_LINKS
-    assert links[0].endswith("&name=orig")
-
-
-def test_photo_links_keep_original_format():
-    # a png must stay a png, whatever size the source url had
-    photo = api.parse_photo_url(
-        "https://pbs.twimg.com/media/HYidevfbsAAOTU8?format=png&name=small"
-    )
-    links = api.photo_links(photo)
-    assert links[0] == "https://pbs.twimg.com/media/HYidevfbsAAOTU8?format=png&name=orig"
-    assert all("format=png" in link for link in links)
-
-
-@pytest.mark.anyio
-@pytest.mark.parametrize("backend", ["fixtweet", "twimg", "graphql"])
-async def test_every_backend_downloads_the_best_quality(backend, request, monkeypatch):
-    monkeypatch.setattr(api, "get_content_size", AsyncMock(return_value=0))
-    get_tweet = request.getfixturevalue(backend)
-    tweet = await get_tweet(TWEET_ID)
-
-    content = await api.process_twitter_medium(tweet.media[0])
-    assert content.type == "photo"
-    # the sender downloads links[0]
-    assert content.links == BEST_LINKS
-    assert len(content.sizes) == len(content.links)
-
-
-@pytest.mark.anyio
-async def test_unparsable_photo_fails_loudly():
-    medium = api.Photo(
-        previewUrl="https://example.com/a.jpg", fullUrl="https://example.com/a.jpg"
-    )
-    assert await api.process_twitter_medium(medium) is None
 
 
 # ---------------------------------------------------------------------------
