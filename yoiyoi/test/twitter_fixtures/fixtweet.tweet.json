@@ -1,0 +1,80 @@
+{
+  "url": "https://twitter.com/shirakami_rui/status/2052384152918589462",
+  "date": "2026-05-07 13:44:48+00:00",
+  "rawContent": "のあちゃん  \n#963art\n\nhttps://t.co/HjiHR9m0Qb https://t.co/h95PqknhWx",
+  "renderedContent": "のあちゃん  \n#963art\n\nhttps://x.com/shirakami_rui/status/2051272798413443439?s=20",
+  "id": 2052384152918589462,
+  "user": {
+    "username": "shirakami_rui",
+    "id": 1458622202065334272,
+    "displayname": "神代るい"
+  },
+  "replyCount": 0,
+  "retweetCount": 136,
+  "likeCount": 2164,
+  "quoteCount": 0,
+  "conversationId": 2052384152918589462,
+  "lang": "ja",
+  "links": [
+    {
+      "text": "x.com/shirakami_rui/…",
+      "url": "https://x.com/shirakami_rui/status/2051272798413443439?s=20",
+      "tcourl": "https://t.co/HjiHR9m0Qb",
+      "indices": [
+        17,
+        40
+      ],
+      "media": false
+    },
+    {
+      "text": "pic.x.com/h95PqknhWx",
+      "url": "https://x.com/shirakami_rui/status/2052384152918589462/photo/1",
+      "tcourl": "https://t.co/h95PqknhWx",
+      "indices": [
+        41,
+        64
+      ],
+      "media": true
+    }
+  ],
+  "media": [
+    {
+      "previewUrl": "https://pbs.twimg.com/media/HHuIgb5b0AAhSvn.jpg?name=orig",
+      "fullUrl": "https://pbs.twimg.com/media/HHuIgb5b0AAhSvn.jpg?name=orig",
+      "kind": "Photo",
+      "altText": ""
+    }
+  ],
+  "quotedTweet": {
+    "url": "https://twitter.com/shirakami_rui/status/2051272798413443439",
+    "date": "2026-05-04 12:08:40+00:00",
+    "rawContent": "のあちゃん \n#963art https://t.co/D3V4sWH61o",
+    "renderedContent": "のあちゃん \n#963art",
+    "id": 2051272798413443439,
+    "user": {
+      "username": "shirakami_rui",
+      "id": 1458622202065334272,
+      "displayname": "神代るい"
+    },
+    "replyCount": 0,
+    "retweetCount": 302,
+    "likeCount": 2961,
+    "quoteCount": 1,
+    "conversationId": 2051272798413443439,
+    "lang": "ja",
+    "links": [
+      {
+        "text": "pic.x.com/D3V4sWH61o",
+        "url": "https://x.com/shirakami_rui/status/2051272798413443439/photo/1",
+        "tcourl": "https://t.co/D3V4sWH61o",
+        "indices": [
+          15,
+          38
+        ],
+        "media": true
+      }
+    ],
+    "media": null,
+    "quotedTweet": null
+  }
+}

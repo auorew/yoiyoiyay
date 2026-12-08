@@ -1,0 +1,371 @@
+[
+  {
+    "url": "https://cdn.syndication.twimg.com/tweet-result",
+    "params": {
+      "id": "2052384152918589462",
+      "lang": "en",
+      "token": "ghostery"
+    },
+    "status": 200,
+    "body": {
+      "__typename": "Tweet",
+      "favorite_count": 2164,
+      "lang": "ja",
+      "possibly_sensitive": false,
+      "created_at": "2026-05-07T13:44:48.000Z",
+      "display_text_range": [
+        0,
+        40
+      ],
+      "entities": {
+        "hashtags": [
+          {
+            "indices": [
+              8,
+              15
+            ],
+            "text": "963art"
+          }
+        ],
+        "media": [
+          {
+            "display_url": "pic.x.com/h95PqknhWx",
+            "expanded_url": "https://x.com/shirakami_rui/status/2052384152918589462/photo/1",
+            "indices": [
+              41,
+              64
+            ],
+            "url": "https://t.co/h95PqknhWx"
+          }
+        ],
+        "urls": [
+          {
+            "display_url": "x.com/shirakami_rui/…",
+            "expanded_url": "https://x.com/shirakami_rui/status/2051272798413443439?s=20",
+            "indices": [
+              17,
+              40
+            ],
+            "url": "https://t.co/HjiHR9m0Qb"
+          }
+        ]
+      },
+      "id_str": "2052384152918589462",
+      "text": "のあちゃん  \n#963art\n\nhttps://t.co/HjiHR9m0Qb https://t.co/h95PqknhWx",
+      "user": {
+        "id_str": "1458622202065334272",
+        "name": "神代るい",
+        "screen_name": "shirakami_rui",
+        "is_blue_verified": false,
+        "profile_image_shape": "Circle",
+        "verified": false,
+        "profile_image_url_https": "https://pbs.twimg.com/profile_images/2052731225849331712/RcHJ9tad_normal.jpg"
+      },
+      "edit_control": {
+        "edit_tweet_ids": [
+          "2052384152918589462"
+        ],
+        "editable_until_msecs": "1778165088000",
+        "edits_remaining": "5",
+        "is_edit_eligible": true
+      },
+      "mediaDetails": [
+        {
+          "display_url": "pic.x.com/h95PqknhWx",
+          "expanded_url": "https://x.com/shirakami_rui/status/2052384152918589462/photo/1",
+          "ext_media_availability": {
+            "status": "Available"
+          },
+          "indices": [
+            41,
+            64
+          ],
+          "media_url_https": "https://pbs.twimg.com/media/HHuIgb5b0AAhSvn.jpg",
+          "original_info": {
+            "focus_rects": [
+              {
+                "h": 671,
+                "w": 1199,
+                "x": 0,
+                "y": 0
+              },
+              {
+                "h": 848,
+                "w": 848,
+                "x": 145,
+                "y": 0
+              },
+              {
+                "h": 848,
+                "w": 744,
+                "x": 197,
+                "y": 0
+              },
+              {
+                "h": 848,
+                "w": 424,
+                "x": 357,
+                "y": 0
+              },
+              {
+                "h": 848,
+                "w": 1199,
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "height": 848,
+            "width": 1199
+          },
+          "sizes": {
+            "large": {
+              "h": 848,
+              "resize": "fit",
+              "w": 1199
+            },
+            "medium": {
+              "h": 848,
+              "resize": "fit",
+              "w": 1199
+            },
+            "small": {
+              "h": 481,
+              "resize": "fit",
+              "w": 680
+            },
+            "thumb": {
+              "h": 150,
+              "resize": "crop",
+              "w": 150
+            }
+          },
+          "type": "photo",
+          "url": "https://t.co/h95PqknhWx"
+        }
+      ],
+      "photos": [
+        {
+          "backgroundColor": {
+            "red": 204,
+            "green": 214,
+            "blue": 221
+          },
+          "cropCandidates": [
+            {
+              "h": 671,
+              "w": 1199,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "h": 848,
+              "w": 848,
+              "x": 145,
+              "y": 0
+            },
+            {
+              "h": 848,
+              "w": 744,
+              "x": 197,
+              "y": 0
+            },
+            {
+              "h": 848,
+              "w": 424,
+              "x": 357,
+              "y": 0
+            },
+            {
+              "h": 848,
+              "w": 1199,
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "expandedUrl": "https://x.com/shirakami_rui/status/2052384152918589462/photo/1",
+          "url": "https://pbs.twimg.com/media/HHuIgb5b0AAhSvn.jpg",
+          "width": 1199,
+          "height": 848
+        }
+      ],
+      "conversation_count": 0,
+      "news_action_type": "conversation",
+      "quoted_tweet": {
+        "favorite_count": 2961,
+        "lang": "ja",
+        "possibly_sensitive": false,
+        "reply_count": 0,
+        "retweet_count": 302,
+        "created_at": "2026-05-04T12:08:40.000Z",
+        "display_text_range": [
+          0,
+          14
+        ],
+        "entities": {
+          "hashtags": [
+            {
+              "indices": [
+                7,
+                14
+              ],
+              "text": "963art"
+            }
+          ],
+          "media": [
+            {
+              "display_url": "pic.x.com/D3V4sWH61o",
+              "expanded_url": "https://x.com/shirakami_rui/status/2051272798413443439/photo/1",
+              "indices": [
+                15,
+                38
+              ],
+              "url": "https://t.co/D3V4sWH61o"
+            }
+          ]
+        },
+        "id_str": "2051272798413443439",
+        "text": "のあちゃん \n#963art https://t.co/D3V4sWH61o",
+        "user": {
+          "id_str": "1458622202065334272",
+          "name": "神代るい",
+          "screen_name": "shirakami_rui",
+          "is_blue_verified": false,
+          "profile_image_shape": "Circle",
+          "verified": false,
+          "profile_image_url_https": "https://pbs.twimg.com/profile_images/2052731225849331712/RcHJ9tad_normal.jpg"
+        },
+        "edit_control": {
+          "edit_tweet_ids": [
+            "2051272798413443439"
+          ],
+          "editable_until_msecs": "1777900120000",
+          "edits_remaining": "5",
+          "is_edit_eligible": true
+        },
+        "mediaDetails": [
+          {
+            "display_url": "pic.x.com/D3V4sWH61o",
+            "expanded_url": "https://x.com/shirakami_rui/status/2051272798413443439/photo/1",
+            "ext_media_availability": {
+              "status": "Available"
+            },
+            "indices": [
+              15,
+              38
+            ],
+            "media_url_https": "https://pbs.twimg.com/media/HHeVt6tbQAApVtp.jpg",
+            "original_info": {
+              "focus_rects": [
+                {
+                  "h": 2292,
+                  "w": 4093,
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "h": 2894,
+                  "w": 2894,
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "h": 2894,
+                  "w": 2539,
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "h": 2894,
+                  "w": 1447,
+                  "x": 402,
+                  "y": 0
+                },
+                {
+                  "h": 2894,
+                  "w": 4093,
+                  "x": 0,
+                  "y": 0
+                }
+              ],
+              "height": 2894,
+              "width": 4093
+            },
+            "sizes": {
+              "large": {
+                "h": 1448,
+                "resize": "fit",
+                "w": 2048
+              },
+              "medium": {
+                "h": 848,
+                "resize": "fit",
+                "w": 1200
+              },
+              "small": {
+                "h": 481,
+                "resize": "fit",
+                "w": 680
+              },
+              "thumb": {
+                "h": 150,
+                "resize": "crop",
+                "w": 150
+              }
+            },
+            "type": "photo",
+            "url": "https://t.co/D3V4sWH61o"
+          }
+        ],
+        "photos": [
+          {
+            "backgroundColor": {
+              "red": 204,
+              "green": 214,
+              "blue": 221
+            },
+            "cropCandidates": [
+              {
+                "h": 2292,
+                "w": 4093,
+                "x": 0,
+                "y": 0
+              },
+              {
+                "h": 2894,
+                "w": 2894,
+                "x": 0,
+                "y": 0
+              },
+              {
+                "h": 2894,
+                "w": 2539,
+                "x": 0,
+                "y": 0
+              },
+              {
+                "h": 2894,
+                "w": 1447,
+                "x": 402,
+                "y": 0
+              },
+              {
+                "h": 2894,
+                "w": 4093,
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "expandedUrl": "https://x.com/shirakami_rui/status/2051272798413443439/photo/1",
+            "url": "https://pbs.twimg.com/media/HHeVt6tbQAApVtp.jpg",
+            "width": 4093,
+            "height": 2894
+          }
+        ],
+        "isEdited": false,
+        "isStaleEdit": false
+      },
+      "isEdited": false,
+      "isStaleEdit": false
+    }
+  }
+]

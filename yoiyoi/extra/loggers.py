@@ -31,6 +31,7 @@ JSONFORMAT_HANDLER = "jsonformat"
 JSONFORMAT_FORMATTER = "jsonformat_formatter"
 
 BASE_PREPROCESSORS = [
+    structlog.contextvars.merge_contextvars,
     add_global_info,
     structlog.stdlib.add_logger_name,
     structlog.stdlib.add_log_level,

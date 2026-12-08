@@ -1,0 +1,44 @@
+{
+  "url": "https://twitter.com/shirakami_rui/status/2052384152918589462",
+  "date": "2026-05-07 13:44:48+00:00",
+  "rawContent": "のあちゃん  \n#963art\n\nhttps://x.com/shirakami_rui/status/2051272798413443439?s=20",
+  "renderedContent": "のあちゃん  \n#963art\n\nhttps://x.com/shirakami_rui/status/2051272798413443439?s=20",
+  "id": 2052384152918589462,
+  "user": {
+    "username": "shirakami_rui",
+    "id": 1458622202065334272,
+    "displayname": "神代るい"
+  },
+  "replyCount": 0,
+  "retweetCount": 136,
+  "likeCount": 2164,
+  "quoteCount": 0,
+  "conversationId": 2052384152918589462,
+  "lang": "ja",
+  "links": null,
+  "media": [
+    {
+      "previewUrl": "https://pbs.twimg.com/media/HHuIgb5b0AAhSvn?format=jpg&name=orig",
+      "fullUrl": "https://pbs.twimg.com/media/HHuIgb5b0AAhSvn?format=jpg&name=orig",
+      "kind": "Photo",
+      "altText": ""
+    }
+  ],
+  "quotedTweet": {
+    "url": "https://twitter.com/i/status/2051272798413443439",
+    "date": "2026-05-07 13:44:48+00:00",
+    "rawContent": "",
+    "renderedContent": "",
+    "id": 2051272798413443439,
+    "user": null,
+    "replyCount": 0,
+    "retweetCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "conversationId": 2051272798413443439,
+    "lang": "",
+    "links": null,
+    "media": null,
+    "quotedTweet": null
+  }
+}

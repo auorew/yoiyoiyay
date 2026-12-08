@@ -1,0 +1,223 @@
+[
+  {
+    "url": "https://api.fxtwitter.com/i/status/2052384152918589462",
+    "params": null,
+    "status": 200,
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/shirakami_rui/status/2052384152918589462",
+        "id": "2052384152918589462",
+        "text": "のあちゃん  \n#963art\n\nhttps://x.com/shirakami_rui/status/2051272798413443439?s=20",
+        "raw_text": {
+          "text": "のあちゃん  \n#963art\n\nhttps://t.co/HjiHR9m0Qb https://t.co/h95PqknhWx",
+          "display_text_range": [
+            0,
+            40
+          ],
+          "facets": [
+            {
+              "type": "hashtag",
+              "indices": [
+                8,
+                15
+              ],
+              "original": "963art"
+            },
+            {
+              "type": "url",
+              "indices": [
+                17,
+                40
+              ],
+              "original": "https://t.co/HjiHR9m0Qb",
+              "replacement": "https://x.com/shirakami_rui/status/2051272798413443439?s=20",
+              "display": "x.com/shirakami_rui/…"
+            },
+            {
+              "type": "media",
+              "indices": [
+                41,
+                64
+              ],
+              "id": "2052384146023239680",
+              "display": "pic.x.com/h95PqknhWx",
+              "original": "https://t.co/h95PqknhWx",
+              "replacement": "https://x.com/shirakami_rui/status/2052384152918589462/photo/1"
+            }
+          ]
+        },
+        "author": {
+          "screen_name": "shirakami_rui",
+          "url": "https://x.com/shirakami_rui",
+          "id": "1458622202065334272",
+          "followers": 711,
+          "following": 4189,
+          "likes": 10239,
+          "media_count": 59,
+          "name": "神代るい",
+          "description": "セナちゃん、のあちゃん推し！！\nご依頼ご相談DMまで。(こちらで活動するきっかけにもなってみたい)　　　　　\nサブ→@shirakami_rui_i",
+          "raw_description": {
+            "text": "セナちゃん、のあちゃん推し！！\nご依頼ご相談DMまで。(こちらで活動するきっかけにもなってみたい)　　　　　\nサブ→@shirakami_rui_i",
+            "facets": []
+          },
+          "location": "推しが尊い",
+          "banner_url": "https://pbs.twimg.com/profile_banners/1458622202065334272/1665018195",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2052731225849331712/RcHJ9tad_200x200.jpg",
+          "joined": "Thu Nov 11 02:27:02 +0000 2021",
+          "protected": false,
+          "website": {
+            "url": "https://foriio.com/kamishirorui",
+            "display_url": "foriio.com/kamishirorui"
+          },
+          "verification": {
+            "verified": false,
+            "verified_at": null,
+            "type": null
+          },
+          "avatar_color": null
+        },
+        "replies": 0,
+        "retweets": 136,
+        "likes": 2164,
+        "bookmarks": 153,
+        "quotes": 0,
+        "created_at": "Thu May 07 13:44:48 +0000 2026",
+        "created_timestamp": 1778161488,
+        "possibly_sensitive": false,
+        "views": 28473,
+        "is_note_tweet": false,
+        "community_note": null,
+        "lang": "ja",
+        "replying_to": null,
+        "replying_to_status": null,
+        "media": {
+          "all": [
+            {
+              "type": "photo",
+              "id": "2052384146023239680",
+              "url": "https://pbs.twimg.com/media/HHuIgb5b0AAhSvn.jpg?name=orig",
+              "width": 1199,
+              "height": 848
+            }
+          ],
+          "photos": [
+            {
+              "type": "photo",
+              "id": "2052384146023239680",
+              "url": "https://pbs.twimg.com/media/HHuIgb5b0AAhSvn.jpg?name=orig",
+              "width": 1199,
+              "height": 848
+            }
+          ]
+        },
+        "quote": {
+          "url": "https://x.com/shirakami_rui/status/2051272798413443439",
+          "id": "2051272798413443439",
+          "text": "のあちゃん \n#963art",
+          "raw_text": {
+            "text": "のあちゃん \n#963art https://t.co/D3V4sWH61o",
+            "display_text_range": [
+              0,
+              14
+            ],
+            "facets": [
+              {
+                "type": "hashtag",
+                "indices": [
+                  7,
+                  14
+                ],
+                "original": "963art"
+              },
+              {
+                "type": "media",
+                "indices": [
+                  15,
+                  38
+                ],
+                "id": "2051272771376988160",
+                "display": "pic.x.com/D3V4sWH61o",
+                "original": "https://t.co/D3V4sWH61o",
+                "replacement": "https://x.com/shirakami_rui/status/2051272798413443439/photo/1"
+              }
+            ]
+          },
+          "author": {
+            "screen_name": "shirakami_rui",
+            "url": "https://x.com/shirakami_rui",
+            "id": "1458622202065334272",
+            "followers": 711,
+            "following": 4189,
+            "likes": 10239,
+            "media_count": 59,
+            "name": "神代るい",
+            "description": "セナちゃん、のあちゃん推し！！\nご依頼ご相談DMまで。(こちらで活動するきっかけにもなってみたい)　　　　　\nサブ→@shirakami_rui_i",
+            "raw_description": {
+              "text": "セナちゃん、のあちゃん推し！！\nご依頼ご相談DMまで。(こちらで活動するきっかけにもなってみたい)　　　　　\nサブ→@shirakami_rui_i",
+              "facets": []
+            },
+            "location": "推しが尊い",
+            "banner_url": "https://pbs.twimg.com/profile_banners/1458622202065334272/1665018195",
+            "avatar_url": "https://pbs.twimg.com/profile_images/2052731225849331712/RcHJ9tad_200x200.jpg",
+            "joined": "Thu Nov 11 02:27:02 +0000 2021",
+            "protected": false,
+            "website": {
+              "url": "https://foriio.com/kamishirorui",
+              "display_url": "foriio.com/kamishirorui"
+            },
+            "verification": {
+              "verified": false,
+              "verified_at": null,
+              "type": null
+            },
+            "avatar_color": null
+          },
+          "replies": 0,
+          "retweets": 302,
+          "likes": 2961,
+          "bookmarks": 247,
+          "quotes": 1,
+          "created_at": "Mon May 04 12:08:40 +0000 2026",
+          "created_timestamp": 1777896520,
+          "possibly_sensitive": false,
+          "views": 51046,
+          "is_note_tweet": false,
+          "community_note": null,
+          "lang": "ja",
+          "replying_to": null,
+          "replying_to_status": null,
+          "media": {
+            "all": [
+              {
+                "type": "photo",
+                "id": "2051272771376988160",
+                "url": "https://pbs.twimg.com/media/HHeVt6tbQAApVtp.jpg?name=orig",
+                "width": 4093,
+                "height": 2894
+              }
+            ],
+            "photos": [
+              {
+                "type": "photo",
+                "id": "2051272771376988160",
+                "url": "https://pbs.twimg.com/media/HHeVt6tbQAApVtp.jpg?name=orig",
+                "width": 4093,
+                "height": 2894
+              }
+            ]
+          },
+          "twitter_card": "summary_large_image",
+          "color": null,
+          "provider": "twitter",
+          "reposted_by": null
+        },
+        "twitter_card": "summary_large_image",
+        "color": null,
+        "provider": "twitter",
+        "reposted_by": null
+      }
+    }
+  }
+]
