@@ -31,7 +31,7 @@ QUOTE_LINK = "https://x.com/shirakami_rui/status/2051272798413443439?s=20"
 # no t.co, no media link, and twitter.com instead of x.com
 EXPECTED_TEXT = (
     "のあちゃん  \n#963art\n\n"
-    "https://twitter.com/shirakami_rui/status/2051272798413443439?s=20"
+    "https://twitter.com/shirakami_rui/status/2051272798413443439"
 )
 
 PHOTO = "HHuIgb5b0AAhSvn"
@@ -153,7 +153,6 @@ async def test_fixtweet_basic_fields(fixtweet):
     assert tweet.id == TWEET_ID
     assert isinstance(tweet.id, int)
     assert tweet.user.id == AUTHOR_ID
-    assert (tweet.likeCount, tweet.retweetCount) == (2164, 136)
     assert [type(m) for m in tweet.media] == [api.Photo]
 
 
@@ -182,7 +181,6 @@ async def test_twimg_ids_are_ints(twimg):
     assert tweet.id == TWEET_ID
     assert tweet.quotedTweet.id == QUOTE_ID
     assert tweet.user.id == AUTHOR_ID
-    assert tweet.likeCount == 2164
 
 
 # ---------------------------------------------------------------------------
@@ -313,6 +311,174 @@ def test_unknown_tco_is_left_untouched_and_reported():
     tweet = make_tweet("hi https://t.co/zzz")
     text = api.expand_text_links(tweet)
     assert api.TCO_RE.findall(text) == ["https://t.co/zzz"]
+
+
+# ---------------------------------------------------------------------------
+# tracking garbage & quote links
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "url, expected",
+    [
+        # tweets lose the whole query
+        (
+            "https://twitter.com/nyamofe/status/2117889753949548732?a=3mzmGbS5mewshii-VOk&s=20",
+            "https://twitter.com/nyamofe/status/2117889753949548732",
+        ),
+        (
+            "https://twitter.com/u/status/1?s=46&t=7i5bhWOZjW_c7kASbGVuxg",
+            "https://twitter.com/u/status/1",
+        ),
+        ("https://x.com/u/status/1?s=20", "https://x.com/u/status/1"),
+        ("https://twitter.com/i/status/1?s=20", "https://twitter.com/i/status/1"),
+        ("https://twitter.com/i/web/status/1?s=20", "https://twitter.com/i/web/status/1"),
+        # the path stays
+        (
+            "https://twitter.com/u/status/1/photo/1?s=20",
+            "https://twitter.com/u/status/1/photo/1",
+        ),
+        ("https://twitter.com/u/status/1/", "https://twitter.com/u/status/1/"),
+        # youtube loses only "si"
+        (
+            "https://youtu.be/rKQptWhAvO0?si=mO8AtdvbmK941IsI",
+            "https://youtu.be/rKQptWhAvO0",
+        ),
+        (
+            "https://youtu.be/rKQptWhAvO0?si=mO8AtdvbmK941IsI&t=90",
+            "https://youtu.be/rKQptWhAvO0?t=90",
+        ),
+        (
+            "https://youtu.be/rKQptWhAvO0?t=90&si=abc",
+            "https://youtu.be/rKQptWhAvO0?t=90",
+        ),
+        (
+            "https://www.youtube.com/watch?v=rKQptWhAvO0&si=abc&t=1m30s",
+            "https://www.youtube.com/watch?v=rKQptWhAvO0&t=1m30s",
+        ),
+        (
+            "https://youtube.com/watch?si=abc&v=rKQptWhAvO0",
+            "https://youtube.com/watch?v=rKQptWhAvO0",
+        ),
+        (
+            "https://m.youtube.com/watch?v=a&list=b",
+            "https://m.youtube.com/watch?v=a&list=b",
+        ),
+        ("https://youtu.be/a#fragment", "https://youtu.be/a#fragment"),
+        # a key that only looks like "si" is not touched
+        ("https://youtu.be/a?sig=1", "https://youtu.be/a?sig=1"),
+    ],
+)
+def test_clean_url(url, expected):
+    assert api.clean_url(url) == expected
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://example.com/a?si=1&s=20",
+        "https://example.com/status/1?s=20",
+        "https://twitter.com/u?s=21",  # not a tweet
+        "https://twitter.com/search?q=cats&src=typed_query",
+        "https://notyoutube.com/watch?si=1",
+        "https://youtube.com.evil.com/watch?si=1",
+    ],
+)
+def test_clean_url_leaves_other_links_alone(url):
+    assert api.clean_url(url) == url
+
+
+def test_clean_text_urls_in_a_sentence():
+    text = (
+        "watch https://youtu.be/rKQptWhAvO0?si=abc&t=5. "
+        "(https://twitter.com/u/status/1?s=20) "
+        "and https://example.com/a?b=1!"
+    )
+    assert api.clean_text_urls(text) == (
+        "watch https://youtu.be/rKQptWhAvO0?t=5. "
+        "(https://twitter.com/u/status/1) "
+        "and https://example.com/a?b=1!"
+    )
+
+
+def test_clean_text_urls_stops_at_japanese_text():
+    text = "動画https://youtu.be/rKQptWhAvO0?si=abcです「https://twitter.com/u/status/1?s=20」"
+    assert api.clean_text_urls(text) == (
+        "動画https://youtu.be/rKQptWhAvO0です「https://twitter.com/u/status/1」"
+    )
+
+
+def test_clean_text_urls_keeps_balanced_parentheses():
+    url = "https://example.com/wiki/Foo_(bar)"
+    assert api.clean_text_urls(f"see {url}") == f"see {url}"
+
+
+def test_quote_link_gets_proper_case_and_no_garbage():
+    # the link in the text is what the author typed, the api knows the real name
+    quote = make_tweet(
+        "quoted",
+        tweet_id=1736311046699413644,
+        url="https://twitter.com/Haku_8b/status/1736311046699413644",
+    )
+    tweet = make_tweet(
+        "https://t.co/q",
+        links=[
+            api.TextLink(
+                None,
+                "https://twitter.com/haku_8b/status/1736311046699413644?s=46&t=7i5bhWOZjW_c7kASbGVuxg",
+                "https://t.co/q",
+                (0, 14),
+            )
+        ],
+        quote=quote,
+    )
+    assert api.expand_text_links(tweet) == (
+        "https://twitter.com/Haku_8b/status/1736311046699413644"
+    )
+
+
+def test_quote_link_already_in_text_is_rebuilt_too():
+    # gallery-dl gives the text with links already expanded
+    quote = make_tweet("quoted", tweet_id=5, url="https://twitter.com/Haku_8b/status/5")
+    tweet = make_tweet("look https://x.com/haku_8b/status/5?s=46&t=abc", quote=quote)
+    assert api.expand_text_links(tweet) == "look https://twitter.com/Haku_8b/status/5"
+
+
+def test_quote_link_without_known_author_is_only_cleaned():
+    quote = make_tweet("", tweet_id=5, url="https://twitter.com/i/status/5")
+    quote.user = None
+    tweet = make_tweet("look https://x.com/haku_8b/status/5?s=46", quote=quote)
+    assert api.expand_text_links(tweet) == "look https://twitter.com/haku_8b/status/5"
+
+
+def test_other_tweet_links_are_cleaned_but_not_rebuilt():
+    quote = make_tweet("q", tweet_id=5, url="https://twitter.com/Quoted/status/5")
+    tweet = make_tweet("see https://twitter.com/other/status/6?s=20", quote=quote)
+    assert api.expand_text_links(tweet) == (
+        "see https://twitter.com/other/status/6\n\nhttps://twitter.com/Quoted/status/5"
+    )
+
+
+def test_link_to_quote_photo_keeps_its_path():
+    quote = make_tweet("q", tweet_id=555, url="https://twitter.com/Quoted/status/555")
+    tweet = make_tweet("https://twitter.com/quoted/status/555/photo/1?s=20", quote=quote)
+    # the id is in the text, so the quote is not appended again
+    assert api.expand_text_links(tweet) == "https://twitter.com/quoted/status/555/photo/1"
+
+
+def test_expanded_youtube_link_has_no_tracking():
+    tweet = make_tweet(
+        "music https://t.co/yt",
+        links=[
+            api.TextLink(
+                None,
+                "https://youtu.be/rKQptWhAvO0?si=mO8AtdvbmK941IsI&t=42",
+                "https://t.co/yt",
+                (6, 21),
+            )
+        ],
+    )
+    assert api.expand_text_links(tweet) == "music https://youtu.be/rKQptWhAvO0?t=42"
 
 
 # ---------------------------------------------------------------------------

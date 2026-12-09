@@ -1,0 +1,44 @@
+{
+  "url": "https://twitter.com/nyamofe/status/2119988415290921445",
+  "date": "2026-11-10 03:00:00+00:00",
+  "rawContent": "(LITE ver.)\n\nhttps://x.com/nyamofe/status/2117889753949548732?a=3mzmGbS5mewshii-VOk&s=20",
+  "renderedContent": "(LITE ver.)\n\nhttps://x.com/nyamofe/status/2117889753949548732?a=3mzmGbS5mewshii-VOk&s=20",
+  "id": 2119988415290921445,
+  "user": {
+    "username": "nyamofe",
+    "id": 1219853459354083329,
+    "displayname": "にゃもふぇ｜COMITIA158【い55a】"
+  },
+  "replyCount": 0,
+  "retweetCount": 84,
+  "likeCount": 1013,
+  "quoteCount": 0,
+  "conversationId": 2119988415290921445,
+  "lang": "en",
+  "links": null,
+  "media": [
+    {
+      "previewUrl": "https://pbs.twimg.com/media/HWuuC47aQAA1AIF?format=jpg&name=orig",
+      "fullUrl": "https://pbs.twimg.com/media/HWuuC47aQAA1AIF?format=jpg&name=orig",
+      "kind": "Photo",
+      "altText": ""
+    }
+  ],
+  "quotedTweet": {
+    "url": "https://twitter.com/i/status/2117889753949548732",
+    "date": "2026-11-10 03:00:00+00:00",
+    "rawContent": "",
+    "renderedContent": "",
+    "id": 2117889753949548732,
+    "user": null,
+    "replyCount": 0,
+    "retweetCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "conversationId": 2117889753949548732,
+    "lang": "",
+    "links": null,
+    "media": null,
+    "quotedTweet": null
+  }
+}

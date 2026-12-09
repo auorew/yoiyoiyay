@@ -1,0 +1,90 @@
+{
+  "url": "https://twitter.com/nonNo__12/status/1739631430853083400",
+  "date": "2023-12-26 12:57:08+00:00",
+  "rawContent": "璞さんの「シックス・フィート・アンダー/Aqu3ra」cover動画にてイラスト描かせていただきました！\nよろしくお願いいたします🪽\nhttps://t.co/fezjTM3hPA https://t.co/IO4BjdD6Yi",
+  "renderedContent": "璞さんの「シックス・フィート・アンダー/Aqu3ra」cover動画にてイラスト描かせていただきました！\nよろしくお願いいたします🪽\nhttps://x.com/haku_8b/status/1736311046699413644?s=46&t=7i5bhWOZjW_c7kASbGVuxg",
+  "id": 1739631430853083400,
+  "user": {
+    "username": "nonNo__12",
+    "id": 1286949025841782784,
+    "displayname": "あかの"
+  },
+  "replyCount": 0,
+  "retweetCount": 12,
+  "likeCount": 168,
+  "quoteCount": 0,
+  "conversationId": 1739631430853083400,
+  "lang": "ja",
+  "links": [
+    {
+      "text": "x.com/haku_8b/status…",
+      "url": "https://x.com/haku_8b/status/1736311046699413644?s=46&t=7i5bhWOZjW_c7kASbGVuxg",
+      "tcourl": "https://t.co/fezjTM3hPA",
+      "indices": [
+        67,
+        90
+      ],
+      "media": false
+    },
+    {
+      "text": "pic.x.com/IO4BjdD6Yi",
+      "url": "https://x.com/nonNo__12/status/1739631430853083400/photo/1",
+      "tcourl": "https://t.co/IO4BjdD6Yi",
+      "indices": [
+        91,
+        114
+      ],
+      "media": true
+    }
+  ],
+  "media": [
+    {
+      "previewUrl": "https://pbs.twimg.com/media/GCRpkJWbEAAH7LA.jpg?name=orig",
+      "fullUrl": "https://pbs.twimg.com/media/GCRpkJWbEAAH7LA.jpg?name=orig",
+      "kind": "Photo",
+      "altText": ""
+    }
+  ],
+  "quotedTweet": {
+    "url": "https://twitter.com/Haku_8b/status/1736311046699413644",
+    "date": "2023-12-17 09:03:07+00:00",
+    "rawContent": "シックス・フィート・アンダー/Aqu3ra (cover)\n\nfull: https://t.co/mULBEWPdOt\n\n##歌い手さんMIX師さん動画師さん絵師さんPさんと繋がりたい\n#歌ってみた https://t.co/MGdyrZMIvQ",
+    "renderedContent": "シックス・フィート・アンダー/Aqu3ra (cover)\n\nfull: https://youtu.be/iowrdXDfiEc\n\n##歌い手さんMIX師さん動画師さん絵師さんPさんと繋がりたい\n#歌ってみた",
+    "id": 1736311046699413644,
+    "user": {
+      "username": "Haku_8b",
+      "id": 1657412992190025728,
+      "displayname": "璞"
+    },
+    "replyCount": 1,
+    "retweetCount": 14,
+    "likeCount": 94,
+    "quoteCount": 2,
+    "conversationId": 1736311046699413644,
+    "lang": "ja",
+    "links": [
+      {
+        "text": "youtu.be/iowrdXDfiEc",
+        "url": "https://youtu.be/iowrdXDfiEc",
+        "tcourl": "https://t.co/mULBEWPdOt",
+        "indices": [
+          37,
+          60
+        ],
+        "media": false
+      },
+      {
+        "text": "pic.x.com/MGdyrZMIvQ",
+        "url": "https://x.com/Haku_8b/status/1736311046699413644/video/1",
+        "tcourl": "https://t.co/MGdyrZMIvQ",
+        "indices": [
+          101,
+          124
+        ],
+        "media": true
+      }
+    ],
+    "media": null,
+    "quotedTweet": null
+  }
+}

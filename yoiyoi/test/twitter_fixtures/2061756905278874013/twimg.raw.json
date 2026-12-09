@@ -1,0 +1,396 @@
+[
+  {
+    "url": "https://cdn.syndication.twimg.com/tweet-result",
+    "params": {
+      "id": "2061756905278874013",
+      "lang": "en",
+      "token": "ghostery"
+    },
+    "status": 200,
+    "body": {
+      "__typename": "Tweet",
+      "favorite_count": 10985,
+      "lang": "ja",
+      "possibly_sensitive": false,
+      "created_at": "2026-06-02T10:28:46.000Z",
+      "display_text_range": [
+        0,
+        88
+      ],
+      "entities": {
+        "media": [
+          {
+            "display_url": "pic.x.com/Vs8Hu7U5d6",
+            "expanded_url": "https://x.com/rswxx/status/2061756905278874013/photo/1",
+            "indices": [
+              87,
+              110
+            ],
+            "url": "https://t.co/Vs8Hu7U5d6"
+          }
+        ],
+        "urls": [
+          {
+            "display_url": "x.com/nijisanji_app/…",
+            "expanded_url": "https://x.com/nijisanji_app/status/2061373468558672022",
+            "indices": [
+              63,
+              86
+            ],
+            "url": "https://t.co/PaGKs2G8rN"
+          }
+        ],
+        "user_mentions": [
+          {
+            "id_str": "1871176676451012608",
+            "indices": [
+              49,
+              62
+            ],
+            "name": "蝸堂みかる ♫🐌 にじさんじ",
+            "screen_name": "Kadou_Mikaru"
+          }
+        ]
+      },
+      "id_str": "2061756905278874013",
+      "text": "💛お知らせ💛\n蝸堂みかるちゃんこと、みかるんの誕生日お写真を担当しました☺️お誕生日おめでとう！\n@Kadou_Mikaru\nhttps://t.co/PaGKs2G8rN https://t.co/Vs8Hu7U5d6",
+      "user": {
+        "id_str": "47548667",
+        "name": "イコモチ/Icomochi🍡2日目西あ54ab",
+        "screen_name": "rswxx",
+        "is_blue_verified": true,
+        "profile_image_shape": "Circle",
+        "verified": false,
+        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1475080085183287296/nbfBewH8_normal.jpg"
+      },
+      "edit_control": {
+        "edit_tweet_ids": [
+          "2061756905278874013"
+        ],
+        "editable_until_msecs": "1780399726000",
+        "edits_remaining": "5",
+        "is_edit_eligible": true
+      },
+      "mediaDetails": [
+        {
+          "display_url": "pic.x.com/Vs8Hu7U5d6",
+          "expanded_url": "https://x.com/rswxx/status/2061756905278874013/photo/1",
+          "ext_media_availability": {
+            "status": "Available"
+          },
+          "indices": [
+            87,
+            110
+          ],
+          "media_url_https": "https://pbs.twimg.com/media/HJzT1PMaAAAeK2j.jpg",
+          "original_info": {
+            "focus_rects": [
+              {
+                "h": 437,
+                "w": 780,
+                "x": 0,
+                "y": 563
+              },
+              {
+                "h": 780,
+                "w": 780,
+                "x": 0,
+                "y": 220
+              },
+              {
+                "h": 889,
+                "w": 780,
+                "x": 0,
+                "y": 111
+              },
+              {
+                "h": 1000,
+                "w": 500,
+                "x": 280,
+                "y": 0
+              },
+              {
+                "h": 1000,
+                "w": 780,
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "height": 1000,
+            "width": 780
+          },
+          "sizes": {
+            "large": {
+              "h": 1000,
+              "resize": "fit",
+              "w": 780
+            },
+            "medium": {
+              "h": 1000,
+              "resize": "fit",
+              "w": 780
+            },
+            "small": {
+              "h": 680,
+              "resize": "fit",
+              "w": 530
+            },
+            "thumb": {
+              "h": 150,
+              "resize": "crop",
+              "w": 150
+            }
+          },
+          "type": "photo",
+          "url": "https://t.co/Vs8Hu7U5d6"
+        }
+      ],
+      "photos": [
+        {
+          "backgroundColor": {
+            "red": 204,
+            "green": 214,
+            "blue": 221
+          },
+          "cropCandidates": [
+            {
+              "h": 437,
+              "w": 780,
+              "x": 0,
+              "y": 563
+            },
+            {
+              "h": 780,
+              "w": 780,
+              "x": 0,
+              "y": 220
+            },
+            {
+              "h": 889,
+              "w": 780,
+              "x": 0,
+              "y": 111
+            },
+            {
+              "h": 1000,
+              "w": 500,
+              "x": 280,
+              "y": 0
+            },
+            {
+              "h": 1000,
+              "w": 780,
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "expandedUrl": "https://x.com/rswxx/status/2061756905278874013/photo/1",
+          "url": "https://pbs.twimg.com/media/HJzT1PMaAAAeK2j.jpg",
+          "width": 780,
+          "height": 1000
+        }
+      ],
+      "conversation_count": 29,
+      "news_action_type": "conversation",
+      "quoted_tweet": {
+        "favorite_count": 4690,
+        "lang": "ja",
+        "possibly_sensitive": false,
+        "reply_count": 81,
+        "retweet_count": 451,
+        "created_at": "2026-06-01T09:05:08.000Z",
+        "display_text_range": [
+          0,
+          144
+        ],
+        "entities": {
+          "hashtags": [
+            {
+              "indices": [
+                137,
+                143
+              ],
+              "text": "にじストア"
+            }
+          ],
+          "media": [
+            {
+              "display_url": "pic.x.com/f8JCkMn9c5",
+              "expanded_url": "https://x.com/nijisanji_app/status/2061373468558672022/photo/1",
+              "indices": [
+                144,
+                167
+              ],
+              "url": "https://t.co/f8JCkMn9c5"
+            }
+          ],
+          "urls": [
+            {
+              "display_url": "shop.nijisanji.jp/SSZS-74681.html",
+              "expanded_url": "https://shop.nijisanji.jp/SSZS-74681.html",
+              "indices": [
+                91,
+                114
+              ],
+              "url": "https://t.co/TYhGoAOO4N"
+            }
+          ],
+          "user_mentions": [
+            {
+              "id_str": "1871176676451012608",
+              "indices": [
+                31,
+                44
+              ],
+              "name": "蝸堂みかる ♫🐌 にじさんじ",
+              "screen_name": "Kadou_Mikaru"
+            }
+          ]
+        },
+        "id_str": "2061373468558672022",
+        "text": "【🎂誕生日グッズ＆ボイス販売開始！】\n\n本日より 蝸堂みかる(@Kadou_Mikaru)の誕生日を記念した『誕生日グッズ＆ボイス2026』を販売開始いたしました！\n\n販売ページ▽\nhttps://t.co/TYhGoAOO4N\n\n■販売期間\n6/7(日)23:59まで\n\n#にじストア https://t.co/f8JCkMn9c5",
+        "user": {
+          "id_str": "950967576980422657",
+          "name": "にじさんじ公式🌈🕒",
+          "screen_name": "nijisanji_app",
+          "is_blue_verified": true,
+          "profile_image_shape": "Square",
+          "verified": false,
+          "verified_type": "Business",
+          "profile_image_url_https": "https://pbs.twimg.com/profile_images/2014140978530287616/JBzyrbo-_normal.png"
+        },
+        "edit_control": {
+          "edit_tweet_ids": [
+            "2061373468558672022"
+          ],
+          "editable_until_msecs": "1780308308000",
+          "edits_remaining": "5",
+          "is_edit_eligible": true
+        },
+        "mediaDetails": [
+          {
+            "display_url": "pic.x.com/f8JCkMn9c5",
+            "expanded_url": "https://x.com/nijisanji_app/status/2061373468558672022/photo/1",
+            "ext_media_availability": {
+              "status": "Available"
+            },
+            "indices": [
+              144,
+              167
+            ],
+            "media_url_https": "https://pbs.twimg.com/media/HJt4Pf3awAA4Ypg.jpg",
+            "original_info": {
+              "focus_rects": [
+                {
+                  "h": 672,
+                  "w": 1200,
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "h": 1200,
+                  "w": 1200,
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "h": 1200,
+                  "w": 1053,
+                  "x": 147,
+                  "y": 0
+                },
+                {
+                  "h": 1200,
+                  "w": 600,
+                  "x": 600,
+                  "y": 0
+                },
+                {
+                  "h": 1200,
+                  "w": 1200,
+                  "x": 0,
+                  "y": 0
+                }
+              ],
+              "height": 1200,
+              "width": 1200
+            },
+            "sizes": {
+              "large": {
+                "h": 1200,
+                "resize": "fit",
+                "w": 1200
+              },
+              "medium": {
+                "h": 1200,
+                "resize": "fit",
+                "w": 1200
+              },
+              "small": {
+                "h": 680,
+                "resize": "fit",
+                "w": 680
+              },
+              "thumb": {
+                "h": 150,
+                "resize": "crop",
+                "w": 150
+              }
+            },
+            "type": "photo",
+            "url": "https://t.co/f8JCkMn9c5"
+          }
+        ],
+        "photos": [
+          {
+            "backgroundColor": {
+              "red": 204,
+              "green": 214,
+              "blue": 221
+            },
+            "cropCandidates": [
+              {
+                "h": 672,
+                "w": 1200,
+                "x": 0,
+                "y": 0
+              },
+              {
+                "h": 1200,
+                "w": 1200,
+                "x": 0,
+                "y": 0
+              },
+              {
+                "h": 1200,
+                "w": 1053,
+                "x": 147,
+                "y": 0
+              },
+              {
+                "h": 1200,
+                "w": 600,
+                "x": 600,
+                "y": 0
+              },
+              {
+                "h": 1200,
+                "w": 1200,
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "expandedUrl": "https://x.com/nijisanji_app/status/2061373468558672022/photo/1",
+            "url": "https://pbs.twimg.com/media/HJt4Pf3awAA4Ypg.jpg",
+            "width": 1200,
+            "height": 1200
+          }
+        ],
+        "isEdited": false,
+        "isStaleEdit": false
+      },
+      "isEdited": false,
+      "isStaleEdit": false
+    }
+  }
+]

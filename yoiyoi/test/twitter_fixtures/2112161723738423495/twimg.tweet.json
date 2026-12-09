@@ -1,0 +1,81 @@
+{
+  "url": "https://twitter.com/shi_chi_41/status/2112161723738423495",
+  "date": "2026-10-19 12:39:31+00:00",
+  "rawContent": "改めまして、こちらの動画のイラストを担当しました！🧸\n\nhttps://t.co/L0j6xbOxbO https://t.co/XPWLxciJPW",
+  "renderedContent": "改めまして、こちらの動画のイラストを担当しました！🧸\n\nhttps://t.co/L0j6xbOxbO https://t.co/XPWLxciJPW",
+  "id": 2112161723738423495,
+  "user": {
+    "username": "shi_chi_41",
+    "id": 1015658937658429440,
+    "displayname": "四一"
+  },
+  "replyCount": 0,
+  "retweetCount": 0,
+  "likeCount": 5319,
+  "quoteCount": 0,
+  "conversationId": 2112161723738423495,
+  "lang": "ja",
+  "links": [
+    {
+      "text": "youtu.be/rKQptWhAvO0?si…",
+      "url": "https://youtu.be/rKQptWhAvO0?si=mO8AtdvbmK941IsI",
+      "tcourl": "https://t.co/L0j6xbOxbO",
+      "indices": [
+        28,
+        51
+      ],
+      "media": false
+    },
+    {
+      "text": "pic.x.com/XPWLxciJPW",
+      "url": "https://x.com/shi_chi_41/status/2112161723738423495/photo/1",
+      "tcourl": "https://t.co/XPWLxciJPW",
+      "indices": [
+        52,
+        75
+      ],
+      "media": true
+    }
+  ],
+  "media": [
+    {
+      "previewUrl": "https://pbs.twimg.com/media/HU_n4nebgAIvXjW.jpg",
+      "fullUrl": "https://pbs.twimg.com/media/HU_n4nebgAIvXjW.jpg",
+      "kind": "Photo",
+      "altText": ""
+    },
+    {
+      "previewUrl": "https://pbs.twimg.com/media/HU_n4ngbMAA_J5p.jpg",
+      "fullUrl": "https://pbs.twimg.com/media/HU_n4ngbMAA_J5p.jpg",
+      "kind": "Photo",
+      "altText": ""
+    },
+    {
+      "previewUrl": "https://pbs.twimg.com/media/HU_n4oHasAAfe2R.jpg",
+      "fullUrl": "https://pbs.twimg.com/media/HU_n4oHasAAfe2R.jpg",
+      "kind": "Photo",
+      "altText": ""
+    }
+  ],
+  "quotedTweet": {
+    "url": "https://twitter.com/TokinoMary/status/2111036015607709782",
+    "date": "2026-10-16 10:06:21+00:00",
+    "rawContent": "୨୧ ₊˚ ☁︎ ˚₊ ୨୧ ｡ﾟ･ ☆ ･ﾟ｡ ୨୧ ₊˚ ☁︎ ˚₊ ୨୧ \n\n도쿄 테디베어 [東京テディベア l Neru] / 토키노 메리 (Tokino Mary) Cover\n\n메리의 데뷔 커버곡이 유튜브에 올라왔다요!!\n너무 떨려서 솜이 터질 뻔 했지만💛들려드리게 되어서 너~무 좋다요오!!\n마음에 드셨으면 좋을 것 같다요~🧋",
+    "renderedContent": "୨୧ ₊˚ ☁︎ ˚₊ ୨୧ ｡ﾟ･ ☆ ･ﾟ｡ ୨୧ ₊˚ ☁︎ ˚₊ ୨୧ \n\n도쿄 테디베어 [東京テディベア l Neru] / 토키노 메리 (Tokino Mary) Cover\n\n메리의 데뷔 커버곡이 유튜브에 올라왔다요!!\n너무 떨려서 솜이 터질 뻔 했지만💛들려드리게 되어서 너~무 좋다요오!!\n마음에 드셨으면 좋을 것 같다요~🧋",
+    "id": 2111036015607709782,
+    "user": {
+      "username": "TokinoMary",
+      "id": 2105971391178973184,
+      "displayname": "토키노 메리"
+    },
+    "replyCount": 951,
+    "retweetCount": 2872,
+    "likeCount": 12054,
+    "quoteCount": 0,
+    "conversationId": 2111036015607709782,
+    "lang": "ja",
+    "links": null,
+    "media": null,
+    "quotedTweet": null
+  }
+}

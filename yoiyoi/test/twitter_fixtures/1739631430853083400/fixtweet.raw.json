@@ -1,0 +1,351 @@
+[
+  {
+    "url": "https://api.fxtwitter.com/i/status/1739631430853083400",
+    "params": null,
+    "status": 200,
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/nonNo__12/status/1739631430853083400",
+        "id": "1739631430853083400",
+        "text": "璞さんの「シックス・フィート・アンダー/Aqu3ra」cover動画にてイラスト描かせていただきました！\nよろしくお願いいたします🪽\nhttps://x.com/haku_8b/status/1736311046699413644?s=46&t=7i5bhWOZjW_c7kASbGVuxg",
+        "raw_text": {
+          "text": "璞さんの「シックス・フィート・アンダー/Aqu3ra」cover動画にてイラスト描かせていただきました！\nよろしくお願いいたします🪽\nhttps://t.co/fezjTM3hPA https://t.co/IO4BjdD6Yi",
+          "display_text_range": [
+            0,
+            90
+          ],
+          "facets": [
+            {
+              "type": "url",
+              "indices": [
+                67,
+                90
+              ],
+              "original": "https://t.co/fezjTM3hPA",
+              "replacement": "https://x.com/haku_8b/status/1736311046699413644?s=46&t=7i5bhWOZjW_c7kASbGVuxg",
+              "display": "x.com/haku_8b/status…"
+            },
+            {
+              "type": "media",
+              "indices": [
+                91,
+                114
+              ],
+              "id": "1739631425778028544",
+              "display": "pic.x.com/IO4BjdD6Yi",
+              "original": "https://t.co/IO4BjdD6Yi",
+              "replacement": "https://x.com/nonNo__12/status/1739631430853083400/photo/1"
+            }
+          ]
+        },
+        "author": {
+          "screen_name": "nonNo__12",
+          "url": "https://x.com/nonNo__12",
+          "id": "1286949025841782784",
+          "followers": 7350,
+          "following": 122,
+          "likes": 9620,
+          "media_count": 162,
+          "name": "あかの",
+          "description": "あかのです 年内ご依頼停止中です\n✉️:nonno12.wy@gmail.com 無断使用、無断転載、AI学習❌ Skeb▶︎ https://skeb.jp/@nonNo__12",
+          "raw_description": {
+            "text": "あかのです 年内ご依頼停止中です\n✉️:nonno12.wy@gmail.com 無断使用、無断転載、AI学習❌ Skeb▶︎ https://t.co/uPzGKxS3tI",
+            "facets": [
+              {
+                "type": "url",
+                "indices": [
+                  64,
+                  87
+                ],
+                "original": "https://t.co/uPzGKxS3tI",
+                "replacement": "https://skeb.jp/@nonNo__12",
+                "display": "skeb.jp/@nonNo__12"
+              }
+            ]
+          },
+          "location": "ご依頼の際は下記リンク先のご一読をお願いいたします¨̮",
+          "banner_url": "https://pbs.twimg.com/profile_banners/1286949025841782784/1646825732",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1751460209896341504/mOoxvOuk_200x200.jpg",
+          "joined": "Sat Jul 25 08:59:01 +0000 2020",
+          "protected": false,
+          "website": {
+            "url": "https://lit.link/nonNo12",
+            "display_url": "lit.link/nonNo12"
+          },
+          "verification": {
+            "verified": false,
+            "verified_at": null,
+            "type": null
+          },
+          "avatar_color": null
+        },
+        "replies": 0,
+        "retweets": 12,
+        "likes": 168,
+        "bookmarks": 20,
+        "quotes": 0,
+        "created_at": "Tue Dec 26 12:57:08 +0000 2023",
+        "created_timestamp": 1703595428,
+        "possibly_sensitive": false,
+        "views": 12611,
+        "is_note_tweet": false,
+        "community_note": null,
+        "lang": "ja",
+        "replying_to": null,
+        "replying_to_status": null,
+        "media": {
+          "all": [
+            {
+              "type": "photo",
+              "id": "1739631425778028544",
+              "url": "https://pbs.twimg.com/media/GCRpkJWbEAAH7LA.jpg?name=orig",
+              "width": 1152,
+              "height": 2048
+            }
+          ],
+          "photos": [
+            {
+              "type": "photo",
+              "id": "1739631425778028544",
+              "url": "https://pbs.twimg.com/media/GCRpkJWbEAAH7LA.jpg?name=orig",
+              "width": 1152,
+              "height": 2048
+            }
+          ]
+        },
+        "quote": {
+          "url": "https://x.com/Haku_8b/status/1736311046699413644",
+          "id": "1736311046699413644",
+          "text": "シックス・フィート・アンダー/Aqu3ra (cover)\n\nfull: https://youtu.be/iowrdXDfiEc\n\n##歌い手さんMIX師さん動画師さん絵師さんPさんと繋がりたい\n#歌ってみた",
+          "raw_text": {
+            "text": "シックス・フィート・アンダー/Aqu3ra (cover)\n\nfull: https://t.co/mULBEWPdOt\n\n##歌い手さんMIX師さん動画師さん絵師さんPさんと繋がりたい\n#歌ってみた https://t.co/MGdyrZMIvQ",
+            "display_text_range": [
+              0,
+              100
+            ],
+            "facets": [
+              {
+                "type": "url",
+                "indices": [
+                  37,
+                  60
+                ],
+                "original": "https://t.co/mULBEWPdOt",
+                "replacement": "https://youtu.be/iowrdXDfiEc",
+                "display": "youtu.be/iowrdXDfiEc"
+              },
+              {
+                "type": "hashtag",
+                "indices": [
+                  63,
+                  93
+                ],
+                "original": "歌い手さんMIX師さん動画師さん絵師さんPさんと繋がりたい"
+              },
+              {
+                "type": "hashtag",
+                "indices": [
+                  94,
+                  100
+                ],
+                "original": "歌ってみた"
+              },
+              {
+                "type": "media",
+                "indices": [
+                  101,
+                  124
+                ],
+                "id": "1736310967657758720",
+                "display": "pic.x.com/MGdyrZMIvQ",
+                "original": "https://t.co/MGdyrZMIvQ",
+                "replacement": "https://x.com/Haku_8b/status/1736311046699413644/video/1"
+              }
+            ]
+          },
+          "author": {
+            "screen_name": "Haku_8b",
+            "url": "https://x.com/Haku_8b",
+            "id": "1657412992190025728",
+            "followers": 161,
+            "following": 25,
+            "likes": 4345,
+            "media_count": 12,
+            "name": "璞",
+            "description": "",
+            "raw_description": {
+              "text": "",
+              "facets": []
+            },
+            "location": "",
+            "banner_url": "https://pbs.twimg.com/profile_banners/1657412992190025728/1725941078",
+            "avatar_url": "https://pbs.twimg.com/profile_images/1833355822979813378/Y7OVMmks_200x200.jpg",
+            "joined": "Sat May 13 15:50:41 +0000 2023",
+            "protected": false,
+            "website": {
+              "url": "https://youtube.com/@haku108",
+              "display_url": "youtube.com/@haku108"
+            },
+            "verification": {
+              "verified": false,
+              "verified_at": null,
+              "type": null
+            },
+            "avatar_color": null
+          },
+          "replies": 1,
+          "retweets": 14,
+          "likes": 94,
+          "bookmarks": 7,
+          "quotes": 2,
+          "created_at": "Sun Dec 17 09:03:07 +0000 2023",
+          "created_timestamp": 1702803787,
+          "possibly_sensitive": false,
+          "views": 19908,
+          "is_note_tweet": false,
+          "community_note": null,
+          "lang": "ja",
+          "replying_to": null,
+          "replying_to_status": null,
+          "media": {
+            "all": [
+              {
+                "id": "1736310967657758720",
+                "url": "https://video.twimg.com/ext_tw_video/1736310967657758720/pu/vid/avc1/1280x720/vdqAYoPccElwUhM2.mp4?tag=12",
+                "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1736310967657758720/pu/img/IFI91ilYUL4q75km.jpg",
+                "duration": 68.966,
+                "width": 1280,
+                "height": 720,
+                "format": "video/mp4",
+                "type": "video",
+                "formats": [
+                  {
+                    "url": "https://video.twimg.com/ext_tw_video/1736310967657758720/pu/pl/OGISEwtLo888Xpax.m3u8?tag=12&v=ab2",
+                    "container": "m3u8"
+                  },
+                  {
+                    "url": "https://video.twimg.com/ext_tw_video/1736310967657758720/pu/vid/avc1/480x270/E1pIymue3l6wRiQv.mp4?tag=12",
+                    "bitrate": 256000,
+                    "container": "mp4",
+                    "codec": "h264"
+                  },
+                  {
+                    "url": "https://video.twimg.com/ext_tw_video/1736310967657758720/pu/vid/avc1/640x360/v8QlGtuZc2Ej6c_K.mp4?tag=12",
+                    "bitrate": 832000,
+                    "container": "mp4",
+                    "codec": "h264"
+                  },
+                  {
+                    "url": "https://video.twimg.com/ext_tw_video/1736310967657758720/pu/vid/avc1/1280x720/vdqAYoPccElwUhM2.mp4?tag=12",
+                    "bitrate": 2176000,
+                    "container": "mp4",
+                    "codec": "h264"
+                  }
+                ],
+                "publisher": null,
+                "variants": [
+                  {
+                    "url": "https://video.twimg.com/ext_tw_video/1736310967657758720/pu/pl/OGISEwtLo888Xpax.m3u8?tag=12&v=ab2",
+                    "bitrate": 0,
+                    "content_type": "application/x-mpegURL"
+                  },
+                  {
+                    "url": "https://video.twimg.com/ext_tw_video/1736310967657758720/pu/vid/avc1/480x270/E1pIymue3l6wRiQv.mp4?tag=12",
+                    "bitrate": 256000,
+                    "content_type": "video/mp4"
+                  },
+                  {
+                    "url": "https://video.twimg.com/ext_tw_video/1736310967657758720/pu/vid/avc1/640x360/v8QlGtuZc2Ej6c_K.mp4?tag=12",
+                    "bitrate": 832000,
+                    "content_type": "video/mp4"
+                  },
+                  {
+                    "url": "https://video.twimg.com/ext_tw_video/1736310967657758720/pu/vid/avc1/1280x720/vdqAYoPccElwUhM2.mp4?tag=12",
+                    "bitrate": 2176000,
+                    "content_type": "video/mp4"
+                  }
+                ]
+              }
+            ],
+            "videos": [
+              {
+                "id": "1736310967657758720",
+                "url": "https://video.twimg.com/ext_tw_video/1736310967657758720/pu/vid/avc1/1280x720/vdqAYoPccElwUhM2.mp4?tag=12",
+                "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1736310967657758720/pu/img/IFI91ilYUL4q75km.jpg",
+                "duration": 68.966,
+                "width": 1280,
+                "height": 720,
+                "format": "video/mp4",
+                "type": "video",
+                "formats": [
+                  {
+                    "url": "https://video.twimg.com/ext_tw_video/1736310967657758720/pu/pl/OGISEwtLo888Xpax.m3u8?tag=12&v=ab2",
+                    "container": "m3u8"
+                  },
+                  {
+                    "url": "https://video.twimg.com/ext_tw_video/1736310967657758720/pu/vid/avc1/480x270/E1pIymue3l6wRiQv.mp4?tag=12",
+                    "bitrate": 256000,
+                    "container": "mp4",
+                    "codec": "h264"
+                  },
+                  {
+                    "url": "https://video.twimg.com/ext_tw_video/1736310967657758720/pu/vid/avc1/640x360/v8QlGtuZc2Ej6c_K.mp4?tag=12",
+                    "bitrate": 832000,
+                    "container": "mp4",
+                    "codec": "h264"
+                  },
+                  {
+                    "url": "https://video.twimg.com/ext_tw_video/1736310967657758720/pu/vid/avc1/1280x720/vdqAYoPccElwUhM2.mp4?tag=12",
+                    "bitrate": 2176000,
+                    "container": "mp4",
+                    "codec": "h264"
+                  }
+                ],
+                "publisher": null,
+                "variants": [
+                  {
+                    "url": "https://video.twimg.com/ext_tw_video/1736310967657758720/pu/pl/OGISEwtLo888Xpax.m3u8?tag=12&v=ab2",
+                    "bitrate": 0,
+                    "content_type": "application/x-mpegURL"
+                  },
+                  {
+                    "url": "https://video.twimg.com/ext_tw_video/1736310967657758720/pu/vid/avc1/480x270/E1pIymue3l6wRiQv.mp4?tag=12",
+                    "bitrate": 256000,
+                    "content_type": "video/mp4"
+                  },
+                  {
+                    "url": "https://video.twimg.com/ext_tw_video/1736310967657758720/pu/vid/avc1/640x360/v8QlGtuZc2Ej6c_K.mp4?tag=12",
+                    "bitrate": 832000,
+                    "content_type": "video/mp4"
+                  },
+                  {
+                    "url": "https://video.twimg.com/ext_tw_video/1736310967657758720/pu/vid/avc1/1280x720/vdqAYoPccElwUhM2.mp4?tag=12",
+                    "bitrate": 2176000,
+                    "content_type": "video/mp4"
+                  }
+                ]
+              }
+            ],
+            "external": {
+              "type": "video",
+              "url": "https://www.youtube.com/embed/iowrdXDfiEc",
+              "thumbnail_url": "https://img.youtube.com/vi/iowrdXDfiEc/maxresdefault.jpg",
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "twitter_card": "player",
+          "color": null,
+          "provider": "twitter",
+          "reposted_by": null
+        },
+        "twitter_card": "summary_large_image",
+        "color": null,
+        "provider": "twitter",
+        "reposted_by": null
+      }
+    }
+  }
+]

@@ -1,0 +1,369 @@
+[
+  {
+    "url": "https://cdn.syndication.twimg.com/tweet-result",
+    "params": {
+      "id": "2119988415290921445",
+      "lang": "en",
+      "token": "ghostery"
+    },
+    "status": 200,
+    "body": {
+      "__typename": "Tweet",
+      "favorite_count": 1013,
+      "lang": "en",
+      "possibly_sensitive": false,
+      "created_at": "2026-11-10T03:00:00.000Z",
+      "display_text_range": [
+        0,
+        36
+      ],
+      "entities": {
+        "media": [
+          {
+            "display_url": "pic.x.com/OSrbwaoKik",
+            "expanded_url": "https://x.com/nyamofe/status/2119988415290921445/photo/1",
+            "indices": [
+              37,
+              60
+            ],
+            "url": "https://t.co/OSrbwaoKik"
+          }
+        ],
+        "urls": [
+          {
+            "display_url": "x.com/nyamofe/status…",
+            "expanded_url": "https://x.com/nyamofe/status/2117889753949548732?a=3mzmGbS5mewshii-VOk&s=20",
+            "indices": [
+              13,
+              36
+            ],
+            "url": "https://t.co/dtyKr6Qkdx"
+          }
+        ]
+      },
+      "id_str": "2119988415290921445",
+      "text": "(LITE ver.)\n\nhttps://t.co/dtyKr6Qkdx https://t.co/OSrbwaoKik",
+      "user": {
+        "id_str": "1219853459354083329",
+        "name": "にゃもふぇ｜COMITIA158【い55a】",
+        "screen_name": "nyamofe",
+        "is_blue_verified": true,
+        "profile_image_shape": "Circle",
+        "verified": false,
+        "profile_image_url_https": "https://pbs.twimg.com/profile_images/2087345873550503936/NTlL3P4q_normal.jpg"
+      },
+      "edit_control": {
+        "edit_tweet_ids": [
+          "2119988415290921445"
+        ],
+        "editable_until_msecs": "1794283200000",
+        "edits_remaining": "5",
+        "is_edit_eligible": true
+      },
+      "mediaDetails": [
+        {
+          "display_url": "pic.x.com/OSrbwaoKik",
+          "expanded_url": "https://x.com/nyamofe/status/2119988415290921445/photo/1",
+          "ext_media_availability": {
+            "status": "Available"
+          },
+          "indices": [
+            37,
+            60
+          ],
+          "media_url_https": "https://pbs.twimg.com/media/HWuuC47aQAA1AIF.jpg",
+          "original_info": {
+            "focus_rects": [
+              {
+                "h": 1621,
+                "w": 2894,
+                "x": 0,
+                "y": 1543
+              },
+              {
+                "h": 2894,
+                "w": 2894,
+                "x": 0,
+                "y": 906
+              },
+              {
+                "h": 3299,
+                "w": 2894,
+                "x": 0,
+                "y": 704
+              },
+              {
+                "h": 4093,
+                "w": 2047,
+                "x": 0,
+                "y": 0
+              },
+              {
+                "h": 4093,
+                "w": 2894,
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "height": 4093,
+            "width": 2894
+          },
+          "sizes": {
+            "large": {
+              "h": 2048,
+              "resize": "fit",
+              "w": 1448
+            },
+            "medium": {
+              "h": 1200,
+              "resize": "fit",
+              "w": 848
+            },
+            "small": {
+              "h": 680,
+              "resize": "fit",
+              "w": 481
+            },
+            "thumb": {
+              "h": 150,
+              "resize": "crop",
+              "w": 150
+            }
+          },
+          "type": "photo",
+          "url": "https://t.co/OSrbwaoKik"
+        }
+      ],
+      "photos": [
+        {
+          "backgroundColor": {
+            "red": 204,
+            "green": 214,
+            "blue": 221
+          },
+          "cropCandidates": [
+            {
+              "h": 1621,
+              "w": 2894,
+              "x": 0,
+              "y": 1543
+            },
+            {
+              "h": 2894,
+              "w": 2894,
+              "x": 0,
+              "y": 906
+            },
+            {
+              "h": 3299,
+              "w": 2894,
+              "x": 0,
+              "y": 704
+            },
+            {
+              "h": 4093,
+              "w": 2047,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "h": 4093,
+              "w": 2894,
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "expandedUrl": "https://x.com/nyamofe/status/2119988415290921445/photo/1",
+          "url": "https://pbs.twimg.com/media/HWuuC47aQAA1AIF.jpg",
+          "width": 2894,
+          "height": 4093
+        }
+      ],
+      "conversation_count": 0,
+      "news_action_type": "conversation",
+      "quoted_tweet": {
+        "favorite_count": 1443,
+        "lang": "ja",
+        "possibly_sensitive": false,
+        "reply_count": 4,
+        "retweet_count": 193,
+        "created_at": "2026-11-04T08:00:40.000Z",
+        "display_text_range": [
+          0,
+          94
+        ],
+        "entities": {
+          "hashtags": [
+            {
+              "indices": [
+                79,
+                86
+              ],
+              "text": "GTQ123"
+            },
+            {
+              "indices": [
+                87,
+                94
+              ],
+              "text": "夜露死駆少女"
+            }
+          ],
+          "media": [
+            {
+              "display_url": "pic.x.com/0041oErPnm",
+              "expanded_url": "https://x.com/nyamofe/status/2117889753949548732/photo/1",
+              "indices": [
+                95,
+                118
+              ],
+              "url": "https://t.co/0041oErPnm"
+            }
+          ]
+        },
+        "id_str": "2117889753949548732",
+        "text": "11月6日、劇場公開の映画『GROTESQQQUE-グロテスク-』から、夜露死駆★少女の『ぱぴこ』の応援イラストを描かせていただきました！│˶˙ᵕ˙˶)꜆✨\n#GTQ123　#夜露死駆少女 https://t.co/0041oErPnm",
+        "user": {
+          "id_str": "1219853459354083329",
+          "name": "にゃもふぇ｜COMITIA158【い55a】",
+          "screen_name": "nyamofe",
+          "is_blue_verified": true,
+          "profile_image_shape": "Circle",
+          "verified": false,
+          "profile_image_url_https": "https://pbs.twimg.com/profile_images/2087345873550503936/NTlL3P4q_normal.jpg"
+        },
+        "edit_control": {
+          "edit_tweet_ids": [
+            "2117889753949548732"
+          ],
+          "editable_until_msecs": "1793782840000",
+          "edits_remaining": "5",
+          "is_edit_eligible": false
+        },
+        "mediaDetails": [
+          {
+            "display_url": "pic.x.com/0041oErPnm",
+            "expanded_url": "https://x.com/nyamofe/status/2117889753949548732/photo/1",
+            "ext_media_availability": {
+              "status": "Available"
+            },
+            "indices": [
+              95,
+              118
+            ],
+            "media_url_https": "https://pbs.twimg.com/media/HWQ1jykb0AAx0Tj.jpg",
+            "original_info": {
+              "focus_rects": [
+                {
+                  "h": 1621,
+                  "w": 2894,
+                  "x": 0,
+                  "y": 315
+                },
+                {
+                  "h": 2894,
+                  "w": 2894,
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "h": 3299,
+                  "w": 2894,
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "h": 4093,
+                  "w": 2047,
+                  "x": 716,
+                  "y": 0
+                },
+                {
+                  "h": 4093,
+                  "w": 2894,
+                  "x": 0,
+                  "y": 0
+                }
+              ],
+              "height": 4093,
+              "width": 2894
+            },
+            "sizes": {
+              "large": {
+                "h": 2048,
+                "resize": "fit",
+                "w": 1448
+              },
+              "medium": {
+                "h": 1200,
+                "resize": "fit",
+                "w": 848
+              },
+              "small": {
+                "h": 680,
+                "resize": "fit",
+                "w": 481
+              },
+              "thumb": {
+                "h": 150,
+                "resize": "crop",
+                "w": 150
+              }
+            },
+            "type": "photo",
+            "url": "https://t.co/0041oErPnm"
+          }
+        ],
+        "photos": [
+          {
+            "backgroundColor": {
+              "red": 204,
+              "green": 214,
+              "blue": 221
+            },
+            "cropCandidates": [
+              {
+                "h": 1621,
+                "w": 2894,
+                "x": 0,
+                "y": 315
+              },
+              {
+                "h": 2894,
+                "w": 2894,
+                "x": 0,
+                "y": 0
+              },
+              {
+                "h": 3299,
+                "w": 2894,
+                "x": 0,
+                "y": 0
+              },
+              {
+                "h": 4093,
+                "w": 2047,
+                "x": 716,
+                "y": 0
+              },
+              {
+                "h": 4093,
+                "w": 2894,
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "expandedUrl": "https://x.com/nyamofe/status/2117889753949548732/photo/1",
+            "url": "https://pbs.twimg.com/media/HWQ1jykb0AAx0Tj.jpg",
+            "width": 2894,
+            "height": 4093
+          }
+        ],
+        "isEdited": false,
+        "isStaleEdit": false
+      },
+      "isEdited": false,
+      "isStaleEdit": false
+    }
+  }
+]

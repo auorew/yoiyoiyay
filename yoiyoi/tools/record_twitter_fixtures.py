@@ -1,9 +1,9 @@
 """Manual inspection of every Twitter backend (focused on t.co links).
 
 Usage:
-    python run_manual_twitter.py 2121569300767273039 2121569300767273040
-    python run_manual_twitter.py 2121569300767273039 -b fixtweet -b twimg
-    python run_manual_twitter.py 2121569300767273039 -o ./twitter_dump -v
+    python record_twitter_fixtures.py 2121569300767273039 2121569300767273040
+    python record_twitter_fixtures.py 2121569300767273039 -b fixtweet -b twimg
+    python record_twitter_fixtures.py 2121569300767273039 -o ./twitter_dump -v
 
 For every (tweet, backend) pair it:
   * records the RAW json each backend received (make_request / gallery-dl),
@@ -13,6 +13,14 @@ For every (tweet, backend) pair it:
 
 Everything is dumped to <out>/<tweet_id>/<backend>.{raw,tweet}.json so you
 can paste the structure back here.
+
+Test command:
+    poetry run python -m yoiyoi.tools.record_twitter_fixtures \
+        2119988415290921445 \
+        2112161723738423495 \
+        1739631430853083400 \
+        2061756905278874013 \
+        2052384152918589462
 """
 
 import argparse
@@ -159,7 +167,9 @@ async def main() -> None:
         choices=sorted(BACKENDS),
         help="backend to test (repeatable). Default: all",
     )
-    parser.add_argument("-o", "--out", type=Path, default=Path("twitter_dump"))
+    parser.add_argument(
+        "-o", "--out", type=Path, default=Path("yoiyoi/test/twitter_fixtures")
+    )
     parser.add_argument("-v", "--verbose", action="store_true")
     args = parser.parse_args()
 

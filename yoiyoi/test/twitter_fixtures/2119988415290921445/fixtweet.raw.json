@@ -1,0 +1,223 @@
+[
+  {
+    "url": "https://api.fxtwitter.com/i/status/2119988415290921445",
+    "params": null,
+    "status": 200,
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/nyamofe/status/2119988415290921445",
+        "id": "2119988415290921445",
+        "text": "(LITE ver.)\n\nhttps://x.com/nyamofe/status/2117889753949548732?a=3mzmGbS5mewshii-VOk&s=20",
+        "raw_text": {
+          "text": "(LITE ver.)\n\nhttps://t.co/dtyKr6Qkdx https://t.co/OSrbwaoKik",
+          "display_text_range": [
+            0,
+            36
+          ],
+          "facets": [
+            {
+              "type": "url",
+              "indices": [
+                13,
+                36
+              ],
+              "original": "https://t.co/dtyKr6Qkdx",
+              "replacement": "https://x.com/nyamofe/status/2117889753949548732?a=3mzmGbS5mewshii-VOk&s=20",
+              "display": "x.com/nyamofe/status…"
+            },
+            {
+              "type": "media",
+              "indices": [
+                37,
+                60
+              ],
+              "id": "2119979414272491520",
+              "display": "pic.x.com/OSrbwaoKik",
+              "original": "https://t.co/OSrbwaoKik",
+              "replacement": "https://x.com/nyamofe/status/2119988415290921445/photo/1"
+            }
+          ]
+        },
+        "author": {
+          "screen_name": "nyamofe",
+          "url": "https://x.com/nyamofe",
+          "id": "1219853459354083329",
+          "followers": 24815,
+          "following": 1627,
+          "likes": 102666,
+          "media_count": 641,
+          "name": "にゃもふぇ｜COMITIA158【い55a】",
+          "description": "絵描き/illustrator\n【日本語🐦‍🔥/eng🐣】\n ●甘口コレクティブ ▶︎@amakuchi_inc \n画集／グッズ↓(⁎ᴗ͈ ⩊ ᴗ͈⁎)↓goods in 🔗",
+          "raw_description": {
+            "text": "絵描き/illustrator\n【日本語🐦‍🔥/eng🐣】\n ●甘口コレクティブ ▶︎@amakuchi_inc \n画集／グッズ↓(⁎ᴗ͈ ⩊ ᴗ͈⁎)↓goods in 🔗",
+            "facets": []
+          },
+          "location": "Tokyo-to, Japan",
+          "banner_url": "https://pbs.twimg.com/profile_banners/1219853459354083329/1786496718",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2087345873550503936/NTlL3P4q_200x200.jpg",
+          "joined": "Wed Jan 22 05:25:23 +0000 2020",
+          "protected": false,
+          "website": {
+            "url": "https://linktr.ee/nyamofe",
+            "display_url": "linktr.ee/nyamofe"
+          },
+          "verification": {
+            "verified": true,
+            "verified_at": null,
+            "type": "individual"
+          },
+          "avatar_color": null
+        },
+        "replies": 0,
+        "retweets": 84,
+        "likes": 1013,
+        "bookmarks": 149,
+        "quotes": 0,
+        "created_at": "Tue Nov 10 03:00:00 +0000 2026",
+        "created_timestamp": 1794279600,
+        "possibly_sensitive": false,
+        "views": 15745,
+        "is_note_tweet": false,
+        "community_note": null,
+        "lang": "en",
+        "replying_to": null,
+        "replying_to_status": null,
+        "media": {
+          "all": [
+            {
+              "type": "photo",
+              "id": "2119979414272491520",
+              "url": "https://pbs.twimg.com/media/HWuuC47aQAA1AIF.jpg?name=orig",
+              "width": 2894,
+              "height": 4093
+            }
+          ],
+          "photos": [
+            {
+              "type": "photo",
+              "id": "2119979414272491520",
+              "url": "https://pbs.twimg.com/media/HWuuC47aQAA1AIF.jpg?name=orig",
+              "width": 2894,
+              "height": 4093
+            }
+          ]
+        },
+        "quote": {
+          "url": "https://x.com/nyamofe/status/2117889753949548732",
+          "id": "2117889753949548732",
+          "text": "11月6日、劇場公開の映画『GROTESQQQUE-グロテスク-』から、夜露死駆★少女の『ぱぴこ』の応援イラストを描かせていただきました！│˶˙ᵕ˙˶)꜆✨\n#GTQ123　#夜露死駆少女",
+          "raw_text": {
+            "text": "11月6日、劇場公開の映画『GROTESQQQUE-グロテスク-』から、夜露死駆★少女の『ぱぴこ』の応援イラストを描かせていただきました！│˶˙ᵕ˙˶)꜆✨\n#GTQ123　#夜露死駆少女 https://t.co/0041oErPnm",
+            "display_text_range": [
+              0,
+              94
+            ],
+            "facets": [
+              {
+                "type": "hashtag",
+                "indices": [
+                  79,
+                  86
+                ],
+                "original": "GTQ123"
+              },
+              {
+                "type": "hashtag",
+                "indices": [
+                  87,
+                  94
+                ],
+                "original": "夜露死駆少女"
+              },
+              {
+                "type": "media",
+                "indices": [
+                  95,
+                  118
+                ],
+                "id": "2117876613757259776",
+                "display": "pic.x.com/0041oErPnm",
+                "original": "https://t.co/0041oErPnm",
+                "replacement": "https://x.com/nyamofe/status/2117889753949548732/photo/1"
+              }
+            ]
+          },
+          "author": {
+            "screen_name": "nyamofe",
+            "url": "https://x.com/nyamofe",
+            "id": "1219853459354083329",
+            "followers": 24815,
+            "following": 1627,
+            "likes": 102666,
+            "media_count": 641,
+            "name": "にゃもふぇ｜COMITIA158【い55a】",
+            "description": "絵描き/illustrator\n【日本語🐦‍🔥/eng🐣】\n ●甘口コレクティブ ▶︎@amakuchi_inc \n画集／グッズ↓(⁎ᴗ͈ ⩊ ᴗ͈⁎)↓goods in 🔗",
+            "raw_description": {
+              "text": "絵描き/illustrator\n【日本語🐦‍🔥/eng🐣】\n ●甘口コレクティブ ▶︎@amakuchi_inc \n画集／グッズ↓(⁎ᴗ͈ ⩊ ᴗ͈⁎)↓goods in 🔗",
+              "facets": []
+            },
+            "location": "Tokyo-to, Japan",
+            "banner_url": "https://pbs.twimg.com/profile_banners/1219853459354083329/1786496718",
+            "avatar_url": "https://pbs.twimg.com/profile_images/2087345873550503936/NTlL3P4q_200x200.jpg",
+            "joined": "Wed Jan 22 05:25:23 +0000 2020",
+            "protected": false,
+            "website": {
+              "url": "https://linktr.ee/nyamofe",
+              "display_url": "linktr.ee/nyamofe"
+            },
+            "verification": {
+              "verified": true,
+              "verified_at": null,
+              "type": "individual"
+            },
+            "avatar_color": null
+          },
+          "replies": 4,
+          "retweets": 193,
+          "likes": 1443,
+          "bookmarks": 231,
+          "quotes": 6,
+          "created_at": "Wed Nov 04 08:00:40 +0000 2026",
+          "created_timestamp": 1793779240,
+          "possibly_sensitive": false,
+          "views": 58179,
+          "is_note_tweet": false,
+          "community_note": null,
+          "lang": "ja",
+          "replying_to": null,
+          "replying_to_status": null,
+          "media": {
+            "all": [
+              {
+                "type": "photo",
+                "id": "2117876613757259776",
+                "url": "https://pbs.twimg.com/media/HWQ1jykb0AAx0Tj.jpg?name=orig",
+                "width": 2894,
+                "height": 4093
+              }
+            ],
+            "photos": [
+              {
+                "type": "photo",
+                "id": "2117876613757259776",
+                "url": "https://pbs.twimg.com/media/HWQ1jykb0AAx0Tj.jpg?name=orig",
+                "width": 2894,
+                "height": 4093
+              }
+            ]
+          },
+          "twitter_card": "summary_large_image",
+          "color": null,
+          "provider": "twitter",
+          "reposted_by": null
+        },
+        "twitter_card": "summary_large_image",
+        "color": null,
+        "provider": "twitter",
+        "reposted_by": null
+      }
+    }
+  }
+]

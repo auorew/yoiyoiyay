@@ -1,0 +1,90 @@
+{
+  "url": "https://twitter.com/rswxx/status/2061756905278874013",
+  "date": "2026-06-02 10:28:46+00:00",
+  "rawContent": "💛お知らせ💛\n蝸堂みかるちゃんこと、みかるんの誕生日お写真を担当しました☺️お誕生日おめでとう！\n@Kadou_Mikaru\nhttps://t.co/PaGKs2G8rN https://t.co/Vs8Hu7U5d6",
+  "renderedContent": "💛お知らせ💛\n蝸堂みかるちゃんこと、みかるんの誕生日お写真を担当しました☺️お誕生日おめでとう！\n@Kadou_Mikaru\nhttps://t.co/PaGKs2G8rN https://t.co/Vs8Hu7U5d6",
+  "id": 2061756905278874013,
+  "user": {
+    "username": "rswxx",
+    "id": 47548667,
+    "displayname": "イコモチ/Icomochi🍡2日目西あ54ab"
+  },
+  "replyCount": 0,
+  "retweetCount": 0,
+  "likeCount": 10985,
+  "quoteCount": 0,
+  "conversationId": 2061756905278874013,
+  "lang": "ja",
+  "links": [
+    {
+      "text": "x.com/nijisanji_app/…",
+      "url": "https://x.com/nijisanji_app/status/2061373468558672022",
+      "tcourl": "https://t.co/PaGKs2G8rN",
+      "indices": [
+        63,
+        86
+      ],
+      "media": false
+    },
+    {
+      "text": "pic.x.com/Vs8Hu7U5d6",
+      "url": "https://x.com/rswxx/status/2061756905278874013/photo/1",
+      "tcourl": "https://t.co/Vs8Hu7U5d6",
+      "indices": [
+        87,
+        110
+      ],
+      "media": true
+    }
+  ],
+  "media": [
+    {
+      "previewUrl": "https://pbs.twimg.com/media/HJzT1PMaAAAeK2j.jpg",
+      "fullUrl": "https://pbs.twimg.com/media/HJzT1PMaAAAeK2j.jpg",
+      "kind": "Photo",
+      "altText": ""
+    }
+  ],
+  "quotedTweet": {
+    "url": "https://twitter.com/nijisanji_app/status/2061373468558672022",
+    "date": "2026-06-01 09:05:08+00:00",
+    "rawContent": "【🎂誕生日グッズ＆ボイス販売開始！】\n\n本日より 蝸堂みかる(@Kadou_Mikaru)の誕生日を記念した『誕生日グッズ＆ボイス2026』を販売開始いたしました！\n\n販売ページ▽\nhttps://t.co/TYhGoAOO4N\n\n■販売期間\n6/7(日)23:59まで\n\n#にじストア https://t.co/f8JCkMn9c5",
+    "renderedContent": "【🎂誕生日グッズ＆ボイス販売開始！】\n\n本日より 蝸堂みかる(@Kadou_Mikaru)の誕生日を記念した『誕生日グッズ＆ボイス2026』を販売開始いたしました！\n\n販売ページ▽\nhttps://t.co/TYhGoAOO4N\n\n■販売期間\n6/7(日)23:59まで\n\n#にじストア https://t.co/f8JCkMn9c5",
+    "id": 2061373468558672022,
+    "user": {
+      "username": "nijisanji_app",
+      "id": 950967576980422657,
+      "displayname": "にじさんじ公式🌈🕒"
+    },
+    "replyCount": 81,
+    "retweetCount": 451,
+    "likeCount": 4690,
+    "quoteCount": 0,
+    "conversationId": 2061373468558672022,
+    "lang": "ja",
+    "links": [
+      {
+        "text": "shop.nijisanji.jp/SSZS-74681.html",
+        "url": "https://shop.nijisanji.jp/SSZS-74681.html",
+        "tcourl": "https://t.co/TYhGoAOO4N",
+        "indices": [
+          91,
+          114
+        ],
+        "media": false
+      },
+      {
+        "text": "pic.x.com/f8JCkMn9c5",
+        "url": "https://x.com/nijisanji_app/status/2061373468558672022/photo/1",
+        "tcourl": "https://t.co/f8JCkMn9c5",
+        "indices": [
+          144,
+          167
+        ],
+        "media": true
+      }
+    ],
+    "media": null,
+    "quotedTweet": null
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "url": "https://twitter.com/nyamofe/status/2119988415290921445",
+  "date": "2026-11-10 03:00:00+00:00",
+  "rawContent": "(LITE ver.)\n\nhttps://t.co/dtyKr6Qkdx https://t.co/OSrbwaoKik",
+  "renderedContent": "(LITE ver.)\n\nhttps://t.co/dtyKr6Qkdx https://t.co/OSrbwaoKik",
+  "id": 2119988415290921445,
+  "user": {
+    "username": "nyamofe",
+    "id": 1219853459354083329,
+    "displayname": "にゃもふぇ｜COMITIA158【い55a】"
+  },
+  "replyCount": 0,
+  "retweetCount": 0,
+  "likeCount": 1013,
+  "quoteCount": 0,
+  "conversationId": 2119988415290921445,
+  "lang": "en",
+  "links": [
+    {
+      "text": "x.com/nyamofe/status…",
+      "url": "https://x.com/nyamofe/status/2117889753949548732?a=3mzmGbS5mewshii-VOk&s=20",
+      "tcourl": "https://t.co/dtyKr6Qkdx",
+      "indices": [
+        13,
+        36
+      ],
+      "media": false
+    },
+    {
+      "text": "pic.x.com/OSrbwaoKik",
+      "url": "https://x.com/nyamofe/status/2119988415290921445/photo/1",
+      "tcourl": "https://t.co/OSrbwaoKik",
+      "indices": [
+        37,
+        60
+      ],
+      "media": true
+    }
+  ],
+  "media": [
+    {
+      "previewUrl": "https://pbs.twimg.com/media/HWuuC47aQAA1AIF.jpg",
+      "fullUrl": "https://pbs.twimg.com/media/HWuuC47aQAA1AIF.jpg",
+      "kind": "Photo",
+      "altText": ""
+    }
+  ],
+  "quotedTweet": {
+    "url": "https://twitter.com/nyamofe/status/2117889753949548732",
+    "date": "2026-11-04 08:00:40+00:00",
+    "rawContent": "11月6日、劇場公開の映画『GROTESQQQUE-グロテスク-』から、夜露死駆★少女の『ぱぴこ』の応援イラストを描かせていただきました！│˶˙ᵕ˙˶)꜆✨\n#GTQ123　#夜露死駆少女 https://t.co/0041oErPnm",
+    "renderedContent": "11月6日、劇場公開の映画『GROTESQQQUE-グロテスク-』から、夜露死駆★少女の『ぱぴこ』の応援イラストを描かせていただきました！│˶˙ᵕ˙˶)꜆✨\n#GTQ123　#夜露死駆少女 https://t.co/0041oErPnm",
+    "id": 2117889753949548732,
+    "user": {
+      "username": "nyamofe",
+      "id": 1219853459354083329,
+      "displayname": "にゃもふぇ｜COMITIA158【い55a】"
+    },
+    "replyCount": 4,
+    "retweetCount": 193,
+    "likeCount": 1443,
+    "quoteCount": 0,
+    "conversationId": 2117889753949548732,
+    "lang": "ja",
+    "links": [
+      {
+        "text": "pic.x.com/0041oErPnm",
+        "url": "https://x.com/nyamofe/status/2117889753949548732/photo/1",
+        "tcourl": "https://t.co/0041oErPnm",
+        "indices": [
+          95,
+          118
+        ],
+        "media": true
+      }
+    ],
+    "media": null,
+    "quotedTweet": null
+  }
+}

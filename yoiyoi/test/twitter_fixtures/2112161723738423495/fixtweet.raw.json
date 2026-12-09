@@ -1,0 +1,266 @@
+[
+  {
+    "url": "https://api.fxtwitter.com/i/status/2112161723738423495",
+    "params": null,
+    "status": 200,
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/shi_chi_41/status/2112161723738423495",
+        "id": "2112161723738423495",
+        "text": "改めまして、こちらの動画のイラストを担当しました！🧸\n\nhttps://youtu.be/rKQptWhAvO0?si=mO8AtdvbmK941IsI",
+        "raw_text": {
+          "text": "改めまして、こちらの動画のイラストを担当しました！🧸\n\nhttps://t.co/L0j6xbOxbO https://t.co/XPWLxciJPW",
+          "display_text_range": [
+            0,
+            51
+          ],
+          "facets": [
+            {
+              "type": "url",
+              "indices": [
+                28,
+                51
+              ],
+              "original": "https://t.co/L0j6xbOxbO",
+              "replacement": "https://youtu.be/rKQptWhAvO0?si=mO8AtdvbmK941IsI",
+              "display": "youtu.be/rKQptWhAvO0?si…"
+            },
+            {
+              "type": "media",
+              "indices": [
+                52,
+                75
+              ],
+              "id": "2112161710115356674",
+              "display": "pic.x.com/XPWLxciJPW",
+              "original": "https://t.co/XPWLxciJPW",
+              "replacement": "https://x.com/shi_chi_41/status/2112161723738423495/photo/1"
+            },
+            {
+              "type": "media",
+              "indices": [
+                52,
+                75
+              ],
+              "id": "2112161710123724800",
+              "display": "pic.x.com/XPWLxciJPW",
+              "original": "https://t.co/XPWLxciJPW",
+              "replacement": "https://x.com/shi_chi_41/status/2112161723738423495/photo/2"
+            },
+            {
+              "type": "media",
+              "indices": [
+                52,
+                75
+              ],
+              "id": "2112161710287269888",
+              "display": "pic.x.com/XPWLxciJPW",
+              "original": "https://t.co/XPWLxciJPW",
+              "replacement": "https://x.com/shi_chi_41/status/2112161723738423495/photo/3"
+            }
+          ]
+        },
+        "author": {
+          "screen_name": "shi_chi_41",
+          "url": "https://x.com/shi_chi_41",
+          "id": "1015658937658429440",
+          "followers": 12474,
+          "following": 242,
+          "likes": 2666,
+          "media_count": 144,
+          "name": "四一",
+          "description": "しいちといいます。イラストレーターです。 sshichi41@gmail.com| https://skeb.jp/@shi_chi_41",
+          "raw_description": {
+            "text": "しいちといいます。イラストレーターです。 sshichi41@gmail.com| https://t.co/cgb0C1C2UD",
+            "facets": [
+              {
+                "type": "url",
+                "indices": [
+                  42,
+                  65
+                ],
+                "original": "https://t.co/cgb0C1C2UD",
+                "replacement": "https://skeb.jp/@shi_chi_41",
+                "display": "skeb.jp/@shi_chi_41"
+              }
+            ]
+          },
+          "location": "No reupload / use /AI training",
+          "banner_url": "https://pbs.twimg.com/profile_banners/1015658937658429440/1727778528",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1666831946104832000/GuoJG2Ve_200x200.jpg",
+          "joined": "Sat Jul 07 18:08:55 +0000 2018",
+          "protected": false,
+          "website": {
+            "url": "https://lit.link/shiichi41",
+            "display_url": "lit.link/shiichi41"
+          },
+          "verification": {
+            "verified": false,
+            "verified_at": null,
+            "type": null
+          },
+          "avatar_color": null
+        },
+        "replies": 10,
+        "retweets": 739,
+        "likes": 5319,
+        "bookmarks": 895,
+        "quotes": 9,
+        "created_at": "Mon Oct 19 12:39:31 +0000 2026",
+        "created_timestamp": 1792413571,
+        "possibly_sensitive": false,
+        "views": 87499,
+        "is_note_tweet": false,
+        "community_note": null,
+        "lang": "ja",
+        "replying_to": null,
+        "replying_to_status": null,
+        "media": {
+          "all": [
+            {
+              "type": "photo",
+              "id": "2112161710115356674",
+              "url": "https://pbs.twimg.com/media/HU_n4nebgAIvXjW.jpg?name=orig",
+              "width": 2048,
+              "height": 1152
+            },
+            {
+              "type": "photo",
+              "id": "2112161710123724800",
+              "url": "https://pbs.twimg.com/media/HU_n4ngbMAA_J5p.jpg?name=orig",
+              "width": 2048,
+              "height": 1152
+            },
+            {
+              "type": "photo",
+              "id": "2112161710287269888",
+              "url": "https://pbs.twimg.com/media/HU_n4oHasAAfe2R.jpg?name=orig",
+              "width": 2048,
+              "height": 1152
+            }
+          ],
+          "photos": [
+            {
+              "type": "photo",
+              "id": "2112161710115356674",
+              "url": "https://pbs.twimg.com/media/HU_n4nebgAIvXjW.jpg?name=orig",
+              "width": 2048,
+              "height": 1152
+            },
+            {
+              "type": "photo",
+              "id": "2112161710123724800",
+              "url": "https://pbs.twimg.com/media/HU_n4ngbMAA_J5p.jpg?name=orig",
+              "width": 2048,
+              "height": 1152
+            },
+            {
+              "type": "photo",
+              "id": "2112161710287269888",
+              "url": "https://pbs.twimg.com/media/HU_n4oHasAAfe2R.jpg?name=orig",
+              "width": 2048,
+              "height": 1152
+            }
+          ],
+          "mosaic": {
+            "type": "mosaic_photo",
+            "formats": {
+              "jpeg": "https://mosaic.fxtwitter.com/jpeg/2112161723738423495/HU_n4nebgAIvXjW/HU_n4ngbMAA_J5p/HU_n4oHasAAfe2R",
+              "webp": "https://mosaic.fxtwitter.com/webp/2112161723738423495/HU_n4nebgAIvXjW/HU_n4ngbMAA_J5p/HU_n4oHasAAfe2R"
+            }
+          },
+          "external": {
+            "type": "video",
+            "url": "https://www.youtube.com/embed/rKQptWhAvO0?si=mO8AtdvbmK941IsI",
+            "thumbnail_url": "https://img.youtube.com/vi/rKQptWhAvO0?si=mO8AtdvbmK941IsI/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "quote": {
+          "url": "https://x.com/TokinoMary/status/2111036015607709782",
+          "id": "2111036015607709782",
+          "text": "୨୧ ₊˚ ☁︎ ˚₊ ୨୧ ｡ﾟ･ ☆ ･ﾟ｡ ୨୧ ₊˚ ☁︎ ˚₊ ୨୧ \n\n도쿄 테디베어 [東京テディベア l Neru] / 토키노 메리 (Tokino Mary) Cover\n\n메리의 데뷔 커버곡이 유튜브에 올라왔다요!!\n너무 떨려서 솜이 터질 뻔 했지만💛들려드리게 되어서 너~무 좋다요오!!\n마음에 드셨으면 좋을 것 같다요~🧋\n「https://youtu.be/rKQptWhAvO0?si=XYABwOMHYqstghY2」\n\n୨୧ ₊˚ ☁︎ ˚₊ ୨୧ ｡ﾟ･ ☆ ･ﾟ｡ ୨୧ ₊˚ ☁︎ ˚₊ ୨୧",
+          "raw_text": {
+            "text": "୨୧ ₊˚ ☁︎ ˚₊ ୨୧ ｡ﾟ･ ☆ ･ﾟ｡ ୨୧ ₊˚ ☁︎ ˚₊ ୨୧ \n\n도쿄 테디베어 [東京テディベア l Neru] / 토키노 메리 (Tokino Mary) Cover\n\n메리의 데뷔 커버곡이 유튜브에 올라왔다요!!\n너무 떨려서 솜이 터질 뻔 했지만💛들려드리게 되어서 너~무 좋다요오!!\n마음에 드셨으면 좋을 것 같다요~🧋\n「https://t.co/yAvVDBzgC2」\n\n୨୧ ₊˚ ☁︎ ˚₊ ୨୧ ｡ﾟ･ ☆ ･ﾟ｡ ୨୧ ₊˚ ☁︎ ˚₊ ୨୧",
+            "display_text_range": [
+              0,
+              250
+            ],
+            "facets": [
+              {
+                "type": "url",
+                "indices": [
+                  183,
+                  206
+                ],
+                "original": "https://t.co/yAvVDBzgC2",
+                "replacement": "https://youtu.be/rKQptWhAvO0?si=XYABwOMHYqstghY2",
+                "display": "youtu.be/rKQptWhAvO0?si…"
+              }
+            ]
+          },
+          "author": {
+            "screen_name": "TokinoMary",
+            "url": "https://x.com/TokinoMary",
+            "id": "2105971391178973184",
+            "followers": 95192,
+            "following": 21,
+            "likes": 3798,
+            "media_count": 36,
+            "name": "토키노 메리",
+            "description": "무시무시한 저주인형 메리다요오!!!! 💛✨ (@stellive_kr) 🫧 MAMA: (@TeraAru6262) 🫧 PAPA: (@dohaonya) 🫧 OSHI MARK: 🪡🧸 🫧 FANART: (#maryart_) 🫧 CLIP: (#maryclip_)",
+            "raw_description": {
+              "text": "무시무시한 저주인형 메리다요오!!!! 💛✨ (@stellive_kr) 🫧 MAMA: (@TeraAru6262) 🫧 PAPA: (@dohaonya) 🫧 OSHI MARK: 🪡🧸 🫧 FANART: (#maryart_) 🫧 CLIP: (#maryclip_)",
+              "facets": []
+            },
+            "location": "",
+            "banner_url": "https://pbs.twimg.com/profile_banners/2105971391178973184/1791706219",
+            "avatar_url": "https://pbs.twimg.com/profile_images/2109237456528871424/3BXtLoxe_200x200.jpg",
+            "joined": "Fri Oct 02 10:42:07 +0000 2026",
+            "protected": false,
+            "website": null,
+            "verification": {
+              "verified": true,
+              "verified_at": null,
+              "type": "individual"
+            },
+            "avatar_color": null
+          },
+          "replies": 951,
+          "retweets": 2872,
+          "likes": 12054,
+          "bookmarks": 599,
+          "quotes": 564,
+          "created_at": "Fri Oct 16 10:06:21 +0000 2026",
+          "created_timestamp": 1792145181,
+          "views": 703314,
+          "is_note_tweet": true,
+          "community_note": null,
+          "lang": "ja",
+          "replying_to": null,
+          "replying_to_status": null,
+          "media": {
+            "external": {
+              "type": "video",
+              "url": "https://www.youtube.com/embed/rKQptWhAvO0",
+              "width": 1280,
+              "height": 720,
+              "thumbnail_url": "https://img.youtube.com/vi/rKQptWhAvO0/maxresdefault.jpg"
+            }
+          },
+          "twitter_card": "player",
+          "color": null,
+          "provider": "twitter",
+          "reposted_by": null
+        },
+        "twitter_card": "player",
+        "color": null,
+        "provider": "twitter",
+        "reposted_by": null
+      }
+    }
+  }
+]

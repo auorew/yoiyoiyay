@@ -1,0 +1,264 @@
+[
+  {
+    "url": "https://api.fxtwitter.com/i/status/2061756905278874013",
+    "params": null,
+    "status": 200,
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/rswxx/status/2061756905278874013",
+        "id": "2061756905278874013",
+        "text": "💛お知らせ💛\n蝸堂みかるちゃんこと、みかるんの誕生日お写真を担当しました☺️お誕生日おめでとう！\n@Kadou_Mikaru\nhttps://x.com/nijisanji_app/status/2061373468558672022",
+        "raw_text": {
+          "text": "💛お知らせ💛\n蝸堂みかるちゃんこと、みかるんの誕生日お写真を担当しました☺️お誕生日おめでとう！\n@Kadou_Mikaru\nhttps://t.co/PaGKs2G8rN https://t.co/Vs8Hu7U5d6",
+          "display_text_range": [
+            0,
+            86
+          ],
+          "facets": [
+            {
+              "type": "mention",
+              "indices": [
+                49,
+                62
+              ],
+              "original": "Kadou_Mikaru",
+              "id": "1871176676451012608"
+            },
+            {
+              "type": "url",
+              "indices": [
+                63,
+                86
+              ],
+              "original": "https://t.co/PaGKs2G8rN",
+              "replacement": "https://x.com/nijisanji_app/status/2061373468558672022",
+              "display": "x.com/nijisanji_app/…"
+            },
+            {
+              "type": "media",
+              "indices": [
+                87,
+                110
+              ],
+              "id": "2061755640993939456",
+              "display": "pic.x.com/Vs8Hu7U5d6",
+              "original": "https://t.co/Vs8Hu7U5d6",
+              "replacement": "https://x.com/rswxx/status/2061756905278874013/photo/1"
+            }
+          ]
+        },
+        "author": {
+          "screen_name": "rswxx",
+          "url": "https://x.com/rswxx",
+          "id": "47548667",
+          "followers": 735679,
+          "following": 6337,
+          "likes": 61357,
+          "media_count": 562,
+          "name": "イコモチ/Icomochi🍡2日目西あ54ab",
+          "description": "🌷2nd画集「Floraison」\nイラストレーター、キャラクターデザイナーFUWAMOCO、蝸堂みかる、Blue Archive 等\n✦お問い合わせ　https://icomochi.com/#contact\n✦お知らせ　@icomochi_info\n✦Instagram ⇢https://x.gd/EW4b1",
+          "raw_description": {
+            "text": "🌷2nd画集「Floraison」\nイラストレーター、キャラクターデザイナーFUWAMOCO、蝸堂みかる、Blue Archive 等\n✦お問い合わせ　https://t.co/AEhuZsJoO0\n✦お知らせ　@icomochi_info\n✦Instagram ⇢https://t.co/4UIiaTbrp1",
+            "facets": [
+              {
+                "type": "url",
+                "indices": [
+                  76,
+                  99
+                ],
+                "original": "https://t.co/AEhuZsJoO0",
+                "replacement": "https://icomochi.com/#contact",
+                "display": "icomochi.com/#contact"
+              },
+              {
+                "type": "url",
+                "indices": [
+                  133,
+                  156
+                ],
+                "original": "https://t.co/4UIiaTbrp1",
+                "replacement": "https://x.gd/EW4b1",
+                "display": "x.gd/EW4b1"
+              }
+            ]
+          },
+          "location": "✕ 無断著作物利用禁止",
+          "banner_url": "https://pbs.twimg.com/profile_banners/47548667/1690351938",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1475080085183287296/nbfBewH8_200x200.jpg",
+          "joined": "Tue Jun 16 05:07:18 +0000 2009",
+          "protected": false,
+          "website": {
+            "url": "https://icomochi.com/",
+            "display_url": "icomochi.com"
+          },
+          "verification": {
+            "verified": true,
+            "verified_at": null,
+            "type": "individual"
+          },
+          "avatar_color": null
+        },
+        "replies": 29,
+        "retweets": 1083,
+        "likes": 10985,
+        "bookmarks": 686,
+        "quotes": 6,
+        "created_at": "Tue Jun 02 10:28:46 +0000 2026",
+        "created_timestamp": 1780396126,
+        "possibly_sensitive": false,
+        "views": 538961,
+        "is_note_tweet": false,
+        "community_note": null,
+        "lang": "ja",
+        "replying_to": null,
+        "replying_to_status": null,
+        "media": {
+          "all": [
+            {
+              "type": "photo",
+              "id": "2061755640993939456",
+              "url": "https://pbs.twimg.com/media/HJzT1PMaAAAeK2j.jpg?name=orig",
+              "width": 780,
+              "height": 1000
+            }
+          ],
+          "photos": [
+            {
+              "type": "photo",
+              "id": "2061755640993939456",
+              "url": "https://pbs.twimg.com/media/HJzT1PMaAAAeK2j.jpg?name=orig",
+              "width": 780,
+              "height": 1000
+            }
+          ]
+        },
+        "quote": {
+          "url": "https://x.com/nijisanji_app/status/2061373468558672022",
+          "id": "2061373468558672022",
+          "text": "【🎂誕生日グッズ＆ボイス販売開始！】\n\n本日より 蝸堂みかる(@Kadou_Mikaru)の誕生日を記念した『誕生日グッズ＆ボイス2026』を販売開始いたしました！\n\n販売ページ▽\nhttps://shop.nijisanji.jp/SSZS-74681.html\n\n■販売期間\n6/7(日)23:59まで\n\n#にじストア",
+          "raw_text": {
+            "text": "【🎂誕生日グッズ＆ボイス販売開始！】\n\n本日より 蝸堂みかる(@Kadou_Mikaru)の誕生日を記念した『誕生日グッズ＆ボイス2026』を販売開始いたしました！\n\n販売ページ▽\nhttps://t.co/TYhGoAOO4N\n\n■販売期間\n6/7(日)23:59まで\n\n#にじストア https://t.co/f8JCkMn9c5",
+            "display_text_range": [
+              0,
+              143
+            ],
+            "facets": [
+              {
+                "type": "mention",
+                "indices": [
+                  31,
+                  44
+                ],
+                "original": "Kadou_Mikaru",
+                "id": "1871176676451012608"
+              },
+              {
+                "type": "url",
+                "indices": [
+                  91,
+                  114
+                ],
+                "original": "https://t.co/TYhGoAOO4N",
+                "replacement": "https://shop.nijisanji.jp/SSZS-74681.html",
+                "display": "shop.nijisanji.jp/SSZS-74681.html"
+              },
+              {
+                "type": "hashtag",
+                "indices": [
+                  137,
+                  143
+                ],
+                "original": "にじストア"
+              },
+              {
+                "type": "media",
+                "indices": [
+                  144,
+                  167
+                ],
+                "id": "2061373462099443712",
+                "display": "pic.x.com/f8JCkMn9c5",
+                "original": "https://t.co/f8JCkMn9c5",
+                "replacement": "https://x.com/nijisanji_app/status/2061373468558672022/photo/1"
+              }
+            ]
+          },
+          "author": {
+            "screen_name": "nijisanji_app",
+            "url": "https://x.com/nijisanji_app",
+            "id": "950967576980422657",
+            "followers": 2126482,
+            "following": 174,
+            "likes": 1403,
+            "media_count": 22621,
+            "name": "にじさんじ公式🌈🕒",
+            "description": "VTuber / バーチャルライバーグループ「にじさんじ」の公式アカウントです！🌈🕒にじさんじの配信やイベント、グッズなどの最新情報をお届けします。個性溢れるにじさんじライバーをぜひ応援してください！ファンアート▷#NIJIArt",
+            "raw_description": {
+              "text": "VTuber / バーチャルライバーグループ「にじさんじ」の公式アカウントです！🌈🕒にじさんじの配信やイベント、グッズなどの最新情報をお届けします。個性溢れるにじさんじライバーをぜひ応援してください！ファンアート▷#NIJIArt",
+              "facets": []
+            },
+            "location": "",
+            "banner_url": "https://pbs.twimg.com/profile_banners/950967576980422657/1621220447",
+            "avatar_url": "https://pbs.twimg.com/profile_images/2014140978530287616/JBzyrbo-_200x200.png",
+            "joined": "Wed Jan 10 05:48:33 +0000 2018",
+            "protected": false,
+            "website": {
+              "url": "https://www.youtube.com/c/nijisanji",
+              "display_url": "youtube.com/c/nijisanji"
+            },
+            "verification": {
+              "verified": true,
+              "verified_at": null,
+              "type": "organization"
+            },
+            "avatar_color": null
+          },
+          "replies": 81,
+          "retweets": 451,
+          "likes": 4690,
+          "bookmarks": 66,
+          "quotes": 18,
+          "created_at": "Mon Jun 01 09:05:08 +0000 2026",
+          "created_timestamp": 1780304708,
+          "possibly_sensitive": false,
+          "views": 942507,
+          "is_note_tweet": false,
+          "community_note": null,
+          "lang": "ja",
+          "replying_to": null,
+          "replying_to_status": null,
+          "media": {
+            "all": [
+              {
+                "type": "photo",
+                "id": "2061373462099443712",
+                "url": "https://pbs.twimg.com/media/HJt4Pf3awAA4Ypg.jpg?name=orig",
+                "width": 1200,
+                "height": 1200
+              }
+            ],
+            "photos": [
+              {
+                "type": "photo",
+                "id": "2061373462099443712",
+                "url": "https://pbs.twimg.com/media/HJt4Pf3awAA4Ypg.jpg?name=orig",
+                "width": 1200,
+                "height": 1200
+              }
+            ]
+          },
+          "twitter_card": "summary_large_image",
+          "color": null,
+          "provider": "twitter",
+          "reposted_by": null
+        },
+        "twitter_card": "summary_large_image",
+        "color": null,
+        "provider": "twitter",
+        "reposted_by": null
+      }
+    }
+  }
+]
