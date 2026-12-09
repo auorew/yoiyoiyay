@@ -16,6 +16,7 @@ import re
 import time
 
 from typing import Any, Optional
+from urllib.parse import urlsplit, urlunsplit
 
 # download from any network now
 import gallery_dl
@@ -78,6 +79,30 @@ XCOM_RE = re.compile(
     r"(?P<scheme>https?://)(?:(?:www|mobile)\.)?x\.com(?!\.?[\w-])",
     re.IGNORECASE,
 )
+
+# any url inside a text; ASCII only, so it stops at Japanese quotes/brackets
+URL_RE = re.compile(r"https?://[A-Za-z0-9\-._~:/?#\[\]@!$&'()*+,;=%]+")
+
+# punctuation that is much more likely to belong to the sentence than to a url
+URL_TRAILING_PUNCTUATION = ".,;:!?'"
+
+# hosts of twitter links (x.com ones are turned into twitter.com later)
+TWITTER_HOSTS = frozenset(
+    f"{prefix}{domain}"
+    for prefix in ("", "www.", "mobile.")
+    for domain in ("twitter.com", "x.com")
+)
+
+# /user/status/123, /i/status/123, /i/web/status/123 (+ /photo/1 and the like)
+STATUS_PATH_RE = re.compile(
+    r"^/(?:i/web|[^/]+)/status/(?P<id>\d+)(?P<rest>(?:/[^/]+)*)/?$"
+)
+
+# youtube hosts and the query keys that are only tracking
+YOUTUBE_HOSTS = frozenset(
+    {"youtu.be", "youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com"}
+)
+YOUTUBE_TRACKING_KEYS = frozenset({"si"})
 
 # fixtweet facets that never carry a link
 FIXTWEET_SKIPPED_FACETS = frozenset({"mention", "hashtag", "inline_media", "italic"})
@@ -290,12 +315,70 @@ def normalize_twitter_links(text: str) -> str:
     return XCOM_RE.sub(r"\g<scheme>twitter.com", text)
 
 
+def _drop_query_keys(query: str, keys: frozenset[str]) -> str:
+    """Removes given keys from a query, everything else is kept byte for byte."""
+    return "&".join(
+        part for part in query.split("&") if part.split("=", 1)[0] not in keys
+    )
+
+
+def clean_url(url: str, quote: Optional[Tweet] = None) -> str:
+    """Removes tracking garbage from a url.
+
+    * twitter tweet links lose the whole query ("?s=20", "?t=...&s=46", "?a=...");
+      if such a link points to the quoted tweet it is replaced with the quote's
+      own url, rebuilt from the api data (so the author has the proper case),
+    * youtube links lose the "si" key, other keys (like "t=" timecode) stay,
+    * everything else is returned as is.
+
+    Args:
+        url (str): url to clean
+        quote (Optional[Tweet]): quoted tweet of the tweet the url is from
+
+    Returns:
+        str: cleaned url
+    """
+    parts = urlsplit(url)
+    host = (parts.hostname or "").lower()
+    if host in TWITTER_HOSTS and (matched := STATUS_PATH_RE.match(parts.path)):
+        if (
+            quote
+            and quote.user
+            and quote.url
+            and not matched["rest"]
+            and int(matched["id"]) == quote.id
+        ):
+            return quote.url
+        return urlunsplit(parts._replace(query=""))
+    if host in YOUTUBE_HOSTS and parts.query:
+        query = _drop_query_keys(parts.query, YOUTUBE_TRACKING_KEYS)
+        return urlunsplit(parts._replace(query=query))
+    return url
+
+
+def clean_text_urls(text: str, quote: Optional[Tweet] = None) -> str:
+    """Applies `clean_url` to every url in the text."""
+
+    def replace(matched: re.Match) -> str:
+        url, tail = matched.group(0), ""
+        while url and (
+            url[-1] in URL_TRAILING_PUNCTUATION
+            or (url[-1] == ")" and url.count(")") > url.count("("))
+        ):
+            url, tail = url[:-1], url[-1] + tail
+        return clean_url(url, quote) + tail
+
+    return URL_RE.sub(replace, text)
+
+
 def expand_text_links(tweet: Tweet) -> str:
     """Returns tweet text with every t.co link replaced by the real one.
 
     * regular links are replaced with their expanded version,
     * links to the tweet's own media are removed,
     * x.com links are replaced with twitter.com ones,
+    * tracking garbage is removed from links (see `clean_url`),
+    * links to the quoted tweet are rebuilt from the api data,
     * the quoted tweet link is appended unless the text already has it.
 
     Args:
@@ -313,8 +396,9 @@ def expand_text_links(tweet: Tweet) -> str:
     text = re.sub(TWI["media"], "", text).strip()
     # some backends (e.g. gallery-dl) give the text with x.com links already
     text = normalize_twitter_links(text)
-    # place quoted tweet link after 2 new lines, but don't duplicate it
     quote = tweet.quotedTweet
+    text = clean_text_urls(text, quote)
+    # place quoted tweet link after 2 new lines, but don't duplicate it
     if quote and getattr(quote, "url", None) and str(quote.id) not in text:
         text = f"{text}\n\n{quote.url}"
     return text
@@ -779,11 +863,14 @@ def _tweet_from_graphql_obj(item: dict, fallback_id: int) -> Optional[Tweet]:
                 q_user_result, fallback_id=qlegacy.get("user_id_str")
             )
             quote_id = _int(qlegacy.get("id_str") or quote_result.get("rest_id"))
-            quote_url = (legacy.get("quoted_status_permalink") or {}).get("expanded") or (
-                TWI["link"].format(id=quote_id, author=q_user.username)
-                if q_user and quote_id
-                else ""
-            )
+            # build the url from the api data: the permalink has the case of
+            # the username as it was typed and a tracking query
+            if q_user and quote_id:
+                quote_url = TWI["link"].format(id=quote_id, author=q_user.username)
+            else:
+                quote_url = clean_url(
+                    (legacy.get("quoted_status_permalink") or {}).get("expanded") or ""
+                )
             quote_info = Tweet(
                 url=quote_url,
                 date=_to_datetime(qlegacy["created_at"]),
