@@ -128,8 +128,12 @@ async def pixiv_parse(
     count: int,
     max_amount: int = 10,
 ) -> tuple[int, tuple[int, ...]]:
-    if not (text and count):
+    if not count:
         return (PixivParse.NO_INFO, ())
+    if not text:
+        if count > max_amount:
+            return (PixivParse.NO_INFO, ())
+        return (PixivParse.SUCCESS, tuple(range(1, count + 1)))
     ids = []
     for number in re.finditer(pixiv_number, text):
         n1 = int(number.group("n1"))

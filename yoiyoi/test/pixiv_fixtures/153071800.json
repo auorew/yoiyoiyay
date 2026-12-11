@@ -1,0 +1,231 @@
+{
+  "id": 153071800,
+  "error": null,
+  "illust": {
+    "id": 153071800,
+    "title": "新刊「ひとくらげ」 上巻",
+    "type": "manga",
+    "image_urls": {
+      "square_medium": "https://i.pximg.net/c/540x540_10_webp/img-master/img/2026/12/10/20/14/23/153071800_p0_square1200.jpg",
+      "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/12/10/20/14/23/153071800_p0_master1200.jpg",
+      "large": "https://i.pximg.net/c/600x1200_90_webp/img-master/img/2026/12/10/20/14/23/153071800_p0_master1200.jpg"
+    },
+    "caption": "コミティア158新刊<br />母を亡くした主人公が、半不老不死の被験体と出会う話です<br /><br />B6 / 52ページ / 500円（会場価格）<br />BOOTH→<a href=\"https://neruzou.booth.pm/items/9341782\" target=\"_blank\">https://neruzou.booth.pm/items/9341782</a><br />メロンブックス→<a href=\"https://www.melonbooks.co.jp/detail/detail.php?product_id=3998628\" target='_blank' rel='noopener noreferrer'>https://www.melonbooks.co.jp/detail/detail.php?product_id=3998628</a>",
+    "restrict": 0,
+    "user": {
+      "id": 8578618,
+      "name": "ねるぞう@コミティアし34b",
+      "account": "neruzou",
+      "profile_image_urls": {
+        "medium": "https://i.pximg.net/user-profile/img/2025/12/23/12/33/13/28289610_90663b2bd5a3ae6153da12b06b179b18_170.png"
+      },
+      "is_followed": true,
+      "is_accept_request": false
+    },
+    "tags": [
+      {
+        "name": "漫画",
+        "translated_name": null
+      },
+      {
+        "name": "オリジナル",
+        "translated_name": null
+      },
+      {
+        "name": "COMITIA158",
+        "translated_name": null
+      },
+      {
+        "name": "コミティア158",
+        "translated_name": null
+      }
+    ],
+    "tools": [],
+    "create_date": "2026-12-10T20:14:23+09:00",
+    "page_count": 20,
+    "width": 1764,
+    "height": 2508,
+    "sanity_level": 2,
+    "x_restrict": 0,
+    "series": {
+      "id": 307122,
+      "title": "オリジナル"
+    },
+    "meta_single_page": {},
+    "meta_pages": [
+      {
+        "image_urls": {
+          "square_medium": "https://i.pximg.net/c/360x360_10_webp/img-master/img/2026/12/10/20/14/23/153071800_p0_square1200.jpg",
+          "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/12/10/20/14/23/153071800_p0_master1200.jpg",
+          "large": "https://i.pximg.net/c/600x1200_90_webp/img-master/img/2026/12/10/20/14/23/153071800_p0_master1200.jpg",
+          "original": "https://i.pximg.net/img-original/img/2026/12/10/20/14/23/153071800_p0.png"
+        }
+      },
+      {
+        "image_urls": {
+          "square_medium": "https://i.pximg.net/c/360x360_10_webp/img-master/img/2026/12/10/20/14/23/153071800_p1_square1200.jpg",
+          "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/12/10/20/14/23/153071800_p1_master1200.jpg",
+          "large": "https://i.pximg.net/c/600x1200_90_webp/img-master/img/2026/12/10/20/14/23/153071800_p1_master1200.jpg",
+          "original": "https://i.pximg.net/img-original/img/2026/12/10/20/14/23/153071800_p1.png"
+        }
+      },
+      {
+        "image_urls": {
+          "square_medium": "https://i.pximg.net/c/360x360_10_webp/img-master/img/2026/12/10/20/14/23/153071800_p2_square1200.jpg",
+          "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/12/10/20/14/23/153071800_p2_master1200.jpg",
+          "large": "https://i.pximg.net/c/600x1200_90_webp/img-master/img/2026/12/10/20/14/23/153071800_p2_master1200.jpg",
+          "original": "https://i.pximg.net/img-original/img/2026/12/10/20/14/23/153071800_p2.png"
+        }
+      },
+      {
+        "image_urls": {
+          "square_medium": "https://i.pximg.net/c/360x360_10_webp/img-master/img/2026/12/10/20/14/23/153071800_p3_square1200.jpg",
+          "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/12/10/20/14/23/153071800_p3_master1200.jpg",
+          "large": "https://i.pximg.net/c/600x1200_90_webp/img-master/img/2026/12/10/20/14/23/153071800_p3_master1200.jpg",
+          "original": "https://i.pximg.net/img-original/img/2026/12/10/20/14/23/153071800_p3.png"
+        }
+      },
+      {
+        "image_urls": {
+          "square_medium": "https://i.pximg.net/c/360x360_10_webp/img-master/img/2026/12/10/20/14/23/153071800_p4_square1200.jpg",
+          "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/12/10/20/14/23/153071800_p4_master1200.jpg",
+          "large": "https://i.pximg.net/c/600x1200_90_webp/img-master/img/2026/12/10/20/14/23/153071800_p4_master1200.jpg",
+          "original": "https://i.pximg.net/img-original/img/2026/12/10/20/14/23/153071800_p4.png"
+        }
+      },
+      {
+        "image_urls": {
+          "square_medium": "https://i.pximg.net/c/360x360_10_webp/img-master/img/2026/12/10/20/14/23/153071800_p5_square1200.jpg",
+          "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/12/10/20/14/23/153071800_p5_master1200.jpg",
+          "large": "https://i.pximg.net/c/600x1200_90_webp/img-master/img/2026/12/10/20/14/23/153071800_p5_master1200.jpg",
+          "original": "https://i.pximg.net/img-original/img/2026/12/10/20/14/23/153071800_p5.png"
+        }
+      },
+      {
+        "image_urls": {
+          "square_medium": "https://i.pximg.net/c/360x360_10_webp/img-master/img/2026/12/10/20/14/23/153071800_p6_square1200.jpg",
+          "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/12/10/20/14/23/153071800_p6_master1200.jpg",
+          "large": "https://i.pximg.net/c/600x1200_90_webp/img-master/img/2026/12/10/20/14/23/153071800_p6_master1200.jpg",
+          "original": "https://i.pximg.net/img-original/img/2026/12/10/20/14/23/153071800_p6.png"
+        }
+      },
+      {
+        "image_urls": {
+          "square_medium": "https://i.pximg.net/c/360x360_10_webp/img-master/img/2026/12/10/20/14/23/153071800_p7_square1200.jpg",
+          "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/12/10/20/14/23/153071800_p7_master1200.jpg",
+          "large": "https://i.pximg.net/c/600x1200_90_webp/img-master/img/2026/12/10/20/14/23/153071800_p7_master1200.jpg",
+          "original": "https://i.pximg.net/img-original/img/2026/12/10/20/14/23/153071800_p7.png"
+        }
+      },
+      {
+        "image_urls": {
+          "square_medium": "https://i.pximg.net/c/360x360_10_webp/img-master/img/2026/12/10/20/14/23/153071800_p8_square1200.jpg",
+          "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/12/10/20/14/23/153071800_p8_master1200.jpg",
+          "large": "https://i.pximg.net/c/600x1200_90_webp/img-master/img/2026/12/10/20/14/23/153071800_p8_master1200.jpg",
+          "original": "https://i.pximg.net/img-original/img/2026/12/10/20/14/23/153071800_p8.png"
+        }
+      },
+      {
+        "image_urls": {
+          "square_medium": "https://i.pximg.net/c/360x360_10_webp/img-master/img/2026/12/10/20/14/23/153071800_p9_square1200.jpg",
+          "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/12/10/20/14/23/153071800_p9_master1200.jpg",
+          "large": "https://i.pximg.net/c/600x1200_90_webp/img-master/img/2026/12/10/20/14/23/153071800_p9_master1200.jpg",
+          "original": "https://i.pximg.net/img-original/img/2026/12/10/20/14/23/153071800_p9.png"
+        }
+      },
+      {
+        "image_urls": {
+          "square_medium": "https://i.pximg.net/c/360x360_10_webp/img-master/img/2026/12/10/20/14/23/153071800_p10_square1200.jpg",
+          "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/12/10/20/14/23/153071800_p10_master1200.jpg",
+          "large": "https://i.pximg.net/c/600x1200_90_webp/img-master/img/2026/12/10/20/14/23/153071800_p10_master1200.jpg",
+          "original": "https://i.pximg.net/img-original/img/2026/12/10/20/14/23/153071800_p10.png"
+        }
+      },
+      {
+        "image_urls": {
+          "square_medium": "https://i.pximg.net/c/360x360_10_webp/img-master/img/2026/12/10/20/14/23/153071800_p11_square1200.jpg",
+          "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/12/10/20/14/23/153071800_p11_master1200.jpg",
+          "large": "https://i.pximg.net/c/600x1200_90_webp/img-master/img/2026/12/10/20/14/23/153071800_p11_master1200.jpg",
+          "original": "https://i.pximg.net/img-original/img/2026/12/10/20/14/23/153071800_p11.png"
+        }
+      },
+      {
+        "image_urls": {
+          "square_medium": "https://i.pximg.net/c/360x360_10_webp/img-master/img/2026/12/10/20/14/23/153071800_p12_square1200.jpg",
+          "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/12/10/20/14/23/153071800_p12_master1200.jpg",
+          "large": "https://i.pximg.net/c/600x1200_90_webp/img-master/img/2026/12/10/20/14/23/153071800_p12_master1200.jpg",
+          "original": "https://i.pximg.net/img-original/img/2026/12/10/20/14/23/153071800_p12.png"
+        }
+      },
+      {
+        "image_urls": {
+          "square_medium": "https://i.pximg.net/c/360x360_10_webp/img-master/img/2026/12/10/20/14/23/153071800_p13_square1200.jpg",
+          "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/12/10/20/14/23/153071800_p13_master1200.jpg",
+          "large": "https://i.pximg.net/c/600x1200_90_webp/img-master/img/2026/12/10/20/14/23/153071800_p13_master1200.jpg",
+          "original": "https://i.pximg.net/img-original/img/2026/12/10/20/14/23/153071800_p13.png"
+        }
+      },
+      {
+        "image_urls": {
+          "square_medium": "https://i.pximg.net/c/360x360_10_webp/img-master/img/2026/12/10/20/14/23/153071800_p14_square1200.jpg",
+          "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/12/10/20/14/23/153071800_p14_master1200.jpg",
+          "large": "https://i.pximg.net/c/600x1200_90_webp/img-master/img/2026/12/10/20/14/23/153071800_p14_master1200.jpg",
+          "original": "https://i.pximg.net/img-original/img/2026/12/10/20/14/23/153071800_p14.png"
+        }
+      },
+      {
+        "image_urls": {
+          "square_medium": "https://i.pximg.net/c/360x360_10_webp/img-master/img/2026/12/10/20/14/23/153071800_p15_square1200.jpg",
+          "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/12/10/20/14/23/153071800_p15_master1200.jpg",
+          "large": "https://i.pximg.net/c/600x1200_90_webp/img-master/img/2026/12/10/20/14/23/153071800_p15_master1200.jpg",
+          "original": "https://i.pximg.net/img-original/img/2026/12/10/20/14/23/153071800_p15.png"
+        }
+      },
+      {
+        "image_urls": {
+          "square_medium": "https://i.pximg.net/c/360x360_10_webp/img-master/img/2026/12/10/20/14/23/153071800_p16_square1200.jpg",
+          "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/12/10/20/14/23/153071800_p16_master1200.jpg",
+          "large": "https://i.pximg.net/c/600x1200_90_webp/img-master/img/2026/12/10/20/14/23/153071800_p16_master1200.jpg",
+          "original": "https://i.pximg.net/img-original/img/2026/12/10/20/14/23/153071800_p16.png"
+        }
+      },
+      {
+        "image_urls": {
+          "square_medium": "https://i.pximg.net/c/360x360_10_webp/img-master/img/2026/12/10/20/14/23/153071800_p17_square1200.jpg",
+          "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/12/10/20/14/23/153071800_p17_master1200.jpg",
+          "large": "https://i.pximg.net/c/600x1200_90_webp/img-master/img/2026/12/10/20/14/23/153071800_p17_master1200.jpg",
+          "original": "https://i.pximg.net/img-original/img/2026/12/10/20/14/23/153071800_p17.png"
+        }
+      },
+      {
+        "image_urls": {
+          "square_medium": "https://i.pximg.net/c/360x360_10_webp/img-master/img/2026/12/10/20/14/23/153071800_p18_square1200.jpg",
+          "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/12/10/20/14/23/153071800_p18_master1200.jpg",
+          "large": "https://i.pximg.net/c/600x1200_90_webp/img-master/img/2026/12/10/20/14/23/153071800_p18_master1200.jpg",
+          "original": "https://i.pximg.net/img-original/img/2026/12/10/20/14/23/153071800_p18.png"
+        }
+      },
+      {
+        "image_urls": {
+          "square_medium": "https://i.pximg.net/c/360x360_10_webp/img-master/img/2026/12/10/20/14/23/153071800_p19_square1200.jpg",
+          "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/12/10/20/14/23/153071800_p19_master1200.jpg",
+          "large": "https://i.pximg.net/c/600x1200_90_webp/img-master/img/2026/12/10/20/14/23/153071800_p19_master1200.jpg",
+          "original": "https://i.pximg.net/img-original/img/2026/12/10/20/14/23/153071800_p19.png"
+        }
+      }
+    ],
+    "total_view": 788,
+    "total_bookmarks": 85,
+    "is_bookmarked": false,
+    "visible": true,
+    "is_muted": false,
+    "is_tag_full_lock": false,
+    "seasonal_effect_animation_urls": null,
+    "event_banners": null,
+    "total_comments": 0,
+    "illust_ai_type": 1,
+    "illust_book_style": 0,
+    "request": null,
+    "comment_access_control": 0
+  }
+}

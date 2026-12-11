@@ -105,64 +105,62 @@ class PixivSender(BaseSender):
             )
 
         else:
-            ids = tuple(range(1, count + 1))
-            if count > 1:
-                status, parsed_ids = await pixiv_parse(self.link.illust, count)
-                match status:
-                    case PixivParse.SUCCESS:
-                        ids = parsed_ids
-                    case PixivParse.OUT_OF_RANGE:
-                        raise SenderError(
-                            message=(
-                                "can't be sent, because the bot "
-                                "can't send more than 10 files!"
-                            ),
-                            telegram_message=(
-                                "can't be sent, because the bot "
-                                "*can't* send more than 10 files\\!"
-                            ),
-                        )
-                    case PixivParse.NOT_WITHIN_RANGE:
-                        raise SenderError(
-                            message=(
-                                "can't be sent, because the numbers "
-                                f"are not within range: [1-{count}]!"
-                            ),
-                            telegram_message=(
-                                "can't be sent, because the numbers "
-                                "are *not within* range: "
-                                f"\\[`1`\\-`{count}`\\]\\!"
-                            ),
-                        )
-                    case PixivParse.NO_INFO:
-                        raise SenderError(
-                            message=(
-                                "can't be sent, because the bot requires "
-                                "the order of illustrations to be specified "
-                                "with [link] + [ids] syntax! "
-                                "See */help* for more info.\n\n"
-                                f"Choose illustrations in range: [1-{count}]."
-                            ),
-                            telegram_message=(
-                                "can't be sent, because the bot requires "
-                                "the order of illustrations to be specified "
-                                "with \\[`link`\\] `+` \\[`ids`\\] syntax\\! "
-                                "See */help* for more info\\.\n\n"
-                                "Choose illustrations in range: "
-                                f"\\[`1`\\-`{count}`\\]\\."
-                            ),
-                        )
-                    case _:
-                        raise SenderError(
-                            message=(
-                                "can't be sent, because something went wrong "
-                                "while parsing your input."
-                            ),
-                            telegram_message=(
-                                "can't be sent, because something went wrong "
-                                "while parsing your input\\."
-                            ),
-                        )
+            status, parsed_ids = await pixiv_parse(self.link.illust, count)
+            match status:
+                case PixivParse.SUCCESS:
+                    ids = parsed_ids
+                case PixivParse.OUT_OF_RANGE:
+                    raise SenderError(
+                        message=(
+                            "can't be sent, because the bot "
+                            "can't send more than 10 files!"
+                        ),
+                        telegram_message=(
+                            "can't be sent, because the bot "
+                            "*can't* send more than 10 files\\!"
+                        ),
+                    )
+                case PixivParse.NOT_WITHIN_RANGE:
+                    raise SenderError(
+                        message=(
+                            "can't be sent, because the numbers "
+                            f"are not within range: [1-{count}]!"
+                        ),
+                        telegram_message=(
+                            "can't be sent, because the numbers "
+                            "are *not within* range: "
+                            f"\\[`1`\\-`{count}`\\]\\!"
+                        ),
+                    )
+                case PixivParse.NO_INFO:
+                    raise SenderError(
+                        message=(
+                            "can't be sent, because the bot requires "
+                            "the order of illustrations to be specified "
+                            "with [link] + [ids] syntax! "
+                            "See */help* for more info.\n\n"
+                            f"Choose illustrations in range: [1-{count}]."
+                        ),
+                        telegram_message=(
+                            "can't be sent, because the bot requires "
+                            "the order of illustrations to be specified "
+                            "with \\[`link`\\] `+` \\[`ids`\\] syntax\\! "
+                            "See */help* for more info\\.\n\n"
+                            "Choose illustrations in range: "
+                            f"\\[`1`\\-`{count}`\\]\\."
+                        ),
+                    )
+                case _:
+                    raise SenderError(
+                        message=(
+                            "can't be sent, because something went wrong "
+                            "while parsing your input."
+                        ),
+                        telegram_message=(
+                            "can't be sent, because something went wrong "
+                            "while parsing your input\\."
+                        ),
+                    )
 
             for i, idx in enumerate(ids):
                 item: PixivContent = art.content[idx - 1]
