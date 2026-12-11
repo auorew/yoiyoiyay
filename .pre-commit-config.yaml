@@ -22,17 +22,14 @@ repos:
     rev: 10.0.0b3
     hooks:
       - id: isort
-  - repo: https://github.com/ambv/black
-    rev: 26.10.1
-    hooks:
-      - id: black
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+    rev: v0.17.7
     hooks:
-      - id: ruff
+      - id: ruff-check
         args: [ --fix ]
+      - id: ruff-format
   - repo: https://github.com/hadolint/hadolint
-    rev: v2.15.1
+    rev: v2.16.1
     hooks:
       - id: hadolint
   - repo: https://github.com/scop/pre-commit-shfmt
