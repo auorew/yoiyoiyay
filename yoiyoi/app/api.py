@@ -192,7 +192,7 @@ async def convert_for_telegram(upload_file: UploadFile | None = None):
             return {**payload, "message": f"Wrong content type: {ext}."}
 
         file.seek(0)
-        media_file = folder / f'media.{ext.split("/")[1]}'
+        media_file = folder / f"media.{ext.split('/')[1]}"
         media_file.write_bytes(file.read())
 
         media_out, send_type, error_text = await convert_media_file(media_file, ext)

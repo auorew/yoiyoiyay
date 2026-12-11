@@ -113,10 +113,7 @@ async def test_formatter_twitter_full_url():
 
 @pytest.mark.anyio
 async def test_formatter_twitter_tracking_only():
-    url = (
-        "https://twitter.com/onlymikufans/status/2121569300767273039"
-        "?s=20&t=abcdef12345"
-    )
+    url = "https://twitter.com/onlymikufans/status/2121569300767273039?s=20&t=abcdef12345"
     links = [_link async for _link in formatter(url)]
     assert len(links) == 1
     link = links[0]
@@ -129,7 +126,7 @@ async def test_formatter_twitter_tracking_only():
 
 @pytest.mark.anyio
 async def test_formatter_pixiv_artwork():
-    url = "https://www.pixiv.net/en/artworks/152060517" " + 1,2-4 !! cool gallery !!"
+    url = "https://www.pixiv.net/en/artworks/152060517 + 1,2-4 !! cool gallery !!"
     links = [_link async for _link in formatter(url)]
     assert len(links) == 1
     link = links[0]

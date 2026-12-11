@@ -82,8 +82,7 @@ class YouTubeShortSender(BaseSender):
                     "can't be downloaded! If this seems to be wrong, try again later."
                 ),
                 telegram_message=(
-                    "can't be downloaded\\! "
-                    "If this seems to be wrong, try again later\\."
+                    "can't be downloaded\\! If this seems to be wrong, try again later\\."
                 ),
             )
 

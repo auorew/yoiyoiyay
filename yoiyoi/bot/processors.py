@@ -357,7 +357,7 @@ async def choose_twitter_video(
         )
         await send_error(
             update,
-            f"Sorry, video is *too long*\\: " f"`{esc(str(content.duration))} s`\\! ",
+            f"Sorry, video is *too long*\\: `{esc(str(content.duration))} s`\\! ",
         )
         await send_reply_md2(update, f"Here's your download links\\: {video_links}\\.")
         return

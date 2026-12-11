@@ -78,6 +78,5 @@ async def change_style(update: Update, style: Style, args: list[str] = None) -> 
         new_style = await switch_style(chat_id, style, arg)
     await send_reply_md2(
         update,
-        f"*{style.name} style* has been changed to\\:\n\n"
-        f"{style.get_example(new_style)}",
+        f"*{style.name} style* has been changed to\\:\n\n{style.get_example(new_style)}",
     )

@@ -104,8 +104,7 @@ class TwitterStyle(Style):
                 return f"\\[ `Image(s)` \\]\n\n[Author \\| @Username]({link})"
             case cls.IMAGE_INFO_EMBED_LINK_DESC:
                 return (
-                    f"\\[ `Image(s)` \\]\n\n[Author \\| @Username]({link})"
-                    "\n\nDescription"
+                    f"\\[ `Image(s)` \\]\n\n[Author \\| @Username]({link})\n\nDescription"
                 )
             case _:
                 return "Unknown"
@@ -228,9 +227,7 @@ class TikTokStyle(Style):
             case cls.VIDEO_INFO_EMBED_LINK:
                 return f"\\[ `Video` \\]\n\n[Author \\| @Username]({link})"
             case cls.VIDEO_INFO_EMBED_LINK_DESC:
-                return (
-                    f"\\[ `Video` \\]\n\n[Author \\| @Username]({link})" "\n\nDescription"
-                )
+                return f"\\[ `Video` \\]\n\n[Author \\| @Username]({link})\n\nDescription"
             case _:
                 return "Unknown"
 
@@ -288,7 +285,7 @@ class YouTubeShortStyle(Style):
             case cls.VIDEO_INFO_EMBED_LINK:
                 return f"\\[ `Video` \\]\n\n[Title \\| Author]({link})"
             case cls.VIDEO_INFO_EMBED_LINK_DESC:
-                return f"\\[ `Video` \\]\n\n[Title \\| Author]({link})" "\n\nDescription"
+                return f"\\[ `Video` \\]\n\n[Title \\| Author]({link})\n\nDescription"
             case _:
                 return "Unknown"
 

@@ -136,8 +136,7 @@ class TwitterSender(BaseSender):
                 if not filepath or not filepath.exists():
                     raise SenderError(
                         message=(
-                            "can't be downloaded! "
-                            "The bot failed to download the content."
+                            "can't be downloaded! The bot failed to download the content."
                         ),
                         telegram_message=(
                             "can't be downloaded\\! "
@@ -223,8 +222,7 @@ class TwitterSender(BaseSender):
                 if not procpath:
                     raise SenderError(
                         message=(
-                            "can't be downloaded! "
-                            "The bot failed to download the content."
+                            "can't be downloaded! The bot failed to download the content."
                         ),
                         telegram_message=(
                             "can't be downloaded\\! "
@@ -250,8 +248,7 @@ class TwitterSender(BaseSender):
                 if not procpath:
                     raise SenderError(
                         message=(
-                            "can't be downloaded! "
-                            "The bot failed to download the content."
+                            "can't be downloaded! The bot failed to download the content."
                         ),
                         telegram_message=(
                             "can't be downloaded\\! "

@@ -209,7 +209,8 @@ async def _candidates_from_info(
     formats = [
         f
         for f in info.get("formats") or []
-        if f.get("url") and not f.get("has_drm")
+        if f.get("url")
+        and not f.get("has_drm")
         # keep HLS (m3u8*): with SABR-only clients it's often the only >360p source
         and not str(f.get("protocol", "")).startswith("mhtml")
     ]
