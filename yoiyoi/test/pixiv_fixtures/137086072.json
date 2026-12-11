@@ -1,0 +1,97 @@
+{
+  "id": 137086072,
+  "error": null,
+  "illust": {
+    "id": 137086072,
+    "title": "Sameko Saba Wallpaper",
+    "type": "ugoira",
+    "image_urls": {
+      "square_medium": "https://i.pximg.net/c/540x540_10_webp/img-master/img/2025/11/04/16/11/34/137086072_square1200.jpg",
+      "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2025/11/04/16/11/34/137086072_master1200.jpg",
+      "large": "https://i.pximg.net/c/600x1200_90_webp/img-master/img/2025/11/04/16/11/34/137086072_master1200.jpg"
+    },
+    "caption": "",
+    "restrict": 0,
+    "user": {
+      "id": 100726924,
+      "name": "GRIXZ",
+      "account": "user_ygxu4327",
+      "profile_image_urls": {
+        "medium": "https://i.pximg.net/user-profile/img/2025/05/31/23/14/42/27432449_264f03b58f53b4278b3bd648d6da8a94_170.png"
+      },
+      "is_followed": false,
+      "is_accept_request": false
+    },
+    "tags": [
+      {
+        "name": "Ugoira",
+        "translated_name": null
+      },
+      {
+        "name": "saba",
+        "translated_name": null
+      },
+      {
+        "name": "sabart",
+        "translated_name": null
+      },
+      {
+        "name": "Vtuber",
+        "translated_name": null
+      },
+      {
+        "name": "animated",
+        "translated_name": null
+      },
+      {
+        "name": "samekosaba",
+        "translated_name": null
+      },
+      {
+        "name": "VirtualYouTuber",
+        "translated_name": null
+      },
+      {
+        "name": "バーチャルYouTuber",
+        "translated_name": null
+      },
+      {
+        "name": "うごイラ",
+        "translated_name": null
+      },
+      {
+        "name": "SamekoSaba",
+        "translated_name": null
+      }
+    ],
+    "tools": [],
+    "create_date": "2025-11-04T16:11:34+09:00",
+    "page_count": 1,
+    "width": 711,
+    "height": 400,
+    "sanity_level": 2,
+    "x_restrict": 0,
+    "series": null,
+    "meta_single_page": {
+      "original_image_url": "https://i.pximg.net/img-original/img/2025/11/04/16/11/34/137086072_ugoira0.jpg"
+    },
+    "meta_pages": [],
+    "total_view": 1284,
+    "total_bookmarks": 174,
+    "is_bookmarked": false,
+    "visible": true,
+    "is_muted": false,
+    "is_tag_full_lock": true,
+    "seasonal_effect_animation_urls": null,
+    "event_banners": null,
+    "total_comments": 0,
+    "illust_ai_type": 1,
+    "illust_book_style": 0,
+    "request": null,
+    "comment_access_control": 1
+  },
+  "ugoira_response": {
+    "status_code": 200,
+    "text": "{\"ok\":true,\"ids\":[\"137086072\"],\"data\":[{\"id\":\"137086072\",\"type\":2,\"title\":\"Sameko Saba Wallpaper\",\"author_name\":\"GRIXZ\",\"author_id\":\"100726924\",\"preview\":{\"cover\":\"https://i.ugoira.com/img-original/img/2025/11/04/16/11/34/137086072_ugoira0.jpg\",\"mp4\":\"https://t-hk.ugoira.com/ugoira/137086072.mp4\"},\"width\":711,\"height\":400,\"nsfw\":false,\"tags\":[\"Ugoira\",\"saba\",\"sabart\",\"Vtuber\",\"anime\",\"animated\",\"samekosaba\",\"VirtualYouTuber\",\"バーチャルYouTuber\",\"うごイラ\"]}]}"
+  }
+}

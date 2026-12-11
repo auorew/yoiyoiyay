@@ -102,7 +102,8 @@ LINKS = {
             (?:(?:attachments)|(?:external))\/
             (?P<id>[\w\-]+)
         )
-        """ + _PATH_REST,
+        """
+            + _PATH_REST,
             selection=False,
         ),
         "link": "",
@@ -171,7 +172,7 @@ LINKS = {
             selection=True,
         ),
         "file": r"""(?x)
-            (?:\/(?P<id>\d+(?:_p(?P<illust>\d+))?)\.)
+            (?:\/(?P<id>\d+(?:-[0-9a-fA-F]+)?(?:_p(?P<illust>\d+))?)\.)
             (?P<format>\w+)
         """,
         "link": "https://www.pixiv.net/artworks/{id}",

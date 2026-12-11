@@ -33,6 +33,11 @@ from yoiyoi.services.namedtuples import PixivContent, PixivMedia
 log = structlog.get_logger(__name__)
 
 
+def _extract_media_id(url: str) -> str:
+    filename = url.rsplit("/", 1)[-1]
+    return filename.rsplit(".", 1)[0]
+
+
 async def get_pixiv_media(illust: dict, get_sizes: bool = False) -> PixivMedia:
     """Collects information about pixiv artwork
 
@@ -69,19 +74,21 @@ async def get_pixiv_media(illust: dict, get_sizes: bool = False) -> PixivMedia:
             )
     elif illust.meta_single_page:
         # only one illustration
+        orig_url = illust.meta_single_page.original_image_url
         illust_list.append(
             (
-                f"{illust.id}_p0",
-                illust.meta_single_page.original_image_url,
+                _extract_media_id(orig_url),
+                orig_url,
                 illust.image_urls.large,
             )
         )
     elif illust.type not in ("ugoira", "novel"):
         for page in illust.meta_pages:
+            orig_url = page.image_urls.original
             illust_list.append(
                 (
-                    page.image_urls.original.rsplit("/", 1)[1].split(".")[0],
-                    page.image_urls.original,
+                    _extract_media_id(orig_url),
+                    orig_url,
                     page.image_urls.large,
                 )
             )

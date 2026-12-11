@@ -1,0 +1,83 @@
+{
+  "id": 138099676,
+  "error": null,
+  "illust": {
+    "id": 138099676,
+    "title": "Tomiko",
+    "type": "ugoira",
+    "image_urls": {
+      "square_medium": "https://i.pximg.net/c/540x540_10_webp/img-master/img/2025/12/01/09/56/14/138099676_square1200.jpg",
+      "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2025/12/01/09/56/14/138099676_master1200.jpg",
+      "large": "https://i.pximg.net/c/600x1200_90_webp/img-master/img/2025/12/01/09/56/14/138099676_master1200.jpg"
+    },
+    "caption": "Some silly I did for a frens birthday.",
+    "restrict": 0,
+    "user": {
+      "id": 19665504,
+      "name": "cantbefantasy",
+      "account": "avantius",
+      "profile_image_urls": {
+        "medium": "https://i.pximg.net/user-profile/img/2025/12/08/10/48/35/28231258_cd553bac6dddc09b57f641ee038fa963_170.png"
+      },
+      "is_followed": false,
+      "is_accept_request": false
+    },
+    "tags": [
+      {
+        "name": "Ugoira",
+        "translated_name": null
+      },
+      {
+        "name": "pixelart",
+        "translated_name": null
+      },
+      {
+        "name": "pixel",
+        "translated_name": null
+      },
+      {
+        "name": "animated",
+        "translated_name": null
+      },
+      {
+        "name": "女の子",
+        "translated_name": null
+      },
+      {
+        "name": "かわいい",
+        "translated_name": null
+      }
+    ],
+    "tools": [
+      "Aseprite"
+    ],
+    "create_date": "2025-12-01T09:56:14+09:00",
+    "page_count": 1,
+    "width": 225,
+    "height": 225,
+    "sanity_level": 2,
+    "x_restrict": 0,
+    "series": null,
+    "meta_single_page": {
+      "original_image_url": "https://i.pximg.net/img-original/img/2025/12/01/09/56/14/138099676_ugoira0.jpg"
+    },
+    "meta_pages": [],
+    "total_view": 142,
+    "total_bookmarks": 5,
+    "is_bookmarked": false,
+    "visible": true,
+    "is_muted": false,
+    "is_tag_full_lock": false,
+    "seasonal_effect_animation_urls": null,
+    "event_banners": null,
+    "total_comments": 1,
+    "illust_ai_type": 1,
+    "illust_book_style": 0,
+    "request": null,
+    "comment_access_control": 0
+  },
+  "ugoira_response": {
+    "status_code": 200,
+    "text": "{\"ok\":true,\"ids\":[\"138099676\"],\"data\":[{\"id\":\"138099676\",\"type\":2,\"title\":\"Tomiko\",\"author_name\":\"cantbefantasy\",\"author_id\":\"19665504\",\"preview\":{\"cover\":\"https://i.ugoira.com/img-original/img/2025/12/01/09/56/14/138099676_ugoira0.jpg\",\"mp4\":\"https://t-hk.ugoira.com/ugoira/138099676.mp4\"},\"width\":225,\"height\":225,\"nsfw\":false,\"tags\":[\"Ugoira\",\"pixelart\",\"pixel\",\"animated\",\"女の子\",\"かわいい\"]}]}"
+  }
+}
