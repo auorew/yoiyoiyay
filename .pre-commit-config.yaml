@@ -9,27 +9,22 @@ repos:
       - id: check-docstring-first
       - id: check-toml
       - id: check-yaml
-  - repo: https://github.com/floatingpurr/sync_with_poetry
-    rev: "1.2.1"
-    hooks:
-      - id: sync_with_poetry
-        args: []
   - repo: https://github.com/asottile/yesqa
     rev: v1.5.0
     hooks:
       - id: yesqa
   - repo: https://github.com/pycqa/isort
-    rev: 10.0.0b3
+    rev: 10.0.0b4
     hooks:
       - id: isort
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.7
+    rev: v0.17.8
     hooks:
       - id: ruff-check
         args: [ --fix ]
       - id: ruff-format
   - repo: https://github.com/hadolint/hadolint
-    rev: v2.16.1
+    rev: v2.17.0
     hooks:
       - id: hadolint
   - repo: https://github.com/scop/pre-commit-shfmt
