@@ -14,7 +14,7 @@ import httpx
 import structlog
 
 # parsing html
-from bs4 import BeautifulSoup, SoupStrainer
+from bs4 import BeautifulSoup
 
 # get proxy dict and constant
 from yoiyoi.extra import PROXY_CID, PROXY_LIMIT, PROXY_TIMEOUT
@@ -26,6 +26,46 @@ from yoiyoi.extra.request_helpers import get_fake_headers
 from yoiyoi.extra.settings import bot_settings
 
 log = structlog.get_logger(__name__)
+
+
+def parse_proxy_table(content: bytes) -> list[tuple[str, str, str, str]]:
+    """Returns (scheme, ip, port, country_code) for HTTPS-capable HTTP proxies.
+
+    Header-driven, so it handles both the new 7-column layout
+    (IP:Port | Protocol | Code | Country | Anonymity | Https | Last Checked)
+    and the old 8-column one (IP | Port | Code | Country | Anonymity | Google | Https | Checked).
+    """
+    soup = BeautifulSoup(content, "lxml")
+    table = soup.select_one("div.fpl-list table")
+    if table is None:
+        return []
+    headers = [th.get_text(strip=True).lower() for th in table.select("thead th")]
+
+    def col(*names: str) -> int:
+        for i, h in enumerate(headers):
+            if h in names:
+                return i
+        return -1
+
+    i_addr, i_ip, i_port = col("ip:port"), col("ip address", "ip"), col("port")
+    i_proto, i_code, i_https = col("protocol"), col("code"), col("https")
+    result = []
+    for tr in table.select("tbody tr"):
+        cells = [td.get_text(strip=True) for td in tr.find_all("td")]
+        if len(cells) < len(headers):
+            continue
+        if i_addr >= 0:
+            ip, _, port = cells[i_addr].rpartition(":")
+        elif i_ip >= 0 and i_port >= 0:
+            ip, port = cells[i_ip], cells[i_port]
+        else:
+            continue
+        proto = cells[i_proto].lower() if i_proto >= 0 else "http"
+        https = cells[i_https].lower() == "yes" if i_https >= 0 else False
+        # we tunnel https:// targets, so we need CONNECT support + a plain HTTP proxy
+        if proto == "http" and https and ip and port.isdigit():
+            result.append(("http", ip, port, cells[i_code] if i_code >= 0 else ""))
+    return result
 
 
 class ProxyManager:
@@ -168,49 +208,40 @@ class ProxyGetter:
 
     async def get_proxy(self):
         variants = set()
-        try:
-            async with httpx.AsyncClient() as client:
-                for source in self.free_proxy_sources:
-                    page = await client.get(source, timeout=5, follow_redirects=True)
+        async with httpx.AsyncClient(headers=get_fake_headers()) as client:
+            for source in self.free_proxy_sources:
+                try:
+                    page = await client.get(source, timeout=10, follow_redirects=True)
                     if page.is_error:
+                        self.log.warning(
+                            "Proxy source failed.",
+                            source=source,
+                            status=page.status_code,
+                        )
                         continue
-                    soup = BeautifulSoup(
-                        markup=page.content,
-                        features="lxml",
-                        parse_only=SoupStrainer("div", {"class": "fpl-list"}),
+                    found = parse_proxy_table(page.content)
+                except Exception as ex:
+                    # one broken source must not discard the other one
+                    self.log.warning(
+                        "Proxy source failed. %s: %s.",
+                        ex.__class__.__name__,
+                        ex,
+                        source=source,
                     )
-                    for container in soup:
-                        if not (table := container.table) or not (tbody := table.tbody):
-                            continue
-                        for row in tbody:
-                            (
-                                ip,
-                                port,
-                                country_code,
-                                country_name,
-                                anon,
-                                google,
-                                https,
-                                checked,
-                            ) = (el.text for el in row.find_all("td"))
-                            if https == "yes":
-                                variants.add(("http", ip, port))
-                    # delete html tree
-                    soup.decompose()
-                    # close response
-                    await page.aclose()
-                # now check every proxy
-                async with asyncio.TaskGroup() as tg:
-                    for variant in variants:
-                        if not self.country or variant[2] in self.country:
-                            tg.create_task(self.test_proxy(*variant))
+                    continue
+                # if this logs 0 again, the page layout changed
+                self.log.info("Parsed proxy source.", source=source, found=len(found))
+                variants.update(found)
 
+        # now check every proxy (country code is variant[3], not the port)
+        try:
+            async with asyncio.TaskGroup() as tg:
+                for scheme, ip, port, country in variants:
+                    if not self.country or country in self.country:
+                        tg.create_task(self.test_proxy(scheme, ip, port))
         except Exception as ex:
             self.log.warning(
-                "Request to proxy API or parsing failed. %s: %s.",
-                ex.__class__.__name__,
-                ex,
-                exc_info=True,
+                "Proxy testing failed. %s: %s.", ex.__class__.__name__, ex, exc_info=True
             )
 
 
