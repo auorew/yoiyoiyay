@@ -78,7 +78,7 @@ async def fetch_api_json(
         )
 
     if response is None:
-        api_log.error(
+        api_log.warning(
             "No response object!",
             request={
                 "method": method,

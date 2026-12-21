@@ -28,7 +28,7 @@ from telegram import (
 from telegram.constants import MediaGroupLimit as MGL
 from telegram.constants import ParseMode as PM
 
-# proxy
+# proxy manager
 from yoiyoi.app.proxy import proxy_manager
 
 # bot constants and cache dir
@@ -50,9 +50,6 @@ from yoiyoi.bot.senders import reply_media_group, send_error
 
 # database table
 from yoiyoi.db.models import Chat
-
-# retry proxy max tries
-from yoiyoi.extra import RETRY_PROXY_MAX_TRIES
 
 # get fake headers
 from yoiyoi.extra.request_helpers import get_fake_headers
@@ -155,7 +152,7 @@ def ytdlp_profile_opts(profile: str) -> dict:
 
 def get_ytdlp_proxy() -> Optional[str]:
     """Same proxy rule as the extraction step, so IP-bound URLs/PO tokens match."""
-    if proxy_manager.active and proxy_manager.request_attempts <= RETRY_PROXY_MAX_TRIES:
+    if proxy_manager.usable(proxy_manager.active):
         return proxy_manager.active
     return None
 

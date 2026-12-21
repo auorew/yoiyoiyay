@@ -23,7 +23,7 @@ from aiocache import cached
 from yoiyoi.app.proxy import proxy_manager
 
 # link types and other info
-from yoiyoi.extra import DEFAULT_REQUEST_TIMEOUT, RETRY_PROXY_MAX_TRIES
+from yoiyoi.extra import DEFAULT_REQUEST_TIMEOUT
 
 # get fake headers and invlid chracters
 from yoiyoi.extra.request_helpers import INVALID_CHARACTERS, get_fake_headers
@@ -77,28 +77,14 @@ def _prepare_request_payload(
 async def get_async_client(
     with_proxy: bool = False,
 ) -> AsyncGenerator[httpx.AsyncClient]:
-    use_proxy = (
-        with_proxy
-        and proxy_manager.active
-        and proxy_manager.request_attempts < RETRY_PROXY_MAX_TRIES
-    )
-    proxy_server = proxy_manager.active if use_proxy else None
+    proxy_server = await proxy_manager.pick() if with_proxy else None
     try:
         async with httpx.AsyncClient(proxy=proxy_server) as client:
-            if proxy_server:
-                proxy_manager.increment_attempt()
             yield client
-        proxy_manager.reset_attempts()
+        proxy_manager.ok(proxy_server)
     except Exception as exception:
-        log.warning(
-            "Failed to get an async httpx client, because of %s: %r.",
-            exception.__class__.__name__,
-            exception,
-            exc_info=True,
-            # function info
-            with_proxy=with_proxy,
-            proxy=proxy_server,
-        )
+        await proxy_manager.report(proxy_server, exception)
+        log.debug("Client request failed: %r.", exception, with_proxy=with_proxy)
         raise
 
 
@@ -133,12 +119,7 @@ async def make_request(
         httpx.Response: response
     """
     sanitized_headers, request_cookies = _prepare_request_payload(url, headers, cookies)
-    use_proxy = (
-        with_proxy
-        and proxy_manager.active
-        and proxy_manager.request_attempts < RETRY_PROXY_MAX_TRIES
-    )
-    proxy_server = proxy_manager.active if use_proxy else None
+    proxy_server = await proxy_manager.pick() if with_proxy else None
 
     try:
         async with httpx.AsyncClient(proxy=proxy_server) as client:
@@ -162,7 +143,7 @@ async def make_request(
             if header_range > 1:
                 sanitized_headers["Range"] = f"bytes=0-{header_range - 1}"
 
-            return await client.request(
+            response = await client.request(
                 method=method,
                 url=url,
                 headers=sanitized_headers,
@@ -171,25 +152,23 @@ async def make_request(
                 timeout=timeout,
                 **kwargs,
             )
+            proxy_manager.ok(proxy_server)
+            return response
     except Exception as exception:
-        log.warning(
+        await proxy_manager.report(proxy_server, exception)
+        log.debug(
             "Failed to make request, because of %s: %r.",
             exception.__class__.__name__,
             exception,
-            exc_info=True,
             # function info
             url=url,
             method=method,
-            sanitized_headers=sanitized_headers,
-            raw_headers_input=headers,
-            request_cookies=request_cookies,
             follow_redirects=follow_redirects,
             timeout=timeout,
             referer=referer,
             xsrf=xsrf,
             proxy=with_proxy,
             header_range=header_range,
-            kwargs=kwargs,
         )
         raise
 
@@ -248,23 +227,18 @@ async def stream_response(
                 yield response
 
     except Exception as exception:
-        log.warning(
+        log.debug(
             "Failed to stream an httpx response due to %s: %r.",
             exception.__class__.__name__,
             exception,
-            exc_info=True,
             # extra info
             url=url,
             method=method,
-            sanitized_headers=sanitized_headers,
-            raw_headers_input=headers,
-            request_cookies=request_cookies,
             follow_redirects=follow_redirects,
             timeout=timeout,
             referer=referer,
             xsrf=xsrf,
             proxy=with_proxy,
-            kwargs=kwargs,
         )
         raise
 
@@ -279,15 +253,13 @@ async def get_content(
         async with stream_response(url, **kwargs) as response:
             yield response.aiter_bytes(chunk_size)
     except Exception as exception:
-        log.warning(
+        log.debug(
             "Failed to get content, because of %s: %r.",
             exception.__class__.__name__,
             exception,
-            exc_info=True,
             # function info
             url=url,
             chunk_size=chunk_size,
-            kwargs=kwargs,
         )
         raise
 
@@ -315,15 +287,13 @@ async def write_content_to_file(
                 file.write(chunk)
         file.flush()
     except Exception as exception:
-        log.warning(
+        log.debug(
             "Failed to write content, because of %s: %r.",
             exception.__class__.__name__,
             exception,
-            exc_info=True,
             # function info
             url=url,
             file=file,
-            kwargs=kwargs,
         )
         raise
 

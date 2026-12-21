@@ -3,9 +3,11 @@
 import asyncio
 import random
 import ssl
+import time
 
 # typing for type hints
 from typing import Iterable, Optional
+from urllib.parse import urlsplit
 
 # http requests
 import httpx
@@ -27,13 +29,20 @@ from yoiyoi.extra.settings import bot_settings
 
 log = structlog.get_logger(__name__)
 
+COOLDOWN = 600  # seconds a bad proxy is left alone
+MAX_STRIKES = 3  # for failures where the proxy port is still open
+PROXY_ERRORS = (httpx.ConnectError, httpx.ConnectTimeout, httpx.ProxyError)
+# present in a real video page, missing from block and captcha pages
+PAGE_MARKER = "__UNIVERSAL_DATA_FOR_REHYDRATION__"
+
 
 def parse_proxy_table(content: bytes) -> list[tuple[str, str, str, str]]:
     """Returns (scheme, ip, port, country_code) for HTTPS-capable HTTP proxies.
 
     Header-driven, so it handles both the new 7-column layout
     (IP:Port | Protocol | Code | Country | Anonymity | Https | Last Checked)
-    and the old 8-column one (IP | Port | Code | Country | Anonymity | Google | Https | Checked).
+    and the old 8-column one
+    (IP | Port | Code | Country | Anonymity | Google | Https | Checked)
     """
     soup = BeautifulSoup(content, "lxml")
     table = soup.select_one("div.fpl-list table")
@@ -68,6 +77,19 @@ def parse_proxy_table(content: bytes) -> list[tuple[str, str, str, str]]:
     return result
 
 
+async def _port_open(proxy: str) -> bool:
+    url = urlsplit(proxy)
+    port = url.port or {"https": 443, "socks5": 1080}.get(url.scheme, 80)
+    try:
+        _, writer = await asyncio.wait_for(
+            asyncio.open_connection(url.hostname, port), timeout=3
+        )
+    except (OSError, asyncio.TimeoutError):
+        return False
+    writer.close()
+    return True
+
+
 class ProxyManager:
     def __init__(self, static_url: Optional[str] = None):
         self.active: Optional[str] = None
@@ -75,40 +97,92 @@ class ProxyManager:
         if static_url is not None:
             self.active = str(static_url)
             self.is_static = True
-        self.pool: list = []
+        self.pool: list = []  # fastest first
         self.log: structlog.BoundLogger = log.bind(service="proxy_manager")
         self._lock = asyncio.Lock()
         self.request_attempts: int = 0
+        self._down_until: dict = {}
+        self._strikes: dict = {}
+        self._exhausted = False
+
+    def usable(self, proxy: Optional[str]) -> bool:
+        return bool(proxy) and self._down_until.get(proxy, 0) <= time.monotonic()
+
+    def _next(self) -> Optional[str]:
+        candidates = [self.active] if self.is_static else self.pool
+        return next((p for p in candidates if self.usable(p)), None)
+
+    async def pick(self) -> Optional[str]:
+        """Healthy proxy to use, or None to connect directly."""
+        if self.usable(self.active):
+            return self.active
+        async with self._lock:
+            if not self.usable(self.active):
+                found = self._next()
+                if not self.is_static:
+                    self.active = found
+                if not found and not self._exhausted:
+                    self.log.warning("No usable proxy, connecting directly.")
+                self._exhausted = not found
+            return self.active if self.usable(self.active) else None
 
     async def rotate(self):
-        """Thread-safe rotation. Does nothing if proxy is static."""
+        """Moves to another healthy proxy. Does nothing if proxy is static."""
         if self.is_static:
             return self.active
 
         async with self._lock:
             self.request_attempts += 1
-            if self.pool:
-                self.active = self.pool.pop()
-                self.log.info("Proxy rotated.", new_proxy=self.active)
-            else:
-                self.active = None
-                self.log.warning("Proxy pool empty. Continuing without proxy.")
+            if self.active in self.pool:  # send to the back of the line
+                self.pool.remove(self.active)
+                self.pool.append(self.active)
+            self.active = self._next()
             return self.active
+
+    def ok(self, proxy: Optional[str]):
+        self._strikes.pop(proxy, None)
+        self.reset_attempts()
+
+    async def report(self, proxy: Optional[str], exception: Exception):
+        """Call after a failed request made through `proxy`."""
+        if not isinstance(exception, PROXY_ERRORS) or not self.usable(proxy):
+            return
+        self._strikes[proxy] = self._strikes.get(proxy, 0) + 1
+        if await _port_open(proxy) and self._strikes.get(proxy, 0) < MAX_STRIKES:
+            return
+        if not self.usable(proxy):
+            return  # a parallel request got here first
+        self._down_until[proxy] = time.monotonic() + COOLDOWN
+        self._strikes.pop(proxy, None)
+        self.log.warning(
+            "Proxy marked as down.",
+            proxy_host=urlsplit(proxy).hostname,  # no credentials in logs
+            reason=type(exception).__name__,
+            cooldown=COOLDOWN,
+        )
 
     def reset_attempts(self):
         """Resets counter after a successful request."""
         self.request_attempts = 0
 
-    def update_pool(self, new_proxies: set):
-        """Job calls this to add fresh tested proxies."""
-        if self.is_static:
+    def update_pool(self, new_proxies: Iterable[str]):
+        """Job calls this with freshly tested proxies, fastest first."""
+        new_items = list(new_proxies)
+        # an empty refresh (e.g. sources down) keeps the old pool
+        if self.is_static or not new_items:
             return
-        new_items = [p for p in new_proxies if p not in self.pool and p != self.active]
-        self.pool.extend(new_items)
+        self.pool = new_items
+        for proxy in new_items:  # just passed a test, so lift any cooldown
+            self._down_until.pop(proxy, None)
+            self._strikes.pop(proxy, None)
+        if self.active not in new_items:
+            self.active = new_items[0]
+        self._exhausted = False
 
     def invalidate(self):
         """Clears the active proxy if it fails."""
-        self.active = None
+        if not self.is_static:
+            self.active = None
 
 
 class ProxyGetter:
@@ -136,8 +210,7 @@ class ProxyGetter:
         self.country = set(country) if country else None
         self.timeout = timeout
         self.limit = limit
-        self.working_proxy = set()
-        self.proxy_list = set()
+        self.working_proxy: dict = {}  # proxy -> latency in seconds
         self.log: structlog.BoundLogger = log.bind(service="proxy_getter")
         self._semaphore = None
 
@@ -147,64 +220,39 @@ class ProxyGetter:
             self._semaphore = asyncio.Semaphore(self.limit)
         return self._semaphore
 
-    async def get(self):
+    async def get(self) -> list[str]:
+        """Returns working proxies, fastest first."""
         self._semaphore = None
-
-        self.log.debug("Clearing working proxy and proxy list...")
         self.working_proxy.clear()
-        self.proxy_list.clear()
 
-        self.log.debug("Getting new proxies...")
         await self.get_proxy()
 
-        self.log.debug("Returning new proxies...")
-        return self.working_proxy
+        found = sorted(self.working_proxy, key=self.working_proxy.get)
+        self.log.info("Proxy refresh done.", working=len(found))
+        return found
 
-    def get_sync_wrapper(self) -> set:
+    def get_sync_wrapper(self) -> list[str]:
         return asyncio.run(self.get())
 
-    async def test_proxy(
-        self,
-        proxy_protocol: str,
-        proxy_addr: str,
-        proxy_port: str | int,
-    ):
+    async def test_proxy(self, proxy: str):
         async with self.semaphore:
             try:
-                proxy = f"{proxy_protocol}://{proxy_addr}:{proxy_port}"
-                async with httpx.AsyncClient(
-                    timeout=self.timeout,
-                    proxy=proxy,
-                ) as shared_client:
-                    if (
-                        main_response := await shared_client.get(
-                            random.choice(self.test_links),
-                            headers=get_fake_headers(),
-                        )
-                    ) and main_response.is_error:
-                        raise httpx.RequestError("Tiktok: Couldn't reach")
-                    self.working_proxy.add(proxy)
-                    self.proxy_list.add(proxy)
-                    return
-            except (
-                ValueError,
-                ssl.SSLError,
-                httpx.ProxyError,
-                httpx.ConnectError,
-                httpx.ConnectTimeout,
-                httpx.ReadError,
-                httpx.ReadTimeout,
-                httpx.RemoteProtocolError,
-                httpx.RequestError,
-            ):
+                # short connect timeout drops dead proxies, a longer read one
+                # leaves time to download a whole page
+                timeout = httpx.Timeout(max(self.timeout, 8), connect=self.timeout)
+                async with httpx.AsyncClient(timeout=timeout, proxy=proxy) as client:
+                    started = time.monotonic()
+                    response = await client.get(
+                        random.choice(self.test_links),
+                        headers=get_fake_headers(),
+                        follow_redirects=True,
+                    )
+                if response.status_code == 200 and PAGE_MARKER in response.text:
+                    self.working_proxy[proxy] = time.monotonic() - started
+            except (ValueError, ssl.SSLError, httpx.HTTPError):
                 return
             except Exception as ex:
-                self.log.warning(
-                    "Test proxy exception. %s: %s.",
-                    ex.__class__.__name__,
-                    ex,
-                )
-                return
+                self.log.debug("Test proxy exception. %s: %s.", type(ex).__name__, ex)
 
     async def get_proxy(self):
         variants = set()
@@ -234,11 +282,19 @@ class ProxyGetter:
                 variants.update(found)
 
         # now check every proxy (country code is variant[3], not the port)
+        candidates = {
+            f"{scheme}://{ip}:{port}"
+            for scheme, ip, port, country in variants
+            if not self.country or country in self.country
+        }
+        # retest what we already hold, so stale entries drop out
+        if not proxy_manager.is_static:
+            candidates.update(proxy_manager.pool)
+
         try:
             async with asyncio.TaskGroup() as tg:
-                for scheme, ip, port, country in variants:
-                    if not self.country or country in self.country:
-                        tg.create_task(self.test_proxy(scheme, ip, port))
+                for proxy in candidates:
+                    tg.create_task(self.test_proxy(proxy))
         except Exception as ex:
             self.log.warning(
                 "Proxy testing failed. %s: %s.", ex.__class__.__name__, ex, exc_info=True
