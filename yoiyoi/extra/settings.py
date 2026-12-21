@@ -122,6 +122,9 @@ class BotSettings(BaseSettings):
     # health check URL
     health_check_url: Optional[AnyUrl] = None
 
+    # use proxy getter manager?
+    proxy_disabled: Optional[bool] = Field(True)
+
     # your proxy URL
     proxy_url: Optional[AnyUrl] = None
 

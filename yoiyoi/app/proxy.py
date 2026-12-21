@@ -91,10 +91,11 @@ async def _port_open(proxy: str) -> bool:
 
 
 class ProxyManager:
-    def __init__(self, static_url: Optional[str] = None):
+    def __init__(self, static_url: Optional[str] = None, disabled: bool = False):
+        self.disabled: bool = disabled
         self.active: Optional[str] = None
         self.is_static: bool = False
-        if static_url is not None:
+        if not disabled and static_url is not None:
             self.active = str(static_url)
             self.is_static = True
         self.pool: list = []  # fastest first
@@ -106,6 +107,8 @@ class ProxyManager:
         self._exhausted = False
 
     def usable(self, proxy: Optional[str]) -> bool:
+        if self.disabled:
+            return False
         return bool(proxy) and self._down_until.get(proxy, 0) <= time.monotonic()
 
     def _next(self) -> Optional[str]:
@@ -114,6 +117,8 @@ class ProxyManager:
 
     async def pick(self) -> Optional[str]:
         """Healthy proxy to use, or None to connect directly."""
+        if self.disabled:
+            return None
         if self.usable(self.active):
             return self.active
         async with self._lock:
@@ -128,6 +133,8 @@ class ProxyManager:
 
     async def rotate(self):
         """Moves to another healthy proxy. Does nothing if proxy is static."""
+        if self.disabled or self.is_static:
+            return None
         if self.is_static:
             return self.active
 
@@ -167,6 +174,8 @@ class ProxyManager:
 
     def update_pool(self, new_proxies: Iterable[str]):
         """Job calls this with freshly tested proxies, fastest first."""
+        if self.disabled:
+            return
         new_items = list(new_proxies)
         # an empty refresh (e.g. sources down) keeps the old pool
         if self.is_static or not new_items:
@@ -206,7 +215,9 @@ class ProxyGetter:
         country: Optional[Iterable[str]] = None,
         timeout: float = 1,
         limit: int = 10,
+        disabled: bool = False,
     ):
+        self.disabled = disabled
         self.country = set(country) if country else None
         self.timeout = timeout
         self.limit = limit
@@ -222,6 +233,9 @@ class ProxyGetter:
 
     async def get(self) -> list[str]:
         """Returns working proxies, fastest first."""
+        if self.disabled:
+            self.log.info("Proxy refresh skipped (disabled).")
+            return []
         self._semaphore = None
         self.working_proxy.clear()
 
@@ -301,5 +315,13 @@ class ProxyGetter:
             )
 
 
-proxy_manager = ProxyManager(static_url=bot_settings.proxy_url)
-proxy_getter = ProxyGetter(country=PROXY_CID, timeout=PROXY_TIMEOUT, limit=PROXY_LIMIT)
+proxy_manager = ProxyManager(
+    static_url=bot_settings.proxy_url,
+    disabled=bot_settings.proxy_disabled,
+)
+proxy_getter = ProxyGetter(
+    country=PROXY_CID,
+    timeout=PROXY_TIMEOUT,
+    limit=PROXY_LIMIT,
+    disabled=bot_settings.proxy_disabled,
+)
