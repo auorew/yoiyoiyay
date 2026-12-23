@@ -6,8 +6,6 @@ import re
 import time
 import tracemalloc
 
-from typing import Optional
-
 # structured logging
 import structlog
 
@@ -33,7 +31,7 @@ def display_top(
     snapshot: tracemalloc.Snapshot,
     key_type: str = "lineno",
     limit: int = 10,
-    prev_snapshot: Optional[tracemalloc.Snapshot] = None,
+    prev_snapshot: tracemalloc.Snapshot | None = None,
 ) -> None:
     """Display top 10 (default) lines allocating the most memory
 

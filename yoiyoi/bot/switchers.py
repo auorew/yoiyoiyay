@@ -1,7 +1,5 @@
 """Bot switchers"""
 
-from typing import Optional
-
 # structured logging
 import structlog
 
@@ -40,7 +38,7 @@ async def toggler(update: Update, mode: str, field: str) -> None:
         await send_reply_md2(update, f"*{mode}* mode is now *{states[state]}*\\.")
 
 
-async def parse_style_args(args: list[str]) -> Optional[int]:
+async def parse_style_args(args: list[str]) -> int | None:
     """Tries to parse first argument of args list.
 
     Args:
@@ -56,7 +54,9 @@ async def parse_style_args(args: list[str]) -> Optional[int]:
         return
 
 
-async def change_style(update: Update, style: Style, args: list[str] = None) -> None:
+async def change_style(
+    update: Update, style: Style, args: list[str] | None = None
+) -> None:
     """Changes specified style and sends message to chat.
 
     Args:

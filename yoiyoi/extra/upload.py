@@ -1,7 +1,6 @@
 """Upload module"""
 
 import base64
-
 from pathlib import Path
 
 # http requests

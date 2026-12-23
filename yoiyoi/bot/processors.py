@@ -1,10 +1,8 @@
 import asyncio
 import io
 import os
-
 from hashlib import sha256
 from pathlib import Path
-from typing import Optional
 
 # parse json
 import msgspec
@@ -72,10 +70,10 @@ register_heif_opener()
 
 def _process_thumbnail_sync(
     thumbpath: Path,
-    video_width: Optional[int] = None,
-    video_height: Optional[int] = None,
+    video_width: int | None = None,
+    video_height: int | None = None,
     crop: bool = True,
-) -> Optional[Path]:
+) -> Path | None:
     """Processes an image into a Telegram-compliant JPEG thumbnail:
     - RGB mode (no alpha/palettes)
     - Stripped EXIF/ICC metadata (baseline JPEG)
@@ -189,10 +187,10 @@ def _process_thumbnail_sync(
 
 async def process_thumbnail(
     thumbpath: Path,
-    video_width: Optional[int] = None,
-    video_height: Optional[int] = None,
+    video_width: int | None = None,
+    video_height: int | None = None,
     crop: bool = False,
-) -> Optional[Path]:
+) -> Path | None:
     """Async entry point for processing thumbnails."""
     return await asyncio.to_thread(
         _process_thumbnail_sync,
@@ -328,9 +326,10 @@ async def convert_image(filepath: Path, to_ext: str = "webp"):
             files={"upload_file": filepath.read_bytes()},
         ):
             return converted_filepath
+        log.error("No filepath returned.")
 
 
-async def process_image(filepath: Path, to_ext: str = "") -> Optional[Path]:
+async def process_image(filepath: Path, to_ext: str = "") -> Path | None:
     log.info("Processing an image...")
     # check if file size > 10 MB
     if (filesize := os.stat(filepath).st_size) > MAX_PHOTO_FILE_SIZE:
@@ -350,7 +349,7 @@ async def process_image(filepath: Path, to_ext: str = "") -> Optional[Path]:
 async def choose_twitter_video(
     update: Update,
     content: TweetContent,
-) -> Optional[str]:
+) -> str | None:
     if content.duration > MAX_VIDEO_DURATION:
         video_links = ", ".join(
             [f"[\\[*{index}*\\]]({link})" for index, link in enumerate(content.links, 1)]
@@ -372,7 +371,7 @@ async def choose_twitter_video(
 
 
 # write a code that will create thumbnail from video file
-async def create_thumbnail(filepath: Path) -> Optional[Path]:
+async def create_thumbnail(filepath: Path) -> Path | None:
     log.info("Creating a thumbnail from video %s...", filepath.name)
     # create output path
     raw_thumbpath = filepath.parent / f"{filepath.stem}.raw_thumb.jpeg"
@@ -421,10 +420,10 @@ async def create_thumbnail(filepath: Path) -> Optional[Path]:
 def _stitch_images_sync(
     image_paths: list[Path],
     output_path: Path,
-    fill_color: Optional[str] = None,
-    border_radius: Optional[float] = None,
-    gap: Optional[float] = None,
-    frame_margins: Optional[float | list[float] | tuple[float]] = None,
+    fill_color: str | None = None,
+    border_radius: float | None = None,
+    gap: float | None = None,
+    frame_margins: float | list[float] | tuple[float] | None = None,
 ) -> Path:
     """Stitches images horizontally mirroring Twitter gallery carousel styles:
     - Base parameters at Twitter for reference (at 327.35px reference height):
@@ -615,10 +614,10 @@ def _stitch_images_sync(
 async def stitch_images(
     image_paths: list[Path],
     output_path: Path,
-    fill_color: Optional[str] = None,
-    border_radius: Optional[float] = None,
-    gap: Optional[float] = None,
-    frame_margins: Optional[float | list[float] | tuple[float]] = None,
+    fill_color: str | None = None,
+    border_radius: float | None = None,
+    gap: float | None = None,
+    frame_margins: float | list[float] | tuple[float] | None = None,
 ) -> Path:
     """Async wrapper to stitch images with customizable layout parameters."""
     return await asyncio.to_thread(

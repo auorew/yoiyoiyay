@@ -23,7 +23,7 @@ def set_memory_limit(maxsize_mb):
     import resource
 
     try:
-        soft, hard = resource.getrlimit(resource.RLIMIT_AS)
+        _soft, hard = resource.getrlimit(resource.RLIMIT_AS)
         # Convert MB to bytes
         resource.setrlimit(resource.RLIMIT_AS, (maxsize_mb * 1024 * 1024, hard))
         root_log.info(f"Memory limit set to {maxsize_mb}MB")

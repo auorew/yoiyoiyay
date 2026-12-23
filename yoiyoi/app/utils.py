@@ -3,11 +3,10 @@ import os
 import shutil
 import subprocess
 import uuid
-
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from pathlib import Path
 from tempfile import NamedTemporaryFile, _TemporaryFileWrapper
-from typing import AsyncGenerator, Optional
 
 # structured logging
 import structlog
@@ -23,7 +22,7 @@ log = structlog.get_logger(__name__)
 
 
 @asynccontextmanager
-async def request_space() -> AsyncGenerator[tuple[Path, str], None]:
+async def request_space() -> AsyncGenerator[tuple[Path, str]]:
     unique_id = uuid.uuid4().hex
     folder = CACHE_DIR / unique_id
     folder.mkdir(parents=True, exist_ok=True)
@@ -38,7 +37,7 @@ async def resize_image_file(
     file: Path,
     ext: str = "image/jpeg",
     to_ext: str = "webp",
-) -> tuple[Path, str, Optional[str]]:
+) -> tuple[Path, str, str | None]:
     return await asyncio.to_thread(_sync_resize_image_file, file, ext, to_ext)
 
 
@@ -46,7 +45,7 @@ def _sync_resize_image_file(
     file: Path,
     ext: str = "image/jpeg",
     to_ext: str = "webp",
-) -> tuple[Path, str, Optional[str]]:
+) -> tuple[Path, str, str | None]:
     # working with image with minimal memory
     import pyvips
 
@@ -111,7 +110,7 @@ async def convert_video_file(input_file: Path, output_file: _TemporaryFileWrappe
             return {"message": f"Conversion failed: {exc_info}."}
         else:
             print("Convert: finished.")
-            print("File created: %r." % output_file.name)
+            print(f"File created: {output_file.name!r}.")
             return {"message": SUCCESS}
     except Exception as exception:
         exc_info = (
@@ -124,7 +123,7 @@ async def convert_video_file(input_file: Path, output_file: _TemporaryFileWrappe
 
 async def convert_media_file(
     media_file: Path, ext: str = "any"
-) -> tuple[Path, str, Optional[str]]:
+) -> tuple[Path, str, str | None]:
     send_type = ext
     if ext.split("/")[1] in VI_FMT:
         output_file = media_file.with_suffix(".mp4")

@@ -1,6 +1,6 @@
 """Database schema"""
 
-from typing import Annotated, Optional
+from typing import Annotated
 
 # sqlalchemy modules
 from sqlalchemy import BigInteger
@@ -34,11 +34,11 @@ class Chat(Base):
     # chat type
     type: Mapped[str]
     # chat name
-    name: Mapped[Optional[str]]
+    name: Mapped[str | None]
     # chat username / link
-    chat_link: Mapped[Optional[str]]
+    chat_link: Mapped[str | None]
     # last info (currently not used, reserved for anything)
-    last_info: Mapped[Optional[dict]] = mapped_column(JSONB)
+    last_info: Mapped[dict | None] = mapped_column(JSONB)
 
     # twitter original mode
     tw_orig: Mapped[bool0]
@@ -193,7 +193,7 @@ class Chat(Base):
     # banned
     is_banned: Mapped[bool0]
     # banned reason
-    banned_for: Mapped[Optional[str]]
+    banned_for: Mapped[str | None]
 
     def to_dict(self):
         return {

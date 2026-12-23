@@ -13,7 +13,7 @@ repos:
     rev: v0.17.8
     hooks:
       - id: ruff-check
-        args: [ --fix ]
+        args: [--fix]
       - id: ruff-format
   - repo: https://github.com/hadolint/hadolint
     rev: v2.17.0

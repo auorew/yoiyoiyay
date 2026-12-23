@@ -14,8 +14,7 @@ import datetime
 import functools
 import re
 import time
-
-from typing import Any, Optional
+from typing import Any
 from urllib.parse import urlsplit, urlunsplit
 
 # download from any network now
@@ -111,9 +110,9 @@ FIXTWEET_SKIPPED_FACETS = frozenset({"mention", "hashtag", "inline_media", "ital
 @dataclass_json
 @dataclasses.dataclass
 class TextLink:
-    text: Optional[str]
+    text: str | None
     url: str
-    tcourl: Optional[str]
+    tcourl: str | None
     indices: tuple[int, int]
     # link to the tweet's own attachment (pic.x.com/...): it must be removed
     # from the text instead of being expanded
@@ -137,18 +136,18 @@ class Photo(Medium):
 @dataclasses.dataclass
 class VideoVariant:
     url: str
-    contentType: Optional[str]
-    bitrate: Optional[int]
+    contentType: str | None
+    bitrate: int | None
 
 
 @dataclass_json
 @dataclasses.dataclass
 class Video(Medium):
-    thumbnailUrl: Optional[str]
+    thumbnailUrl: str | None
     variants: list[VideoVariant]
     kind: str = "Video"
-    duration: Optional[float] = None
-    views: Optional[int] = None
+    duration: float | None = None
+    views: int | None = None
     altText: str = ""
 
 
@@ -166,7 +165,7 @@ class Gif(Medium):
 class User:
     username: str
     id: int
-    displayname: Optional[str] = None
+    displayname: str | None = None
 
     @property
     def url(self):
@@ -184,16 +183,16 @@ class Tweet:
     rawContent: str
     renderedContent: str
     id: int
-    user: Optional[User]
+    user: User | None
     replyCount: int
     retweetCount: int
     likeCount: int
     quoteCount: int
     conversationId: int
     lang: str
-    links: Optional[list[TextLink]] = None
-    media: Optional[list[Photo | Video | Gif]] = None
-    quotedTweet: Optional["Tweet"] = None
+    links: list[TextLink] | None = None
+    media: list[Photo | Video | Gif] | None = None
+    quotedTweet: Tweet | None = None
 
     def __str__(self):
         return self.url
@@ -276,7 +275,7 @@ def _int(value: Any, default: int = 0) -> int:
     """Converts value to int, returns default if it is missing or malformed."""
     try:
         return int(value)
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         return default
 
 
@@ -285,11 +284,11 @@ def _to_datetime(value: str | datetime.datetime) -> datetime.datetime:
     if isinstance(value, str):
         value = parse(value)
     if value.tzinfo is None:
-        value = value.replace(tzinfo=datetime.timezone.utc)
+        value = value.replace(tzinfo=datetime.UTC)
     return value
 
 
-def photo_links(url: str) -> Optional[tuple[str, ...]]:
+def photo_links(url: str) -> tuple[str, ...] | None:
     """Builds download links of a photo for every size, the best quality first.
 
     Links are built from the photo id and format only, never taken from the
@@ -322,7 +321,7 @@ def _drop_query_keys(query: str, keys: frozenset[str]) -> str:
     )
 
 
-def clean_url(url: str, quote: Optional[Tweet] = None) -> str:
+def clean_url(url: str, quote: Tweet | None = None) -> str:
     """Removes tracking garbage from a url.
 
     * twitter tweet links lose the whole query ("?s=20", "?t=...&s=46", "?a=...");
@@ -356,7 +355,7 @@ def clean_url(url: str, quote: Optional[Tweet] = None) -> str:
     return url
 
 
-def clean_text_urls(text: str, quote: Optional[Tweet] = None) -> str:
+def clean_text_urls(text: str, quote: Tweet | None = None) -> str:
     """Applies `clean_url` to every url in the text."""
 
     def replace(matched: re.Match) -> str:
@@ -424,7 +423,7 @@ def _log_parsed(tweet: Tweet) -> None:
 # ---------------------------------------------------------------------------
 
 
-async def fetch_tweet_info(tweet_id: int) -> Optional[httpx.Response]:
+async def fetch_tweet_info(tweet_id: int) -> httpx.Response | None:
     url = f"https://api.fxtwitter.com/i/status/{tweet_id}"
     max_retries = 2
     delay = 2
@@ -454,7 +453,7 @@ def _fixtweet_user(author: dict) -> User:
     )
 
 
-def _fixtweet_links(facets: Optional[list[dict]]) -> list[TextLink]:
+def _fixtweet_links(facets: list[dict] | None) -> list[TextLink]:
     links = []
     for facet in facets or []:
         kind = facet.get("type")
@@ -508,8 +507,8 @@ def _fixtweet_medium(medium: dict) -> Photo | Video:
 def _fixtweet_tweet(
     info: dict,
     fallback_id: int = 0,
-    media: Optional[list[Photo | Video]] = None,
-    quote: Optional[Tweet] = None,
+    media: list[Photo | Video] | None = None,
+    quote: Tweet | None = None,
 ) -> Tweet:
     """Builds Tweet from a fixtweet tweet (or quote) object."""
     author = info.get("author")
@@ -536,7 +535,7 @@ def _fixtweet_tweet(
 
 
 @backend("fixtweet")
-async def get_from_fixtweet_api(tweet_id: int) -> Optional[Tweet]:
+async def get_from_fixtweet_api(tweet_id: int) -> Tweet | None:
     if not (response := await fetch_tweet_info(tweet_id)):
         return
     log.debug("Request to API succeeded.")
@@ -628,8 +627,8 @@ def _twimg_medium(medium: dict) -> Photo | Video:
 
 def _twimg_tweet(
     info: dict,
-    media: Optional[list[Photo | Video]] = None,
-    quote: Optional[Tweet] = None,
+    media: list[Photo | Video] | None = None,
+    quote: Tweet | None = None,
 ) -> Tweet:
     """Builds Tweet from a syndication tweet (or quoted tweet) object."""
     user = None
@@ -660,7 +659,7 @@ def _twimg_tweet(
 
 
 @backend("twimg")
-async def get_from_twimg_api(tweet_id: int) -> Optional[Tweet]:
+async def get_from_twimg_api(tweet_id: int) -> Tweet | None:
     response = await make_request(
         "https://cdn.syndication.twimg.com/tweet-result",
         "GET",
@@ -778,7 +777,7 @@ def _run_gallery_dl_job(url: str) -> tuple[int, Any, list]:
 # ---------------------------------------------------------------------------
 
 
-async def get_info_from_twitter_graphql(tweet_id: int) -> Optional[list]:
+async def get_info_from_twitter_graphql(tweet_id: int) -> list | None:
     url = f"{TWEET_URL}/{tweet_id}"
     log.info("Starting Twitter GraphQL extraction...", url=url)
 
@@ -812,9 +811,7 @@ async def get_info_from_twitter_graphql(tweet_id: int) -> Optional[list]:
     return None
 
 
-def _parse_graphql_user(
-    user_result: Optional[dict], fallback_id: Any = 0
-) -> Optional[User]:
+def _parse_graphql_user(user_result: dict | None, fallback_id: Any = 0) -> User | None:
     if not isinstance(user_result, dict):
         return None
     core = user_result.get("core") or {}
@@ -829,7 +826,7 @@ def _parse_graphql_user(
     )
 
 
-def _tweet_from_graphql_obj(item: dict, fallback_id: int) -> Optional[Tweet]:
+def _tweet_from_graphql_obj(item: dict, fallback_id: int) -> Tweet | None:
     """Builds a Tweet from a raw GraphQL Tweet object (with legacy/core/media)."""
     legacy = item.get("legacy")
     if not isinstance(legacy, dict):
@@ -851,7 +848,7 @@ def _tweet_from_graphql_obj(item: dict, fallback_id: int) -> Optional[Tweet]:
     tweet_id = _int(legacy.get("id_str") or item.get("rest_id"), fallback_id)
     tweet_date = _to_datetime(legacy["created_at"])
 
-    quote_info: Optional[Tweet] = None
+    quote_info: Tweet | None = None
     quote_result = (item.get("quoted_status_result") or {}).get("result")
     if isinstance(quote_result, dict) and "tombstone" not in quote_result:
         qlegacy = quote_result.get("legacy") or {}
@@ -909,7 +906,7 @@ def _tweet_from_graphql_obj(item: dict, fallback_id: int) -> Optional[Tweet]:
 
 
 @backend("graphql")
-async def get_from_twitter_api(tweet_id: int) -> Optional[Tweet]:
+async def get_from_twitter_api(tweet_id: int) -> Tweet | None:
     """Gets tweet info via gallery_dl in the same Tweet format as other backends."""
     api_data = await get_info_from_twitter_graphql(tweet_id)
     if not api_data:
@@ -1028,7 +1025,7 @@ async def get_from_twitter_api(tweet_id: int) -> Optional[Tweet]:
 # ---------------------------------------------------------------------------
 
 
-async def process_twitter_medium(medium: Medium) -> Optional[TweetContent]:
+async def process_twitter_medium(medium: Medium) -> TweetContent | None:
     """Processes twitter medium
 
     Args:
@@ -1050,7 +1047,7 @@ async def process_twitter_medium(medium: Medium) -> Optional[TweetContent]:
             medium.previewUrl,
             0,
         )
-    elif isinstance(medium, Video) or isinstance(medium, Gif):
+    elif isinstance(medium, (Video, Gif)):
         links = tuple(
             animated.url
             for animated in sorted(
@@ -1072,7 +1069,7 @@ async def process_twitter_medium(medium: Medium) -> Optional[TweetContent]:
         return
 
 
-async def get_twitter_media(media: list[Medium]) -> Optional[list[TweetContent]]:
+async def get_twitter_media(media: list[Medium]) -> list[TweetContent] | None:
     """Collects media links from tweet
 
     Args:
@@ -1091,7 +1088,7 @@ async def get_twitter_media(media: list[Medium]) -> Optional[list[TweetContent]]
     return content
 
 
-async def process_tweet(tweet: Tweet) -> Optional[TweetMedia]:
+async def process_tweet(tweet: Tweet) -> TweetMedia | None:
     """Processes tweet for media
 
     Args:
@@ -1126,9 +1123,7 @@ async def process_tweet(tweet: Tweet) -> Optional[TweetMedia]:
         )
 
 
-async def get_twitter_links(
-    tweet_id: int | str, json: bool = False
-) -> Optional[TweetMedia]:
+async def get_twitter_links(tweet_id: int | str, json: bool = False) -> TweetMedia | None:
     """Gets twitter media links
 
     Args:

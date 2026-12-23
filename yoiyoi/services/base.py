@@ -2,12 +2,12 @@
 
 import asyncio
 import gc
-
 from abc import ABC, abstractmethod
+from collections.abc import AsyncGenerator
 from contextlib import ExitStack
 from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
-from typing import AsyncGenerator, Optional
 
 # structured logging
 import structlog
@@ -150,7 +150,7 @@ def ytdlp_profile_opts(profile: str) -> dict:
     return {"cookiefile": get_yt_cookies_stream(bot_settings)}
 
 
-def get_ytdlp_proxy() -> Optional[str]:
+def get_ytdlp_proxy() -> str | None:
     """Same proxy rule as the extraction step, so IP-bound URLs/PO tokens match."""
     if proxy_manager.usable(proxy_manager.active):
         return proxy_manager.active
@@ -162,8 +162,8 @@ class MediaItem:
     path: Path
     type: str  # 'video', 'photo'
     caption: str = ""
-    thumb_path: Optional[Path] = None
-    orig_path: Optional[Path] = None
+    thumb_path: Path | None = None
+    orig_path: Path | None = None
     width: int = 0
     height: int = 0
     duration: int = 0
@@ -206,7 +206,7 @@ class BaseSender(ABC):
         self.log: structlog.BoundLogger = log.bind(service=self.SERVICE)
 
     @abstractmethod
-    async def get_media_generator(self) -> AsyncGenerator[MediaItem, None]:
+    async def get_media_generator(self) -> AsyncGenerator[MediaItem]:
         """Yields MediaItem objects one by one."""
         pass
 
@@ -252,10 +252,10 @@ class BaseSender(ABC):
     async def download_helper(
         self,
         url: str,
-        headers: Optional[dict] = None,
+        headers: dict | None = None,
         filename="",
         to_ext="",
-        ytdlp_format: Optional[str] = None,
+        ytdlp_format: str | None = None,
         ytdlp_profile: str = YTDLP_DEFAULT_PROFILE,
         **kwargs,
     ):
@@ -291,13 +291,13 @@ class BaseSender(ABC):
 
     async def prepare_thumbnail(
         self,
-        thumb: Optional[str] = None,
-        videopath: Optional[Path] = None,
-        headers: Optional[dict] = None,
-        video_width: Optional[int] = None,
-        video_height: Optional[int] = None,
+        thumb: str | None = None,
+        videopath: Path | None = None,
+        headers: dict | None = None,
+        video_width: int | None = None,
+        video_height: int | None = None,
         crop: bool = False,
-    ) -> Optional[Path]:
+    ) -> Path | None:
         """Prepares a Telegram-compliant native JPEG thumbnail."""
         thumbfile = None
 
@@ -353,7 +353,7 @@ class BaseSender(ABC):
 
     # helpers
 
-    async def _send_batched(self, generator: AsyncGenerator[MediaItem, None]):
+    async def _send_batched(self, generator: AsyncGenerator[MediaItem]):
         """Processes items in chunks with automatic memory flushing."""
         batch_items = []
         current_media_size = 0
@@ -375,12 +375,11 @@ class BaseSender(ABC):
                 (len(batch_items) >= MGL.MAX_MEDIA_LENGTH)
                 or ((current_media_size + item_media_size) > MAX_REQUEST_SIZE)
                 or ((current_doc_size + item_doc_size) > MAX_REQUEST_SIZE)
-            ):
-                if batch_items:
-                    await self._process_and_flush(batch_items)
-                    batch_items.clear()
-                    current_media_size = 0
-                    current_doc_size = 0
+            ) and batch_items:
+                await self._process_and_flush(batch_items)
+                batch_items.clear()
+                current_media_size = 0
+                current_doc_size = 0
 
             # add otherwise
             batch_items.append(item)
@@ -511,10 +510,10 @@ class BaseSender(ABC):
     async def _download_youtube(
         self,
         url: str,
-        headers: Optional[dict],
-        ytdlp_format: Optional[str] = None,
+        headers: dict | None,
+        ytdlp_format: str | None = None,
         ytdlp_profile: str = YTDLP_DEFAULT_PROFILE,
-    ) -> Optional[Path]:
+    ) -> Path | None:
         """Downloads (and merges DASH video+audio) with yt-dlp.
 
         With `ytdlp_format` the URL is a watch URL and yt-dlp does the whole job,
@@ -553,7 +552,7 @@ class BaseSender(ABC):
                 with yt_dlp.YoutubeDL(opts) as ydl:
                     info = await loop.run_in_executor(
                         None,
-                        lambda: ydl.extract_info(target_url, download=True),
+                        partial(ydl.extract_info, target_url, download=True),
                     )
                     # final path after merge/postprocessing
                     if downloads := info.get("requested_downloads"):
@@ -568,7 +567,7 @@ class BaseSender(ABC):
                 self.log.warning(f"Attempt {number} failed: {exception}")
         return None
 
-    async def _download_direct(self, url, headers, **kwargs) -> Optional[Path]:
+    async def _download_direct(self, url, headers, **kwargs) -> Path | None:
         """Handles standard file downloads."""
         if not (temppath := await save_file(url, headers=headers, **kwargs)):
             return None

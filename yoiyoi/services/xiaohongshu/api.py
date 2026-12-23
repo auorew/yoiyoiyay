@@ -1,9 +1,7 @@
 """Xiaohongshu API"""
 
 import asyncio
-
 from http.cookies import SimpleCookie
-from typing import Optional
 
 # http requests
 import httpx
@@ -55,17 +53,17 @@ class XHSImageDetail(msgspec.Struct):
 
 class XHSNoteData(msgspec.Struct, kw_only=True):
     id: str = msgspec.field(name="作品ID")
-    title: Optional[str] = msgspec.field(default="", name="作品标题")
-    desc: Optional[str] = msgspec.field(default="", name="作品描述")
-    author: Optional[str] = msgspec.field(default="", name="作者昵称")
+    title: str | None = msgspec.field(default="", name="作品标题")
+    desc: str | None = msgspec.field(default="", name="作品描述")
+    author: str | None = msgspec.field(default="", name="作者昵称")
     note_type: str = msgspec.field(default="图文", name="作品类型")
-    download_urls: Optional[list[str]] = msgspec.field(default=None, name="下载地址")
-    cover: Optional[str] = msgspec.field(default=None, name="封面地址")
+    download_urls: list[str] | None = msgspec.field(default=None, name="下载地址")
+    cover: str | None = msgspec.field(default=None, name="封面地址")
 
 
 class XHSApiResponse(msgspec.Struct, kw_only=True):
-    message: Optional[str] = None
-    data: Optional[XHSNoteData] = None
+    message: str | None = None
+    data: XHSNoteData | None = None
 
 
 # yt-dlp options
@@ -123,7 +121,7 @@ async def get_ytdlp_info(link: str) -> dict:
         raise
 
 
-async def get_xhs_links(url: str) -> Optional[XHSApiResponse]:
+async def get_xhs_links(url: str) -> XHSApiResponse | None:
     """Posts a Note URL to the XHS-Downloader container API."""
     req_log = log.bind(api="XHS-Downloader", request_url=url)
 
@@ -172,7 +170,7 @@ async def get_xhs_links(url: str) -> Optional[XHSApiResponse]:
         return None
 
 
-async def get_links_container(link: str) -> Optional[dict]:
+async def get_links_container(link: str) -> dict | None:
     """Gets xiaohongshu content from the XHS-Downloader container API."""
     container_log = log.bind(api="XHS-Downloader", link=link)
     container_log.info("Attempting extraction via XHS container.")
@@ -263,7 +261,7 @@ async def get_info_ytdlp(link: str) -> dict:
         return info
 
 
-async def get_links_ytdlp(link: str) -> Optional[dict]:
+async def get_links_ytdlp(link: str) -> dict | None:
     ytdlp_log = log.bind(api="YouTube-DLP", link=link)
     ytdlp_log.info("Attempting extraction via yt-dlp fallback.")
 
@@ -356,7 +354,7 @@ async def convert_dictionary_to_namedtuple(
     conv_log = log.bind(media_id=result.get("id"))
     content = []
 
-    for idx, item in enumerate(result["content"], start=1):
+    for _idx, item in enumerate(result["content"], start=1):
         if isinstance(item, (XiaohongshuVideo, XiaohongshuPhoto)):
             content.append(item)
         elif isinstance(item, dict):
@@ -389,7 +387,7 @@ async def convert_dictionary_to_namedtuple(
     )
 
 
-async def get_xiaohongshu_links(link: str) -> Optional[XiaohongshuMedia]:
+async def get_xiaohongshu_links(link: str) -> XiaohongshuMedia | None:
     """Gets xiaohongshu links.
 
     Args:

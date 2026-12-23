@@ -69,7 +69,7 @@ class YouTubeShortSender(BaseSender):
                 ytdlp_profile=target_video.kwargs.get("ytdlp_profile"),
                 size=target_video.size,
             )
-            videopath, filepath = await self.download_helper(
+            videopath, _filepath = await self.download_helper(
                 target_video.link,
                 headers=target_video.headers,
                 **target_video.kwargs,

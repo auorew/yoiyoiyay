@@ -13,7 +13,6 @@ Fixtures are recorded with record_pixiv_fixtures.py.
 """
 
 import json
-
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import AsyncMock

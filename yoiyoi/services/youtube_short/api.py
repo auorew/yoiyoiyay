@@ -4,8 +4,6 @@ import asyncio
 import re
 import time
 
-from typing import Optional
-
 # parse json
 import msgspec
 
@@ -69,7 +67,7 @@ YT_QUALITY = ["maxres", "standard", "high", "medium", "default"]
 
 def get_ytdlp_thumbnail(info: dict) -> dict:
     for quality in YT_QUALITY:
-        if info.get(quality, None):
+        if info.get(quality):
             return info[quality]["url"]
 
 
@@ -85,7 +83,7 @@ def parse_duration(duration: str):
         )
 
 
-async def get_youtube_info(link: Link) -> Optional[YouTubeShortMedia]:
+async def get_youtube_info(link: Link) -> YouTubeShortMedia | None:
     """Gets links from YouTube API.
 
     Args:
@@ -175,7 +173,7 @@ async def get_ytdlp_with_proxy(link: str, profile: str):
         raise
 
 
-def _has_codec(value: Optional[str]) -> bool:
+def _has_codec(value: str | None) -> bool:
     return value not in (None, "", "none")
 
 
@@ -183,7 +181,7 @@ def _is_h264(fmt: dict) -> bool:
     return (fmt.get("vcodec") or "").startswith("avc1")
 
 
-def _format_size(fmt: dict, duration: Optional[float]) -> int:
+def _format_size(fmt: dict, duration: float | None) -> int:
     """Best-effort size of a single format in bytes (0 if unknown)."""
     if size := fmt.get("filesize") or fmt.get("filesize_approx"):
         return int(size)
@@ -287,7 +285,7 @@ async def _candidates_from_info(
     return result
 
 
-async def get_ytdlp_links(link: Link) -> list[Optional[YouTubeShortContent]]:
+async def get_ytdlp_links(link: Link) -> list[YouTubeShortContent | None]:
     """Tries each yt-dlp profile (no cookies first) until one gives > 360p.
 
     If none does, the profile with the best top height wins. Unless that was the
@@ -344,7 +342,7 @@ async def get_ytdlp_links(link: Link) -> list[Optional[YouTubeShortContent]]:
     return content
 
 
-async def get_youtube_short_links(link: Link) -> Optional[YouTubeShortMedia]:
+async def get_youtube_short_links(link: Link) -> YouTubeShortMedia | None:
     """Gets youtube short links.
 
     Args:

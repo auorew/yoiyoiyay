@@ -1,7 +1,6 @@
 """Services constants"""
 
 import re
-
 from enum import Enum, auto
 
 # twitter carousel reference style parameters

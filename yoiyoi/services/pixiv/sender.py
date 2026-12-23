@@ -162,7 +162,7 @@ class PixivSender(BaseSender):
                         ),
                     )
 
-            for i, idx in enumerate(ids):
+            for _i, idx in enumerate(ids):
                 item: PixivContent = art.content[idx - 1]
 
                 procpath, filepath = await self.download_helper(

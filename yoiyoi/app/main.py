@@ -1,7 +1,6 @@
 """Main Application"""
 
 import os
-
 from pathlib import Path
 
 # structured logging

@@ -5,10 +5,10 @@ import math
 import re
 import subprocess
 import sys
-
+from collections.abc import AsyncGenerator
 from functools import partial
 from pathlib import Path
-from typing import Any, AsyncGenerator, Optional
+from typing import Any
 
 # file extension check
 import magic
@@ -137,10 +137,7 @@ async def pixiv_parse(
     ids = []
     for number in re.finditer(pixiv_number, text):
         n1 = int(number.group("n1"))
-        if n2 := number.group("n2"):
-            n2 = int(n2)
-        else:
-            n2 = n1
+        n2 = int(n2) if (n2 := number.group("n2")) else n1
         if n1 > n2:
             ids += reversed(range(n2, n1 + 1))
         else:
@@ -164,7 +161,7 @@ async def pixiv_parse(
     return (PixivParse.SUCCESS, tuple(ids))
 
 
-def _to_float(val: str, *, key: str) -> Optional[float]:
+def _to_float(val: str, *, key: str) -> float | None:
     """Converts a stitch value to a finite, non-negative float (else None)."""
     try:
         number = float(val)
@@ -204,7 +201,7 @@ def _apply_stitch_setting(stitch_data: dict, key: str, val_str: str) -> None:
                     stitch_data["margin"] = nums
 
 
-def _parse_stitch_action(val: Optional[str]) -> tuple[dict, bool]:
+def _parse_stitch_action(val: str | None) -> tuple[dict, bool]:
     """Parses the full stitch action value string.
 
     Returns:
@@ -246,7 +243,7 @@ def _parse_stitch_action(val: Optional[str]) -> tuple[dict, bool]:
 
 def parse_link_modifiers(
     tail: str, service: str = ""
-) -> tuple[Optional[str], Optional[str], dict]:
+) -> tuple[str | None, str | None, dict]:
     """Parses modifiers from link tail:
     - Caption: extracted from '!! ... !!' (must be at the end)
     - Selection: first '+ [ids]' block only
@@ -306,7 +303,7 @@ def parse_link_modifiers(
     return illust, info, action
 
 
-async def formatter(query: str) -> AsyncGenerator[Link, None]:
+async def formatter(query: str) -> AsyncGenerator[Link]:
     """Exctracts links from text and formats them
 
     Args:
@@ -321,10 +318,7 @@ async def formatter(query: str) -> AsyncGenerator[Link, None]:
         for link in re_type["re"].finditer(query):
             # dictionary keys = format args
             matched = link.groupdict()
-            if re_type["link"]:
-                _link = re_type["link"].format(**matched)
-            else:
-                _link = query
+            _link = re_type["link"].format(**matched) if re_type["link"] else query
             log.debug("Received %s link: %r.", re_key, _link)
 
             # parse tail if present (e.g. twitter), otherwise fallback to matched groups
@@ -495,6 +489,7 @@ def extract_file_ext_from_bytes(file: bytes):
             if mime_type != NO_EXT:
                 log.info("Extract ext: extension: %s...", mime_type)
                 return mime_type
+            log.info("Extract ext: extension: %s!", mime_type)
     except Exception as exception:
         log.warning(
             "Failed to run file command because of %s: %r.",

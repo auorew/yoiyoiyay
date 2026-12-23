@@ -4,9 +4,7 @@ import asyncio
 import random
 import ssl
 import time
-
-# typing for type hints
-from typing import Iterable, Optional
+from collections.abc import Iterable
 from urllib.parse import urlsplit
 
 # http requests
@@ -84,16 +82,16 @@ async def _port_open(proxy: str) -> bool:
         _, writer = await asyncio.wait_for(
             asyncio.open_connection(url.hostname, port), timeout=3
         )
-    except (OSError, asyncio.TimeoutError):
+    except TimeoutError, OSError:
         return False
     writer.close()
     return True
 
 
 class ProxyManager:
-    def __init__(self, static_url: Optional[str] = None, disabled: bool = False):
+    def __init__(self, static_url: str | None = None, disabled: bool = False):
         self.disabled: bool = disabled
-        self.active: Optional[str] = None
+        self.active: str | None = None
         self.is_static: bool = False
         if not disabled and static_url is not None:
             self.active = str(static_url)
@@ -106,16 +104,16 @@ class ProxyManager:
         self._strikes: dict = {}
         self._exhausted = False
 
-    def usable(self, proxy: Optional[str]) -> bool:
+    def usable(self, proxy: str | None) -> bool:
         if self.disabled:
             return False
         return bool(proxy) and self._down_until.get(proxy, 0) <= time.monotonic()
 
-    def _next(self) -> Optional[str]:
+    def _next(self) -> str | None:
         candidates = [self.active] if self.is_static else self.pool
         return next((p for p in candidates if self.usable(p)), None)
 
-    async def pick(self) -> Optional[str]:
+    async def pick(self) -> str | None:
         """Healthy proxy to use, or None to connect directly."""
         if self.disabled:
             return None
@@ -146,11 +144,11 @@ class ProxyManager:
             self.active = self._next()
             return self.active
 
-    def ok(self, proxy: Optional[str]):
+    def ok(self, proxy: str | None):
         self._strikes.pop(proxy, None)
         self.reset_attempts()
 
-    async def report(self, proxy: Optional[str], exception: Exception):
+    async def report(self, proxy: str | None, exception: Exception):
         """Call after a failed request made through `proxy`."""
         if not isinstance(exception, PROXY_ERRORS) or not self.usable(proxy):
             return
@@ -212,7 +210,7 @@ class ProxyGetter:
     def __init__(
         self,
         *,
-        country: Optional[Iterable[str]] = None,
+        country: Iterable[str] | None = None,
         timeout: float = 1,
         limit: int = 10,
         disabled: bool = False,
@@ -263,7 +261,7 @@ class ProxyGetter:
                     )
                 if response.status_code == 200 and PAGE_MARKER in response.text:
                     self.working_proxy[proxy] = time.monotonic() - started
-            except (ValueError, ssl.SSLError, httpx.HTTPError):
+            except ValueError, ssl.SSLError, httpx.HTTPError:
                 return
             except Exception as ex:
                 self.log.debug("Test proxy exception. %s: %s.", type(ex).__name__, ex)

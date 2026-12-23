@@ -3,9 +3,8 @@
 import asyncio
 import re
 import secrets
-
 from http.cookies import SimpleCookie
-from typing import Optional, TypedDict
+from typing import TypedDict
 from urllib.parse import quote
 
 # structured logging
@@ -169,7 +168,7 @@ def build_multipart_form(fields: dict, boundary: str) -> str:
     skip_cache_func=lambda r: r is None,
 )
 @retry_request
-async def get_ytdlp_info(link: str) -> Optional[AdvancedInfo]:
+async def get_ytdlp_info(link: str) -> AdvancedInfo | None:
     """Gets tiktok info from yt-dlp.
 
     Args:
@@ -216,7 +215,7 @@ async def get_ytdlp_info(link: str) -> Optional[AdvancedInfo]:
     key_builder=lambda fn, *a, **kw: a[0],
     skip_cache_func=lambda r: r is None,
 )
-async def get_tikmate_app_info(link: str) -> Optional[dict]:
+async def get_tikmate_app_info(link: str) -> dict | None:
     """Gets tiktok info from TikMate.App.
 
     Args:
@@ -266,26 +265,27 @@ async def get_tikmate_app_info(link: str) -> Optional[dict]:
 async def get_downr_session_cookies() -> dict:
     """Hits downr's analytics endpoint to acquire the required session token."""
     api_log = log.bind(api="downr", type="session")
-    if response := await make_request(
-        url="https://downr.org/.netlify/functions/analytics",
-        method="GET",
-        headers={
-            **get_fake_headers(),
-            "Accept": "*/*",
-            "Referer": "https://downr.org/",
-            "Sec-Fetch-Dest": "empty",
-            "Sec-Fetch-Mode": "cors",
-            "Sec-Fetch-Site": "same-origin",
-            "Priority": "u=4",
-        },
-        with_proxy=True,
-    ):
-        if response.cookies:
-            api_log.debug(
-                "Acquired session cookies via analytics.",
-                cookies=dict(response.cookies),
-            )
-            return dict(response.cookies)
+    if (
+        response := await make_request(
+            url="https://downr.org/.netlify/functions/analytics",
+            method="GET",
+            headers={
+                **get_fake_headers(),
+                "Accept": "*/*",
+                "Referer": "https://downr.org/",
+                "Sec-Fetch-Dest": "empty",
+                "Sec-Fetch-Mode": "cors",
+                "Sec-Fetch-Site": "same-origin",
+                "Priority": "u=4",
+            },
+            with_proxy=True,
+        )
+    ) and response.cookies:
+        api_log.debug(
+            "Acquired session cookies via analytics.",
+            cookies=dict(response.cookies),
+        )
+        return dict(response.cookies)
     return {}
 
 
@@ -294,7 +294,7 @@ async def get_downr_session_cookies() -> dict:
     key_builder=lambda fn, *a, **kw: a[0],
     skip_cache_func=lambda r: r is None,
 )
-async def get_downr_info(link: str) -> Optional[dict]:
+async def get_downr_info(link: str) -> dict | None:
     """Gets raw TikTok payload from downr.org.
 
     Args:
@@ -337,7 +337,7 @@ async def get_downr_info(link: str) -> Optional[dict]:
     key_builder=lambda fn, *a, **kw: a[0],
     skip_cache_func=lambda r: r is None,
 )
-async def get_premierely_info(link: str) -> Optional[dict]:
+async def get_premierely_info(link: str) -> dict | None:
     """Gets raw TikTok payload from premierely.io.
 
     Args:
@@ -369,7 +369,7 @@ async def get_premierely_info(link: str) -> Optional[dict]:
     return None
 
 
-async def get_basic_info_tiktok(link: str | dict) -> Optional[TikTokInfo]:
+async def get_basic_info_tiktok(link: str | dict) -> TikTokInfo | None:
     """Gets tiktok info from TikTok.
 
     Args:
@@ -402,7 +402,7 @@ async def get_basic_info_tiktok(link: str | dict) -> Optional[TikTokInfo]:
         )
 
 
-async def get_basic_info_ytdlp(link: str | dict) -> Optional[TikTokInfo]:
+async def get_basic_info_ytdlp(link: str | dict) -> TikTokInfo | None:
     """Gets basic tiktok info from yt-dlp.
 
     Args:
@@ -441,7 +441,7 @@ async def get_basic_info_ytdlp(link: str | dict) -> Optional[TikTokInfo]:
         )
 
 
-async def get_basic_info_downr(link: str | dict) -> Optional[TikTokInfo]:
+async def get_basic_info_downr(link: str | dict) -> TikTokInfo | None:
     """Gets basic tiktok info from downr.org.
 
     Args:
@@ -485,7 +485,7 @@ async def get_basic_info_downr(link: str | dict) -> Optional[TikTokInfo]:
         )
 
 
-async def get_basic_info_tikmate(link: str | dict) -> Optional[TikTokInfo]:
+async def get_basic_info_tikmate(link: str | dict) -> TikTokInfo | None:
     """Gets tiktok info from TikMate.
 
     Args:
@@ -519,7 +519,7 @@ async def get_basic_info_tikmate(link: str | dict) -> Optional[TikTokInfo]:
         )
 
 
-async def get_info_tokcounter(basic_info: dict) -> Optional[AdvancedInfo]:
+async def get_info_tokcounter(basic_info: dict) -> AdvancedInfo | None:
     """Gets advanced tiktok info from TokCounter.
 
     Args:
@@ -562,7 +562,7 @@ async def get_info_tokcounter(basic_info: dict) -> Optional[AdvancedInfo]:
         )
 
 
-async def get_info_ytdlp(basic_info: dict) -> Optional[AdvancedInfo]:
+async def get_info_ytdlp(basic_info: dict) -> AdvancedInfo | None:
     """Gets advanced tiktok info from yt-dlp.
 
     Args:
@@ -588,7 +588,7 @@ async def get_info_ytdlp(basic_info: dict) -> Optional[AdvancedInfo]:
         )
 
 
-async def get_info_premierely(basic_info: dict) -> Optional[AdvancedInfo]:
+async def get_info_premierely(basic_info: dict) -> AdvancedInfo | None:
     """Gets advanced tiktok info from Premierely.
 
     Args:
@@ -625,7 +625,7 @@ async def get_links_ytdlp(
         tuple[list[TikTokVideo], list[TikTokPhoto]]: tiktok video links and sizes.
     """
     api_log = log.bind(api="yt-dlp", type="links")
-    content = content_videos, content_images = [], []
+    content = content_videos, _content_images = [], []
     if not (info := await get_ytdlp_info(tiktok_info["original_link"])):
         return content
     videos = []
@@ -681,7 +681,7 @@ async def get_links_tikmate_app(
         tuple[list[TikTokVideo], list[TikTokPhoto]]: tiktok video links and sizes.
     """
     api_log = log.bind(api="tikmate", type="links")
-    content = content_videos, content_images = [], []
+    content = content_videos, _content_images = [], []
     if info := await get_tikmate_app_info(tiktok_info["original_link"]):
         # process response
         api_log.debug("Getting links...")
@@ -719,24 +719,25 @@ async def get_links_unduhtiktok(
     api = f"https://{base}/wp-content/plugins/app-snaptik/api/tiktok.php"
     # get cookies
     cookies = None
-    if cookie := await make_request(
-        "https://unduhtiktok.com/wp-content/plugins/app-snaptik//api/check.php",
-        headers={
-            **get_fake_headers(),
-            "Referer": "https://unduhtiktok.com/",
-            "DNT": "1",
-            "Sec-GPC": "1",
-            "Connection": "keep-alive",
-            "Cookie": "pll_language=id",
-            "Sec-Fetch-Dest": "empty",
-            "Sec-Fetch-Mode": "cors",
-            "Sec-Fetch-Site": "same-origin",
-            "Priority": "u=4",
-        },
-    ):
-        if cookie.is_error or not (cookies := cookie.cookies):
-            api_log.error("No token!")
-            return content
+    if (
+        cookie := await make_request(
+            "https://unduhtiktok.com/wp-content/plugins/app-snaptik//api/check.php",
+            headers={
+                **get_fake_headers(),
+                "Referer": "https://unduhtiktok.com/",
+                "DNT": "1",
+                "Sec-GPC": "1",
+                "Connection": "keep-alive",
+                "Cookie": "pll_language=id",
+                "Sec-Fetch-Dest": "empty",
+                "Sec-Fetch-Mode": "cors",
+                "Sec-Fetch-Site": "same-origin",
+                "Priority": "u=4",
+            },
+        )
+    ) and (cookie.is_error or not (cookies := cookie.cookies)):
+        api_log.error("No token!")
+        return content
     if phpsessid := cookies.get("PHPSESSID"):
         api_log.info("PHPSESSID: %s", phpsessid)
         cookies = {
@@ -774,7 +775,7 @@ async def get_links_unduhtiktok(
         # music = info.get('music')
 
         api_log.debug("Getting links...")
-        for image, preview in zip(images, previews):
+        for image, preview in zip(images, previews, strict=False):
             _prev = preview
             _link = image
             _name = await get_content_name(_link, REGEX_TIKTOK_CDN)
@@ -877,7 +878,7 @@ async def get_slides_links_snaptik(
     tiktok_info: TikTokInfo,
 ) -> tuple[list[TikTokVideo], list[TikTokPhoto]]:
     api_log = log.bind(api="snaptik", type="links")
-    content = content_videos, content_images = [], []
+    content = _content_videos, content_images = [], []
     # api info
     base = "https://snaptik.app"
     api = f"{base}/abc2.php"
@@ -1084,7 +1085,7 @@ SLIDE_PROVIDERS = (
 )
 
 
-async def get_tiktok_links(link: str) -> Optional[TikTokMedia]:
+async def get_tiktok_links(link: str) -> TikTokMedia | None:
     """Gets tiktok links.
 
     Args:

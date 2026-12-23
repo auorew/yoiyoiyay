@@ -1,9 +1,8 @@
 from io import StringIO
-from typing import Any, Dict, Optional
+from typing import Any
 
 import msgspec
 import structlog
-
 from cryptography.fernet import Fernet, InvalidToken
 from pydantic import SecretStr
 
@@ -17,9 +16,9 @@ log = structlog.get_logger()
 
 
 def decrypt_cookies(
-    encrypted_cookies: Optional[str],
-    secret_key: Optional[SecretStr],
-) -> Optional[str]:
+    encrypted_cookies: str | None,
+    secret_key: SecretStr | None,
+) -> str | None:
     """Decrypts base64/Fernet cookie string using a Pydantic SecretStr key."""
     if not encrypted_cookies or not secret_key:
         return None
@@ -40,23 +39,23 @@ def decrypt_cookies(
         return None
 
 
-def get_yt_cookies(bot_settings: Any) -> Optional[str]:
+def get_yt_cookies(bot_settings: Any) -> str | None:
     """Gets decrypted YouTube cookies as raw string."""
     return decrypt_cookies(bot_settings.yt_cookies, bot_settings.secret_key)
 
 
-def get_tt_cookies(bot_settings: Any) -> Optional[str]:
+def get_tt_cookies(bot_settings: Any) -> str | None:
     """Gets decrypted TikTok cookies as raw string."""
     return decrypt_cookies(bot_settings.tt_cookies, bot_settings.secret_key)
 
 
-def get_yt_cookies_stream(bot_settings: Any) -> Optional[StringIO]:
+def get_yt_cookies_stream(bot_settings: Any) -> StringIO | None:
     """Gets decrypted YouTube cookies wrapped in a StringIO stream."""
     cookies = get_yt_cookies(bot_settings)
     return StringIO(cookies) if cookies else None
 
 
-def get_tt_cookies_stream(bot_settings: Any) -> Optional[StringIO]:
+def get_tt_cookies_stream(bot_settings: Any) -> StringIO | None:
     """Gets decrypted TikTok cookies wrapped in a StringIO stream."""
     cookies = get_tt_cookies(bot_settings)
     return StringIO(cookies) if cookies else None
@@ -66,9 +65,9 @@ async def fetch_api_json(
     url: str,
     method: str = "POST",
     api_log: structlog.BoundLogger = log,
-    retry_with: Optional[dict] = None,
+    retry_with: dict | None = None,
     **kwargs: Any,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Executes HTTP request and parses JSON response using msgspec."""
     if not retry_with:
         response = await make_request(url=url, method=method, **kwargs)
@@ -84,7 +83,7 @@ async def fetch_api_json(
                 "method": method,
                 "url": url,
                 "headers": kwargs.get("headers", {}),
-                "body": kwargs.get("data", None) or kwargs.get("json", None),
+                "body": kwargs.get("data") or kwargs.get("json"),
             },
         )
         return {}

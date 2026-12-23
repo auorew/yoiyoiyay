@@ -1,8 +1,8 @@
 """Bot Inline Functions"""
 
 import asyncio
-
-from typing import Any, AsyncGenerator, Tuple
+from collections.abc import AsyncGenerator
+from typing import Any
 
 # structured logging
 import structlog
@@ -96,9 +96,9 @@ MAX_PIXIV_IMAGES = 5
 
 
 async def aenumerate(
-    async_generator: AsyncGenerator[Any, None],
+    async_generator: AsyncGenerator[Any],
     start: int = 0,
-) -> AsyncGenerator[Tuple[int, Any], None]:
+) -> AsyncGenerator[tuple[int, Any]]:
     """Async enumerate
 
     Args:
@@ -474,7 +474,7 @@ async def inline_youtube_short(
                 data["video_url"] = vid.link
                 break
         # upload video if any
-        if data.get("video_url", None):
+        if data.get("video_url"):
             data.update(
                 {
                     "mime_type": "video/mp4",

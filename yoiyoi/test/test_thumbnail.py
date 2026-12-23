@@ -123,7 +123,6 @@ class DummyService:
 
 def test_base_service_prepare_thumbnail_from_url(tmp_path: Path):
     import asyncio
-
     from unittest.mock import AsyncMock
 
     svc = DummyService(tmp_path)
@@ -158,7 +157,6 @@ def test_base_service_prepare_thumbnail_from_url(tmp_path: Path):
 
 def test_base_service_prepare_thumbnail_fallback_to_video(tmp_path: Path):
     import asyncio
-
     from unittest.mock import AsyncMock, patch
 
     svc = DummyService(tmp_path)
@@ -196,7 +194,6 @@ def test_base_service_prepare_thumbnail_fallback_to_video(tmp_path: Path):
 
 def test_base_service_input_file_uses_thumb_name(tmp_path: Path):
     import asyncio
-
     from unittest.mock import patch
 
     from yoiyoi.services.base import MediaItem

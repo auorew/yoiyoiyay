@@ -1,7 +1,6 @@
 """Bot Commands"""
 
 import re
-
 from pathlib import Path
 
 # structured logging

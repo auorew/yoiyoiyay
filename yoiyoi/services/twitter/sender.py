@@ -1,7 +1,5 @@
 """Twitter sender"""
 
-from typing import Optional
-
 import structlog
 
 # bot constants
@@ -214,7 +212,7 @@ class TwitterSender(BaseSender):
                 action=stitch_action,
             )
 
-        for i, idx in enumerate(ids):
+        for _i, idx in enumerate(ids):
             item: TweetContent = tweet.content[idx - 1]
 
             if item.type == "photo":
@@ -288,7 +286,7 @@ class TwitterSender(BaseSender):
                     duration=video_info[2],
                 )
 
-    async def _choose_twitter_video(self, content: TweetContent) -> Optional[str]:
+    async def _choose_twitter_video(self, content: TweetContent) -> str | None:
         """Chooses a suitable video link or sends download links if too large."""
         if content.duration > MAX_VIDEO_DURATION:
             video_links = ", ".join(

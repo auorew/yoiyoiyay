@@ -28,7 +28,6 @@ import asyncio
 import dataclasses
 import json
 import re
-
 from pathlib import Path
 
 import structlog
@@ -68,7 +67,7 @@ def jsonable(obj):
 def decode(content: bytes | str):
     try:
         return json.loads(content)
-    except (ValueError, TypeError):
+    except ValueError, TypeError:
         return content.decode(errors="replace") if isinstance(content, bytes) else content
 
 

@@ -1,10 +1,10 @@
 import os
 import shutil
-
+from collections.abc import Generator
 from functools import partial
 from io import BufferedReader
 from pathlib import Path
-from typing import Any, Generator
+from typing import Any
 
 
 def get_file_chunk(filepath: str, chunk_size: int = 1024) -> bytes:
@@ -16,10 +16,9 @@ def get_file_object(filepath: str) -> BufferedReader:
     return open(filepath, "rb")
 
 
-def chunk_reader(filepath: str, chunk_size: int = 1024) -> Generator[bytes, Any, None]:
+def chunk_reader(filepath: str, chunk_size: int = 1024) -> Generator[bytes, Any]:
     with open(filepath, "rb") as file:
-        for chunk in iter(partial(file.read, chunk_size), b""):
-            yield chunk
+        yield from iter(partial(file.read, chunk_size), b"")
     return
 
 

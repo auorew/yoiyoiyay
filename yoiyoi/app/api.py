@@ -2,10 +2,8 @@
 
 import re
 import shutil
-
 from contextlib import asynccontextmanager
 from datetime import datetime
-from typing import Optional
 
 # file extension check
 import magic
@@ -226,7 +224,7 @@ IDENTIFIER_PATTERNS = [
 ]
 
 
-def extract_identifier(filename: str) -> tuple[Optional[str], Optional[str]]:
+def extract_identifier(filename: str) -> tuple[str | None, str | None]:
     """Extracts identifier and source platform from a filename.
 
     Returns:

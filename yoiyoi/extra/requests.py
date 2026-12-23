@@ -2,9 +2,9 @@
 
 import re
 import tempfile
-
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
-from typing import Any, AsyncGenerator, Optional
+from typing import Any
 from urllib.parse import unquote
 
 # http requests
@@ -37,8 +37,8 @@ log = structlog.get_logger(__name__)
 
 def _prepare_request_payload(
     url: str,
-    headers: Optional[dict[str, Any]] = None,
-    cookies: Optional[dict[str, Any]] = None,
+    headers: dict[str, Any] | None = None,
+    cookies: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Prepares and sanitizes headers and cookies for httpx requests."""
     request_headers = get_fake_headers() if not headers else headers.copy()
@@ -92,12 +92,12 @@ async def get_async_client(
 async def make_request(
     url: str,
     method: str = "POST",
-    headers: Optional[dict[str, Any]] = None,
+    headers: dict[str, Any] | None = None,
     follow_redirects: bool = True,
     timeout: int = DEFAULT_REQUEST_TIMEOUT,
-    referer: Optional[str] = None,
-    xsrf: Optional[str] = None,
-    cookies: Optional[dict[str, Any]] = None,
+    referer: str | None = None,
+    xsrf: str | None = None,
+    cookies: dict[str, Any] | None = None,
     with_proxy: bool = False,
     header_range: int = 0,
     **kwargs: Any,
@@ -177,12 +177,12 @@ async def make_request(
 async def stream_response(
     url: str,
     method: str = "POST",
-    headers: Optional[dict[str, Any]] = None,
+    headers: dict[str, Any] | None = None,
     follow_redirects: bool = True,
     timeout: int = 15,
-    referer: Optional[str] = None,
-    xsrf: Optional[str] = None,
-    cookies: Optional[dict[str, Any]] = None,
+    referer: str | None = None,
+    xsrf: str | None = None,
+    cookies: dict[str, Any] | None = None,
     with_proxy: bool = False,
     **kwargs: Any,
 ) -> AsyncGenerator[httpx.Response]:
@@ -269,7 +269,7 @@ async def save_file(
     url: str,
     method: str = "GET",
     **kwargs: Any,
-) -> Optional[str]:
+) -> str | None:
     with tempfile.NamedTemporaryFile(delete=False) as temp_file:
         await write_content_to_file(url, temp_file, method=method, **kwargs)
         return temp_file.name
@@ -302,7 +302,7 @@ async def write_content_to_file(
 async def get_headers(
     url: str,
     **kwargs: Any,
-) -> Optional[httpx.Headers]:
+) -> httpx.Headers | None:
     async with stream_response(url, **kwargs) as response:
         if response.is_success:
             return response.headers
@@ -312,7 +312,7 @@ async def get_headers(
 async def get_cookies(
     url: str,
     **kwargs: Any,
-) -> Optional[httpx.Cookies]:
+) -> httpx.Cookies | None:
     async with stream_response(url, "GET", **kwargs) as response:
         if response.is_success:
             return response.cookies
@@ -334,7 +334,7 @@ async def get_body_length(
 async def get_content_headers(
     url: str,
     **kwargs: Any,
-) -> Optional[httpx.Headers]:
+) -> httpx.Headers | None:
     # try HEAD request
     headers_with_head = await get_headers(url, method="HEAD", **kwargs)
     # try GET request, since HEAD may be forbidden
@@ -353,17 +353,21 @@ async def get_content_headers(
 @cached(ttl=15, key_builder=lambda fn, *a, **kw: a[0])
 async def get_content_size(
     url: str,
-    headers: Optional[dict[str, Any]] = None,
+    headers: dict[str, Any] | None = None,
     **kwargs: Any,
 ) -> int:
     effective_headers = get_fake_headers() if headers is None else headers
-    if file_headers := await get_content_headers(
-        url,
-        headers={**effective_headers, "Access-Control-Expose-Headers": "Content-Length"},
-        **kwargs,
-    ):
-        if size := int(file_headers.get("Content-Length", 0)):
-            return size
+    if (
+        file_headers := await get_content_headers(
+            url,
+            headers={
+                **effective_headers,
+                "Access-Control-Expose-Headers": "Content-Length",
+            },
+            **kwargs,
+        )
+    ) and (size := int(file_headers.get("Content-Length", 0))):
+        return size
     # just GET it
     return await get_body_length(url, **kwargs)
 
@@ -376,9 +380,7 @@ async def get_content_name(
     **kwargs: Any,
 ) -> str:
     file_name = ""
-    if (matched := re.search(pattern, url)) and len(matched[group]) > 0:
-        file_name = matched[group]
-    elif (
+    if ((matched := re.search(pattern, url)) and len(matched[group]) > 0) or (
         (file_headers := await get_content_headers(url, **kwargs))
         and (file_name := file_headers.get("Content-Disposition", ""))
         and (matched := re.search(pattern, file_name))
@@ -393,27 +395,30 @@ async def get_content_type(
     url: str,
     mime: bool = True,
     **kwargs: Any,
-) -> Optional[str]:
+) -> str | None:
     async with get_content(url, **kwargs) as content_iterator:
         if chunk := await anext(content_iterator, None):
             return magic.from_buffer(chunk, mime=mime)
     log.warning("GetContentType: failed streaming file.", url=url, kwargs=kwargs)
-    if response := await make_request(url, header_range=1024, **kwargs):
-        if response.is_success and response.content:
-            log.info(
-                "GetContentType: got filewith length: %d.",
-                len(response.content),
-                url=url,
-                kwargs=kwargs,
-            )
-            return magic.from_buffer(response.content, mime=mime)
+    if (
+        (response := await make_request(url, header_range=1024, **kwargs))
+        and response.is_success
+        and response.content
+    ):
+        log.info(
+            "GetContentType: got filewith length: %d.",
+            len(response.content),
+            url=url,
+            kwargs=kwargs,
+        )
+        return magic.from_buffer(response.content, mime=mime)
 
 
 @retry_request
 async def get_content_extension(
     url: str,
     **kwargs: Any,
-) -> Optional[str]:
+) -> str | None:
     kwargs["method"] = "HEAD"
     if mime_type := await get_content_type(url, mime=True, **kwargs):
         return mime_type.split("/")[-1]
@@ -425,8 +430,8 @@ async def get_content_extension(
 async def get_file_info(
     url: str,
     size: bool = False,
-    pattern: Optional[re.Pattern] = None,
-    group: Optional[str] = None,
+    pattern: re.Pattern | None = None,
+    group: str | None = None,
 ) -> dict[str, Any]:
     info = {}
     if size and (file_size := await get_content_size(url)):

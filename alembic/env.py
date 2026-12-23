@@ -2,9 +2,7 @@
 
 import os
 import sys
-
 from logging.config import fileConfig
-from typing import Optional
 
 # structured logging
 import structlog
@@ -53,7 +51,7 @@ def include_object(
     name: str,
     type_: str,
     reflected: bool,
-    compare_to: Optional[Table | Column],
+    compare_to: Table | Column | None,
 ):
     if type_ == "table" and reflected and compare_to is None:
         log.info(

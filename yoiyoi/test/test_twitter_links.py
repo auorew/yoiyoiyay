@@ -6,7 +6,6 @@ Every backend can be fed with a raw response recorded by run_manual_twitter.py
 
 import datetime
 import json
-
 from pathlib import Path
 from unittest.mock import AsyncMock
 
@@ -73,7 +72,7 @@ def make_tweet(
 ) -> api.Tweet:
     return api.Tweet(
         url=url,
-        date=datetime.datetime(2026, 1, 1, tzinfo=datetime.timezone.utc),
+        date=datetime.datetime(2026, 1, 1, tzinfo=datetime.UTC),
         rawContent=text,
         renderedContent=text,
         id=tweet_id,
@@ -206,9 +205,7 @@ async def test_graphql_photo_url_is_kept_as_is(graphql):
 @pytest.mark.anyio
 async def test_graphql_date_and_quote(graphql):
     tweet = await graphql(TWEET_ID)
-    assert tweet.date == datetime.datetime(
-        2026, 5, 7, 13, 44, 48, tzinfo=datetime.timezone.utc
-    )
+    assert tweet.date == datetime.datetime(2026, 5, 7, 13, 44, 48, tzinfo=datetime.UTC)
     assert tweet.quotedTweet.id == QUOTE_ID
 
 

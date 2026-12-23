@@ -4,7 +4,6 @@ import functools
 
 # structured logging
 import structlog
-
 from structlog.contextvars import bind_contextvars, unbind_contextvars
 
 # telegram core bot api

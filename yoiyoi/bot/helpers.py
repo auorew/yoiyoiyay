@@ -1,8 +1,5 @@
 """Bot helpers"""
 
-# structured logging
-from typing import Optional
-
 import structlog
 
 # telegram core bot api
@@ -33,9 +30,7 @@ async def generate_info(link: Link, style: Style, style_id: int, media: AnyMedia
     return info
 
 
-async def get_info(
-    link: Link, style: Style, chat: Chat, media: AnyMedia
-) -> Optional[str]:
+async def get_info(link: Link, style: Style, chat: Chat, media: AnyMedia) -> str | None:
     if chat.include_link:
         return await generate_info(link, style, getattr(chat, style.field), media)
 
@@ -43,11 +38,11 @@ async def get_info(
 def notify(
     update: Update,
     *,
-    command: str = None,
-    function: str = None,
+    command: str | None = None,
+    function: str | None = None,
     inline: bool = False,
     inline_message: str = "",
-    toggle: tuple[str, bool] = None,
+    toggle: tuple[str, bool] | None = None,
 ) -> None:
     """Logs that something happened.
 

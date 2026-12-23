@@ -3,9 +3,7 @@
 import logging
 import logging.config
 import sys
-
 from pathlib import Path
-from typing import Optional
 
 # structured logging
 import structlog
@@ -41,17 +39,13 @@ BASE_PREPROCESSORS = [
     structlog.processors.format_exc_info,
 ]
 
-EXTENDED_PREPROCESSORS = (
-    [
-        structlog.contextvars.merge_contextvars,
-        structlog.stdlib.filter_by_level,
-    ]
-    + BASE_PREPROCESSORS
-    + [
-        structlog.stdlib.PositionalArgumentsFormatter(),
-        structlog.stdlib.ProcessorFormatter.wrap_for_formatter,
-    ]
-)
+EXTENDED_PREPROCESSORS = [
+    structlog.contextvars.merge_contextvars,
+    structlog.stdlib.filter_by_level,
+    *BASE_PREPROCESSORS,
+    structlog.stdlib.PositionalArgumentsFormatter(),
+    structlog.stdlib.ProcessorFormatter.wrap_for_formatter,
+]
 
 HANDLERS = {
     CONSOLE_HANDLER: {
@@ -74,7 +68,7 @@ def get_log_filename() -> Path:
     )
 
 
-def get_fh(level: str) -> Optional[dict[str, str]]:
+def get_fh(level: str) -> dict[str, str] | None:
     """Create file handler"""
     if log_settings.file.enable:
         print("Logging to file enabled.")
@@ -85,7 +79,7 @@ def get_fh(level: str) -> Optional[dict[str, str]]:
                 print("Creating log directory...")
                 log_dir.mkdir()
                 print(f"Created log directory: {log_dir.resolve()}.")
-            except IOError as ex:
+            except OSError as ex:
                 print(f"Exception occured: {ex}.")
                 print("Can't create handler.")
                 return

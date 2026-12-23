@@ -1,7 +1,6 @@
 from pathlib import Path
 
 import pytest
-
 from PIL import Image
 
 from yoiyoi.bot.formatters import formatter, parse_link_modifiers
@@ -74,7 +73,7 @@ async def test_parse_link_modifiers_explicit_transparent_fill():
 @pytest.mark.anyio
 async def test_parse_link_modifiers_only_first_selection():
     tail = "+4-7+1,2,3"
-    illust, info, action = parse_link_modifiers(tail, service="twitter")
+    illust, _info, action = parse_link_modifiers(tail, service="twitter")
     assert illust == "4-7"
     assert action == {}
 
@@ -82,7 +81,7 @@ async def test_parse_link_modifiers_only_first_selection():
 @pytest.mark.anyio
 async def test_parse_link_modifiers_only_first_action():
     tail = "&stitch=white&stitch=black"
-    illust, info, action = parse_link_modifiers(tail, service="twitter")
+    _illust, _info, action = parse_link_modifiers(tail, service="twitter")
     assert action["stitch"]["fill"] == "white"
 
 

@@ -6,7 +6,6 @@ Fixtures that already exist on disk are skipped. Use --force to re-record them.
 import argparse
 import asyncio
 import json
-
 from pathlib import Path
 
 from pixivpy_async import AppPixivAPI, PixivClient

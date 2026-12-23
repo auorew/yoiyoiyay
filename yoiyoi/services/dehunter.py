@@ -21,7 +21,7 @@ def convert_base(source_string, source_base, target_base):
     while accumulator > 0:
         target_string.append(TARGET_ARRAY[accumulator % target_base])
         accumulator //= target_base
-    return target_string and int("".join(reversed(target_string))) or 0
+    return (target_string and int("".join(reversed(target_string)))) or 0
 
 
 def hunter(input_string, delimiter, target_offset, source_base):
