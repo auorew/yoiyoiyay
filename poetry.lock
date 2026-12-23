@@ -1293,14 +1293,14 @@ files = [
 
 [[package]]
 name = "gallery-dl"
-version = "1.32.22"
+version = "1.32.23"
 description = "Command-line program to download image galleries and collections from several image hosting sites"
 optional = false
 python-versions = ">=3.8"
 groups = ["main"]
 files = [
-    {file = "gallery_dl-1.32.22-py3-none-any.whl", hash = "sha256:f174599733cb80aa579efc14304850de9b1704f217b220b52bbd34f9d5187655"},
-    {file = "gallery_dl-1.32.22.tar.gz", hash = "sha256:4f5aa4ce08a192783bae93c97107faf93541a39b5780a979ea6a2e4793f4bc91"},
+    {file = "gallery_dl-1.32.23-py3-none-any.whl", hash = "sha256:f21e8e5f821e631f5c0e4a38fb33603ce5c00a7cb7ff16866327296133eeac8c"},
+    {file = "gallery_dl-1.32.23.tar.gz", hash = "sha256:b965261f9f5680313683c6f50b8f55b4add428206f7a400ac6755eb02111f378"},
 ]
 
 [package.dependencies]
@@ -1401,14 +1401,14 @@ zstd = ["zstandard (>=0.18.0)"]
 
 [[package]]
 name = "hyperframe"
-version = "6.2.0"
+version = "6.2.1"
 description = "Pure-Python HTTP/2 framing"
 optional = false
 python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "hyperframe-6.2.0-py3-none-any.whl", hash = "sha256:85989d88c5a03aefbd2188baabf662dd7940f8039d4d8196ebd69b36958f9046"},
-    {file = "hyperframe-6.2.0.tar.gz", hash = "sha256:80a5e52b7efc9c70297820a50cf413effc0c64be2a3c8debbb8a9d9a7c24e84f"},
+    {file = "hyperframe-6.2.1-py3-none-any.whl", hash = "sha256:2526f48201aab9a75fc3dd3a8d7aa59c261b0e2d9207b4117c09a3b3cd9bcfb2"},
+    {file = "hyperframe-6.2.1.tar.gz", hash = "sha256:658cb6ca4f0e58c48650f696e47f77cb4245c717f0ecb26b07eb6adabdc6f12f"},
 ]
 
 [[package]]
@@ -3314,14 +3314,14 @@ yaml = ["pyyaml (>=6.0.1)"]
 
 [[package]]
 name = "pygments"
-version = "2.21.0"
+version = "2.21.1"
 description = "Pygments is a syntax highlighting package written in Python."
 optional = false
 python-versions = ">=3.9"
 groups = ["main", "dev"]
 files = [
-    {file = "pygments-2.21.0-py3-none-any.whl", hash = "sha256:2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9"},
-    {file = "pygments-2.21.0.tar.gz", hash = "sha256:610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"},
+    {file = "pygments-2.21.1-py3-none-any.whl", hash = "sha256:25abec17e464ad42ce80606a0f2f9d9097c59868e168ec41f28620c1d74f15e6"},
+    {file = "pygments-2.21.1.tar.gz", hash = "sha256:53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"},
 ]
 
 [package.extras]
@@ -4460,14 +4460,14 @@ propcache = ">=0.2.1"
 
 [[package]]
 name = "yt-dlp"
-version = "2026.12.18.232715.dev0"
+version = "2026.12.22.232701.dev0"
 description = "A feature-rich command-line audio/video downloader"
 optional = false
 python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "yt_dlp-2026.12.18.232715.dev0-py3-none-any.whl", hash = "sha256:5ea99755780634a9710098fee7b37f6930ae12f38b1417713d25f4e1ebeaf360"},
-    {file = "yt_dlp-2026.12.18.232715.dev0.tar.gz", hash = "sha256:5cfed22ad1a52b352310964d1f0457d9cbb954834f8b1409ea96012338fe219b"},
+    {file = "yt_dlp-2026.12.22.232701.dev0-py3-none-any.whl", hash = "sha256:dedf6d52b3476a791e648bbe037a75bb6a783c1ebf97c288013d7315bcf425ae"},
+    {file = "yt_dlp-2026.12.22.232701.dev0.tar.gz", hash = "sha256:7eba269f168417f5a54d19050023fe2ef59f571d90679347ac9e51c08aa18d94"},
 ]
 
 [package.dependencies]
@@ -4486,9 +4486,9 @@ yt-dlp-ejs = {version = "0.9.0", optional = true, markers = "extra == \"default\
 curl-cffi = ["curl-cffi (>=0.5.10,<0.6 || >=0.10.dev0,<0.18) ; implementation_name == \"cpython\""]
 default = ["brotli ; implementation_name == \"cpython\" and sys_platform != \"ios\"", "brotlicffi ; implementation_name != \"cpython\"", "certifi (>=2026.10.19)", "mutagen", "pycryptodomex", "requests (>=2.32.2,<3)", "urllib3 (>=2.0.2,<3)", "websockets (>=13.0)", "yt-dlp-ejs (==0.9.0)"]
 deno = ["deno (>=2.9.8)"]
-pin = ["brotli (==1.2.1) ; implementation_name == \"cpython\" and sys_platform != \"ios\"", "brotlicffi (==1.2.1.0) ; implementation_name != \"cpython\"", "certifi (==2026.11.20)", "charset-normalizer (==3.5.3)", "idna (==3.22)", "mutagen (==1.48.1)", "pycparser (==3.12) ; implementation_name != \"PyPy\" and implementation_name != \"cpython\"", "pycryptodomex (==3.24.2)", "requests (==2.34.2)", "urllib3 (==2.8.0)", "websockets (==17.4)", "yt-dlp-ejs (==0.9.0)"]
+pin = ["brotli (==1.2.1) ; implementation_name == \"cpython\" and sys_platform != \"ios\"", "brotlicffi (==1.2.1.0) ; implementation_name != \"cpython\"", "certifi (==2026.11.20)", "charset-normalizer (==3.5.3)", "idna (==3.22)", "mutagen (==1.48.1)", "pycparser (==3.12) ; implementation_name != \"PyPy\" and implementation_name != \"cpython\"", "pycryptodomex (==3.24.2)", "requests (==2.34.2)", "urllib3 (==2.8.1)", "websockets (==17.4)", "yt-dlp-ejs (==0.9.0)"]
 pin-curl-cffi = ["certifi (==2026.11.20) ; implementation_name == \"cpython\"", "cffi (==2.1.1) ; implementation_name == \"cpython\"", "curl-cffi (==0.17.1) ; implementation_name == \"cpython\"", "pycparser (==3.12) ; implementation_name == \"cpython\""]
-pin-deno = ["deno (==2.9.9)"]
+pin-deno = ["deno (==2.9.10)"]
 pin-secretstorage = ["cffi (==2.1.1) ; platform_python_implementation != \"PyPy\"", "cryptography (==51.0.1)", "jeepney (==0.9.0)", "pycparser (==3.12) ; implementation_name != \"PyPy\" and platform_python_implementation != \"PyPy\"", "secretstorage (==3.5.0)"]
 secretstorage = ["secretstorage"]
 
@@ -4507,4 +4507,4 @@ files = [
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.14"
-content-hash = "b28005a558f09dbf46999eaffa3762425cac6a35b2aaec9ccd8279733b9d173d"
+content-hash = "73961a86161bcc778e654787b09ed246690ef8d1655436cb01b82b1fde2befc2"

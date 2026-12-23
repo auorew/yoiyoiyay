@@ -23,8 +23,8 @@ pixivpy-async = "^1.2.14"
 aiocache = "^0.12.3"
 msgspec = "^0.23.0"
 python-dateutil = "^4.0.0"
-gallery-dl = "^1.32.22"
-yt-dlp = {extras = ["curl-cffi", "default"], version = "^2026.12.18.232715.dev0", allow-prereleases = true}
+gallery-dl = "^1.32.23"
+yt-dlp = {extras = ["curl-cffi", "default"], version = "^2026.12.22.232701.dev0", allow-prereleases = true}
 fastapi = "^0.168.4"
 uvicorn = "^0.58.0"
 httpx = {version = "0.28.1", extras = ["socks"]}
@@ -46,52 +46,35 @@ memray = {version = "^1.21.0", platform = "linux"}
 pillow-jxl-plugin = "^1.3.8"
 psycopg = {extras = ["binary"], version = "^3.3.10"}
 
-
 [tool.poetry.group.dev.dependencies]
 pre-commit = "^4.7.0"
 pytest = "^9.2.0"
 
-[tool.isort]
-profile = "black"
-skip = ["alembic.ini"]
-skip_glob = [".*/", ".*", "log/", "*.log"]
-line_length = 90
-include_trailing_comma = true
-force_grid_wrap = 0
-use_parentheses = true
-ensure_newline_before_comments = true
-lines_between_types = 1
-
 [tool.ruff]
-lint.select = ["E", "F"]
-lint.fixable = ["A", "B", "C", "D", "E", "F", "G", "I", "N", "Q", "S", "T", "W", "ANN", "ARG", "BLE", "COM", "DJ", "DTZ", "EM", "ERA", "EXE", "FBT", "ICN", "INP", "ISC", "NPY", "PD", "PGH", "PIE", "PL", "PT", "PTH", "PYI", "RET", "RSE", "RUF", "SIM", "SLF", "TID", "TRY", "UP", "YTT"]
-lint.ignore = []
-exclude = [
-    ".bzr",
-    ".direnv",
-    ".eggs",
-    ".git",
-    ".hg",
-    ".mypy_cache",
-    ".nox",
-    ".pants.d",
-    ".pytype",
-    ".ruff_cache",
-    ".svn",
-    ".tox",
-    ".venv",
-    "__pypackages__",
-    "_build",
-    "buck-out",
-    "build",
-    "dist",
-    "node_modules",
-    "venv",
-]
-lint.per-file-ignores = {}
-lint.dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
 line-length = 90
-target-version = "py312"
+target-version = "py314"
+extend-exclude = ["alembic.ini", "log", "*.log"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "F",    # Pyflakes
+    "I",    # isort
+    "B",    # flake8-bugbear
+    "UP",   # pyupgrade (matches py314)
+    "SIM",  # flake8-simplify
+    "RUF",  # Ruff-specific rules
+]
+ignore = [
+    "COM812", # Conflicts with ruff format
+]
+
+[tool.ruff.lint.isort]
+force-wrap-aliases = false
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
 
 [tool.pytest.ini_options]
 markers = ["live: hit the real services, run explicitly with -m live"]
